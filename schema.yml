@@ -10269,80 +10269,100 @@ components:
     Hca_Permit_Application_Site_Recording_Aliased_Data:
       type: object
       properties:
-        confirms_site_recording_aligns:
+        does_site_recording_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: Site Recording Aligns with Appendix A
-        site_recording_non_alignment:
+          title: 'Confirm that site recording and evaluation approaches will align
+            with those described in Appendix A: Supplemental Information'
+        site_recording_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Site Recording Non Alignment Rationale
+          title: If No, please provide a rationale and describe the alternate approach(es)
         excavation_description:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Excavation Scope and Approach
-        confirms_excavation_aligns:
+          title: Describe scope and approach for archaeological excavation
+        does_excavation_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: Excavation Approach Aligns
-        excavation_non_alignment:
+          title: 'Confirm that excavation approaches will align with those described
+            in Appendix A: Supplemental Information'
+        excavation_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Excavation Non Alignment Rationale
+          title: If No, please provide a rationale and describe the alternate approach(es)
+        excavation_alternate_approach_rationale:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          title: If other approach(es) or Investigations will be used, please describe
+            and provide a rationale
+          description: Enter text
         has_cmt_survey:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
+          title: 'Confirm that the approach will follow Bulletin 27: CMT Guidelines
+            and Appendix A: Supplemental Information'
         cmt_non_alignment:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: CMT Non Alignment Rationale
-        is_rock_art_compliant:
+          title: If No, please provide a rationale and describe the alternate approach(es)
+        does_rock_art_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: Rock Art Recording Compliant
-        rock_art_non_alignment:
+          title: Confirm that the approach will follow Recording petroglyphs policy
+            (per Bulletin 26)
+        rock_art_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Rock Art Non Alignment Rationale
-        has_wet_sites:
+          title: If No, please provide a rationale and describe the alternate approach(es)
+        does_wet_site_approach_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-        wet_sites_non_alignment:
+          title: 'Confirm that the approach will follow Bulletin 28: Wet Site Guidelines'
+        wet_sites_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Wet Sites Non Alignment Rationale
-        has_historical_sites:
+          title: If No, please provide a rationale and describe the alternate approach(es)
+        has_historical_site:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-        historical_sites_approach:
+          title: Will this study assess historical sites subject to protection under
+            the HCA?
+        historical_site_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          title: If Yes, please describe approach, including artifact collection and
+            analysis
         has_site_flagging:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
+          title: Will boundaries be flagged?
         site_flagging_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          title: If Yes, describe approach. If No, provide a rationale
         site_recording_additional_discussion:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Additional Discussion
+          title: This application requires further discussion not outlined in this
+            section. Describe (optional)
     Hca_Permit_Application_Site_Recording_Tile:
       type: object
       properties:

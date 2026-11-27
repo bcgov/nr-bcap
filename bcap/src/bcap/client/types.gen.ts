@@ -3711,19 +3711,23 @@ export type HcaPermitApplicationResourceAliasedData = {
 };
 
 export type HcaPermitApplicationSiteRecordingAliasedData = {
-    confirms_site_recording_aligns?: BooleanAliasedNodeData | null;
-    site_recording_non_alignment?: StringAliasedNodeData | null;
+    does_site_recording_align?: BooleanAliasedNodeData | null;
+    site_recording_alternate_approach?: StringAliasedNodeData | null;
     excavation_description?: StringAliasedNodeData | null;
-    confirms_excavation_aligns?: BooleanAliasedNodeData | null;
-    excavation_non_alignment?: StringAliasedNodeData | null;
+    does_excavation_align?: BooleanAliasedNodeData | null;
+    excavation_alternate_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    excavation_alternate_approach_rationale?: StringAliasedNodeData | null;
     has_cmt_survey?: BooleanAliasedNodeData | null;
     cmt_non_alignment?: StringAliasedNodeData | null;
-    is_rock_art_compliant?: BooleanAliasedNodeData | null;
-    rock_art_non_alignment?: StringAliasedNodeData | null;
-    has_wet_sites?: BooleanAliasedNodeData | null;
-    wet_sites_non_alignment?: StringAliasedNodeData | null;
-    has_historical_sites?: BooleanAliasedNodeData | null;
-    historical_sites_approach?: StringAliasedNodeData | null;
+    does_rock_art_align?: BooleanAliasedNodeData | null;
+    rock_art_alternate_approach?: StringAliasedNodeData | null;
+    does_wet_site_approach_align?: BooleanAliasedNodeData | null;
+    wet_sites_alternate_approach?: StringAliasedNodeData | null;
+    has_historical_site?: BooleanAliasedNodeData | null;
+    historical_site_approach?: StringAliasedNodeData | null;
     has_site_flagging?: BooleanAliasedNodeData | null;
     site_flagging_approach?: StringAliasedNodeData | null;
     site_recording_additional_discussion?: StringAliasedNodeData | null;
@@ -12196,19 +12200,23 @@ export type HcaPermitApplicationResourceAliasedDataWritable = {
 };
 
 export type HcaPermitApplicationSiteRecordingAliasedDataWritable = {
-    confirms_site_recording_aligns?: BooleanAliasedNodeDataWritable | null;
-    site_recording_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_site_recording_align?: BooleanAliasedNodeDataWritable | null;
+    site_recording_alternate_approach?: StringAliasedNodeDataWritable | null;
     excavation_description?: StringAliasedNodeDataWritable | null;
-    confirms_excavation_aligns?: BooleanAliasedNodeDataWritable | null;
-    excavation_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_excavation_align?: BooleanAliasedNodeDataWritable | null;
+    excavation_alternate_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    excavation_alternate_approach_rationale?: StringAliasedNodeDataWritable | null;
     has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
     cmt_non_alignment?: StringAliasedNodeDataWritable | null;
-    is_rock_art_compliant?: BooleanAliasedNodeDataWritable | null;
-    rock_art_non_alignment?: StringAliasedNodeDataWritable | null;
-    has_wet_sites?: BooleanAliasedNodeDataWritable | null;
-    wet_sites_non_alignment?: StringAliasedNodeDataWritable | null;
-    has_historical_sites?: BooleanAliasedNodeDataWritable | null;
-    historical_sites_approach?: StringAliasedNodeDataWritable | null;
+    does_rock_art_align?: BooleanAliasedNodeDataWritable | null;
+    rock_art_alternate_approach?: StringAliasedNodeDataWritable | null;
+    does_wet_site_approach_align?: BooleanAliasedNodeDataWritable | null;
+    wet_sites_alternate_approach?: StringAliasedNodeDataWritable | null;
+    has_historical_site?: BooleanAliasedNodeDataWritable | null;
+    historical_site_approach?: StringAliasedNodeDataWritable | null;
     has_site_flagging?: BooleanAliasedNodeDataWritable | null;
     site_flagging_approach?: StringAliasedNodeDataWritable | null;
     site_recording_additional_discussion?: StringAliasedNodeDataWritable | null;
