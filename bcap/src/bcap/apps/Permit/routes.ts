@@ -108,6 +108,12 @@ const routes = [
         () =>
             import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/PermitScopeAlteration/PermitScopeAlteration.vue'),
     ),
+    ...dualRoute(
+        'hcaPermitApplication/siteRecording',
+        'hcaPermitSiteRecording',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/SiteRecording/SiteRecording.vue'),
+    ),
     {
         path: arches.urls.plugin('submissions/collectionModule'),
         name: 'collectionModule',
@@ -201,6 +207,8 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     internalHcaPermitScopeHip: string;
     hcaPermitScopeAlteration: string;
     internalHcaPermitScopeAlteration: string;
+    hcaPermitSiteRecording: string;
+    internalHcaPermitSiteRecording: string;
     collectionModule: string;
     inspectionModule: string;
     investigationModule: string;
@@ -229,6 +237,8 @@ const routeNames: ExternalPermitRouteNamesType = {
     internalHcaPermitScopeHip: 'internalHcaPermitScopeHip',
     hcaPermitScopeAlteration: 'hcaPermitScopeAlteration',
     internalHcaPermitScopeAlteration: 'internalHcaPermitScopeAlteration',
+    hcaPermitSiteRecording: 'hcaPermitSiteRecording',
+    internalHcaPermitSiteRecording: 'internalHcaPermitSiteRecording',
     collectionModule: 'collectionModule',
     inspectionModule: 'inspectionModule',
     investigationModule: 'investigationModule',
