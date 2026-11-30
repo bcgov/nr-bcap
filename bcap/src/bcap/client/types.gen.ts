@@ -3143,9 +3143,9 @@ export type HcaPermitApplicationAffectedArchaeologicalSiteTile = {
 };
 
 export type HcaPermitApplicationAncestralRemainsAliasedData = {
-    confirms_ancestral_remains_protocol?: BooleanAliasedNodeData | null;
+    does_ancestral_remains_protocol_align?: BooleanAliasedNodeData | null;
     ancestral_remains_non_alignment?: StringAliasedNodeData | null;
-    ancestral_remains_management_approach?: StringAliasedNodeData | null;
+    ancestral_remains_management?: ReferenceAliasedNodeData | null;
     ancestral_remains_additional_comments?: StringAliasedNodeData | null;
 };
 
@@ -11632,9 +11632,9 @@ export type HcaPermitApplicationAffectedArchaeologicalSiteTileWritable = {
 };
 
 export type HcaPermitApplicationAncestralRemainsAliasedDataWritable = {
-    confirms_ancestral_remains_protocol?: BooleanAliasedNodeDataWritable | null;
+    does_ancestral_remains_protocol_align?: BooleanAliasedNodeDataWritable | null;
     ancestral_remains_non_alignment?: StringAliasedNodeDataWritable | null;
-    ancestral_remains_management_approach?: StringAliasedNodeDataWritable | null;
+    ancestral_remains_management?: ReferenceAliasedNodeDataWritable | null;
     ancestral_remains_additional_comments?: StringAliasedNodeDataWritable | null;
 };
 

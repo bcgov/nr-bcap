@@ -2284,9 +2284,9 @@ export const zHcaPermitApplicationAffectedArchaeologicalSiteTile = z.object({
 });
 
 export const zHcaPermitApplicationAncestralRemainsAliasedData = z.object({
-    confirms_ancestral_remains_protocol: zBooleanAliasedNodeData.nullish(),
+    does_ancestral_remains_protocol_align: zBooleanAliasedNodeData.nullish(),
     ancestral_remains_non_alignment: zStringAliasedNodeData.nullish(),
-    ancestral_remains_management_approach: zStringAliasedNodeData.nullish(),
+    ancestral_remains_management: zReferenceAliasedNodeData.nullish(),
     ancestral_remains_additional_comments: zStringAliasedNodeData.nullish()
 });
 
@@ -8141,9 +8141,9 @@ export const zHcaPermitApplicationAffectedArchaeologicalSiteTileWritable = z.obj
 });
 
 export const zHcaPermitApplicationAncestralRemainsAliasedDataWritable = z.object({
-    confirms_ancestral_remains_protocol: zBooleanAliasedNodeDataWritable.nullish(),
+    does_ancestral_remains_protocol_align: zBooleanAliasedNodeDataWritable.nullish(),
     ancestral_remains_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_management_approach: zStringAliasedNodeDataWritable.nullish(),
+    ancestral_remains_management: zReferenceAliasedNodeDataWritable.nullish(),
     ancestral_remains_additional_comments: zStringAliasedNodeDataWritable.nullish()
 });
 
