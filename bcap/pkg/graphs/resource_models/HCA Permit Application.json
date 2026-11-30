@@ -468,9 +468,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -497,9 +495,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Other Permit Term",
                         "maxLength": null,
                         "placeholder": {
@@ -521,9 +517,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Sector",
                         "placeholder": {
                             "en": "Select an option"
@@ -548,9 +542,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -572,9 +564,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Bulletin 28: Wet Site Guidelines",
                         "placeholder": {
                             "en": ""
@@ -599,9 +589,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -623,9 +611,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -649,9 +635,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -678,9 +662,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Assessment Comments",
                         "maxLength": null,
                         "placeholder": {
@@ -708,9 +690,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -732,9 +712,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -758,9 +736,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -787,9 +763,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Concurrent Permit Number(s)",
                         "maxLength": null,
                         "placeholder": {
@@ -817,9 +791,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -846,9 +818,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -875,9 +845,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -899,9 +867,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that site recording and evaluation approaches will align with those described in Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -926,9 +892,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -955,9 +919,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -984,9 +946,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1008,9 +968,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1029,9 +987,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1055,9 +1011,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1084,9 +1038,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1108,9 +1060,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1134,9 +1084,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Name",
                         "maxLength": null,
                         "placeholder": {
@@ -1159,9 +1107,7 @@
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Is Replacement Permit",
                         "placeholder": {
                             "en": ""
@@ -1186,9 +1132,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1215,9 +1159,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1238,9 +1180,7 @@
                 {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Study Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -1260,9 +1200,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1286,9 +1224,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1315,9 +1251,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1339,9 +1273,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1365,9 +1297,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": "Enter text"
@@ -1389,9 +1319,7 @@
                     "card_id": "c60c3dc2-40ae-402f-84e0-d48b3292a009",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -1416,9 +1344,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1445,9 +1371,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Existing Permit Number",
                         "maxLength": null,
                         "placeholder": {
@@ -1475,9 +1399,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1504,9 +1426,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1533,9 +1453,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Company",
                         "maxLength": null,
                         "placeholder": {
@@ -1558,9 +1476,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1584,9 +1500,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1613,9 +1527,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1642,9 +1554,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1671,9 +1581,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1700,9 +1608,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1724,9 +1630,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1750,9 +1654,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1774,9 +1676,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that excavation approaches will align with those described in Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -1801,9 +1701,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -1831,9 +1729,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1860,9 +1756,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If Yes, describe approach. If No, provide a rationale",
                         "maxLength": null,
                         "placeholder": {
@@ -1885,9 +1779,7 @@
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1911,9 +1803,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1956,9 +1846,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proposed Alteration Proximity",
                         "maxLength": null,
                         "placeholder": {
@@ -1986,9 +1874,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Email",
                         "maxLength": null,
                         "placeholder": {
@@ -2016,9 +1902,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2045,9 +1929,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2069,9 +1951,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2090,9 +1970,7 @@
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2116,9 +1994,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "This application requires further discussion not outlined in this section. Describe (optional)",
                         "maxLength": null,
                         "placeholder": {
@@ -2141,9 +2017,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Bulletin 27: CMT Guidelines and Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -2168,9 +2042,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2197,9 +2069,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2226,9 +2096,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2250,9 +2118,7 @@
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Is this permit related to any known concurrent HCA permits or pending applications? ",
                         "placeholder": {
                             "en": ""
@@ -2277,9 +2143,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2307,9 +2171,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2336,9 +2198,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2365,9 +2225,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2394,9 +2252,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2419,9 +2275,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Will this study assess historical sites subject to protection under the HCA?",
                         "placeholder": {
                             "en": ""
@@ -2446,9 +2300,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2475,9 +2327,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2504,9 +2354,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2534,9 +2382,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2563,9 +2409,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2587,9 +2431,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2613,9 +2455,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If Yes, please describe approach, including artifact collection and analysis",
                         "maxLength": null,
                         "placeholder": {
@@ -2638,9 +2478,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2664,9 +2502,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2705,9 +2541,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2726,9 +2560,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Will boundaries be flagged?",
                         "placeholder": {
                             "en": ""
@@ -2753,9 +2585,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2777,9 +2607,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2798,9 +2626,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2824,9 +2650,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2853,9 +2677,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2877,9 +2699,7 @@
                     "card_id": "81e377e9-6a6a-41dc-89af-6e0d20976955",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2898,9 +2718,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2924,9 +2742,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2948,9 +2764,7 @@
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "HCA Permit",
                         "placeholder": {
                             "en": ""
@@ -2970,9 +2784,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2996,9 +2808,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Address",
                         "maxLength": null,
                         "placeholder": {
@@ -3021,9 +2831,7 @@
                     "card_id": "081ac122-fc37-4627-bfac-69d00025c11a",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3042,9 +2850,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3068,9 +2874,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3092,9 +2896,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3118,9 +2920,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Phone",
                         "maxLength": null,
                         "placeholder": {
@@ -3143,9 +2943,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3164,9 +2962,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3190,9 +2986,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If other approach(es) or Investigations will be used, please describe and provide a rationale",
                         "maxLength": null,
                         "placeholder": {
@@ -3220,9 +3014,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3249,9 +3041,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3273,9 +3063,7 @@
                     "card_id": "b6abc801-68ba-491a-9fc5-e7718c8102a4",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3299,9 +3087,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3328,9 +3114,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3352,9 +3136,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3372,9 +3154,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Final deliverables due date",
                         "placeholder": {
                             "en": "Select an option"
@@ -3399,9 +3179,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3428,9 +3206,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3451,9 +3227,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Permit Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3478,9 +3252,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3501,9 +3273,7 @@
                 {
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Cultural Area",
                         "placeholder": {
                             "en": "Select an option"
@@ -3523,9 +3293,7 @@
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -3544,9 +3312,7 @@
                 {
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Responsibility Role",
                         "placeholder": {
                             "en": "Select an option"
@@ -3571,9 +3337,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3595,9 +3359,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3615,9 +3377,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Project Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3636,9 +3396,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Application Area Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3658,9 +3416,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3678,9 +3434,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Alteration Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3700,9 +3454,7 @@
                     "card_id": "ec010001-0000-4000-8000-000000000001",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -3728,9 +3480,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3758,9 +3508,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3788,9 +3536,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3818,9 +3564,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3847,9 +3591,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3876,9 +3618,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3905,9 +3645,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3934,9 +3672,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3959,9 +3695,7 @@
                     "config": {
                         "placeholder": "",
                         "labelValueType": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ]
+                        "i18n_properties": ["placeholder"]
                     },
                     "id": "e8d527d7-f939-4ae8-8b7c-bced7cbdbe38",
                     "label": {
@@ -3982,9 +3716,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Describe scope and approach for archaeological excavation",
                         "maxLength": null,
                         "placeholder": {
@@ -4007,9 +3739,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Recording petroglyphs policy (per Bulletin 26)",
                         "placeholder": {
                             "en": ""
@@ -4029,9 +3759,7 @@
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4050,9 +3778,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4076,9 +3802,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4126,9 +3850,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4155,9 +3877,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4184,9 +3904,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4213,9 +3931,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4242,9 +3958,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Project Description",
                         "maxLength": null,
                         "placeholder": {
@@ -4267,9 +3981,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4293,9 +4005,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4322,9 +4032,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4351,9 +4059,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4380,9 +4086,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4405,9 +4109,7 @@
                     "config": {
                         "placeholder": "",
                         "labelValueType": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ]
+                        "i18n_properties": ["placeholder"]
                     },
                     "id": "e1a0000b-0000-0000-0000-000000000002",
                     "label": {
@@ -4428,9 +4130,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -6402,10 +6102,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6462,10 +6159,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6497,10 +6191,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6608,10 +6299,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6643,10 +6331,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6678,10 +6363,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6713,10 +6395,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6873,10 +6552,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6933,10 +6609,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7018,10 +6691,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7183,10 +6853,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7368,10 +7035,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7403,10 +7067,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7563,10 +7224,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7646,10 +7304,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7842,10 +7497,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8002,10 +7654,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8185,10 +7834,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8219,10 +7865,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8279,10 +7922,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8337,10 +7977,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8372,10 +8009,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8481,10 +8115,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8641,10 +8272,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8701,10 +8329,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9259,10 +8884,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9419,10 +9041,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9479,10 +9098,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9564,10 +9180,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9649,10 +9262,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9734,10 +9344,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10047,10 +9654,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10233,10 +9837,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10268,10 +9869,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10303,10 +9901,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10645,10 +10240,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10730,10 +10322,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10765,10 +10354,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10948,10 +10534,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10983,10 +10566,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11018,10 +10598,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11078,10 +10655,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11198,7 +10772,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Collection of Materials and Sampling",
+                    "name": "Material Collection",
                     "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
                     "nodeid": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
