@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:arches="https://localhost/bcap/"
+>
+  <skos:Concept rdf:about="https://localhost/bcap/1fd06409-d6f6-4154-b505-507acbf81d07">
+    <skos:inScheme>
+      <skos:ConceptScheme rdf:about="https://localhost/bcap/24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb">
+        <dcterms:title>Sampled Material Type</dcterms:title>
+      </skos:ConceptScheme>
+    </skos:inScheme>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/1fd06409-d6f6-4154-b505-507acbf81d07</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Micro debitage identification and assessment</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where micro debitage may be present, how will it be identified and assessed?</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/fac00c8e-56bc-4fc1-9e34-fa0e30a4aa40">
+    <skos:inScheme rdf:resource="https://localhost/bcap/24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/fac00c8e-56bc-4fc1-9e34-fa0e30a4aa40</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Fire Altered Rock (FAR) collection and analysis</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where Fire Altered Rock (FAR) may be present, how will it be collected and analyzed?</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/73ec8dd7-bd0e-4228-a4b7-fbe611077bb6">
+    <skos:inScheme rdf:resource="https://localhost/bcap/24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/73ec8dd7-bd0e-4228-a4b7-fbe611077bb6</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Hearth sampling and analysis</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where hearths may be present, how will they be sampled and analyzed?</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/43ee3b66-ab1d-4da7-8a08-ea01f33baef8">
+    <skos:inScheme rdf:resource="https://localhost/bcap/24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/43ee3b66-ab1d-4da7-8a08-ea01f33baef8</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Midden vertebrate/invertebrate sampling</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where midden deposits are anticipated, how will vertebrates and invertebrates be sampled?</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/bfdaba5a-8290-4d12-8104-89d8ac425d68">
+    <skos:inScheme rdf:resource="https://localhost/bcap/24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/bfdaba5a-8290-4d12-8104-89d8ac425d68</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Other</skos:prefLabel>
+  </skos:Concept>
+</rdf:RDF>

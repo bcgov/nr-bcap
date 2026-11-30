@@ -9258,17 +9258,25 @@ components:
       properties:
         collection_approach:
           allOf:
+          - $ref: '#/components/schemas/ReferenceAliasedNodeData'
+          nullable: true
+        collection_approach_details:
+          allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
         collection_additional_comments:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+        sampled_material_type:
+          allOf:
+          - $ref: '#/components/schemas/ReferenceAliasedNodeData'
+          nullable: true
         sampled_material_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-        confirms_sampling_aligns:
+        does_sampling_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -9278,7 +9286,11 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Sampling Non Alignment Rationale
-        confirms_material_analysis_aligns:
+        sampled_material_additional_comments:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+        does_material_analysis_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -9288,7 +9300,7 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Material Analysis Non Alignment Rationale
-        confirms_sample_analysis_aligns:
+        does_sample_analysis_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -9298,7 +9310,7 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Sample Analysis Non Alignment Rationale
-        confirms_significance_aligns:
+        does_significance_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -9308,7 +9320,7 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Significance Non Alignment Rationale
-        confirms_impacts_assessment_aligns:
+        does_impacts_assessment_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true

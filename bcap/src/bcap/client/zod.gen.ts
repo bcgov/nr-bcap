@@ -2389,18 +2389,21 @@ export const zHcaPermitApplicationHipPreviousStudiesTile = z.object({
 });
 
 export const zHcaPermitApplicationMaterialCollectionAliasedData = z.object({
-    collection_approach: zStringAliasedNodeData.nullish(),
+    collection_approach: zReferenceAliasedNodeData.nullish(),
+    collection_approach_details: zStringAliasedNodeData.nullish(),
     collection_additional_comments: zStringAliasedNodeData.nullish(),
+    sampled_material_type: zReferenceAliasedNodeData.nullish(),
     sampled_material_approach: zStringAliasedNodeData.nullish(),
-    confirms_sampling_aligns: zBooleanAliasedNodeData.nullish(),
+    does_sampling_align: zBooleanAliasedNodeData.nullish(),
     sampling_non_alignment: zStringAliasedNodeData.nullish(),
-    confirms_material_analysis_aligns: zBooleanAliasedNodeData.nullish(),
+    sampled_material_additional_comments: zStringAliasedNodeData.nullish(),
+    does_material_analysis_align: zBooleanAliasedNodeData.nullish(),
     material_analysis_non_alignment: zStringAliasedNodeData.nullish(),
-    confirms_sample_analysis_aligns: zBooleanAliasedNodeData.nullish(),
+    does_sample_analysis_align: zBooleanAliasedNodeData.nullish(),
     sample_analysis_non_alignment: zStringAliasedNodeData.nullish(),
-    confirms_significance_aligns: zBooleanAliasedNodeData.nullish(),
+    does_significance_align: zBooleanAliasedNodeData.nullish(),
     significance_non_alignment: zStringAliasedNodeData.nullish(),
-    confirms_impacts_assessment_aligns: zBooleanAliasedNodeData.nullish(),
+    does_impacts_assessment_align: zBooleanAliasedNodeData.nullish(),
     impacts_assessment_non_alignment: zStringAliasedNodeData.nullish(),
     collection_additional_discussion: zStringAliasedNodeData.nullish()
 });
@@ -8243,18 +8246,21 @@ export const zHcaPermitApplicationHipPreviousStudiesTileWritable = z.object({
 });
 
 export const zHcaPermitApplicationMaterialCollectionAliasedDataWritable = z.object({
-    collection_approach: zStringAliasedNodeDataWritable.nullish(),
+    collection_approach: zReferenceAliasedNodeDataWritable.nullish(),
+    collection_approach_details: zStringAliasedNodeDataWritable.nullish(),
     collection_additional_comments: zStringAliasedNodeDataWritable.nullish(),
+    sampled_material_type: zReferenceAliasedNodeDataWritable.nullish(),
     sampled_material_approach: zStringAliasedNodeDataWritable.nullish(),
-    confirms_sampling_aligns: zBooleanAliasedNodeDataWritable.nullish(),
+    does_sampling_align: zBooleanAliasedNodeDataWritable.nullish(),
     sampling_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    confirms_material_analysis_aligns: zBooleanAliasedNodeDataWritable.nullish(),
+    sampled_material_additional_comments: zStringAliasedNodeDataWritable.nullish(),
+    does_material_analysis_align: zBooleanAliasedNodeDataWritable.nullish(),
     material_analysis_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    confirms_sample_analysis_aligns: zBooleanAliasedNodeDataWritable.nullish(),
+    does_sample_analysis_align: zBooleanAliasedNodeDataWritable.nullish(),
     sample_analysis_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    confirms_significance_aligns: zBooleanAliasedNodeDataWritable.nullish(),
+    does_significance_align: zBooleanAliasedNodeDataWritable.nullish(),
     significance_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    confirms_impacts_assessment_aligns: zBooleanAliasedNodeDataWritable.nullish(),
+    does_impacts_assessment_align: zBooleanAliasedNodeDataWritable.nullish(),
     impacts_assessment_non_alignment: zStringAliasedNodeDataWritable.nullish(),
     collection_additional_discussion: zStringAliasedNodeDataWritable.nullish()
 });

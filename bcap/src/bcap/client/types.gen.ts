@@ -3352,18 +3352,21 @@ export type HcaPermitApplicationHipRecordedArchaeologicalSitesTile = {
 };
 
 export type HcaPermitApplicationMaterialCollectionAliasedData = {
-    collection_approach?: StringAliasedNodeData | null;
+    collection_approach?: ReferenceAliasedNodeData | null;
+    collection_approach_details?: StringAliasedNodeData | null;
     collection_additional_comments?: StringAliasedNodeData | null;
+    sampled_material_type?: ReferenceAliasedNodeData | null;
     sampled_material_approach?: StringAliasedNodeData | null;
-    confirms_sampling_aligns?: BooleanAliasedNodeData | null;
+    does_sampling_align?: BooleanAliasedNodeData | null;
     sampling_non_alignment?: StringAliasedNodeData | null;
-    confirms_material_analysis_aligns?: BooleanAliasedNodeData | null;
+    sampled_material_additional_comments?: StringAliasedNodeData | null;
+    does_material_analysis_align?: BooleanAliasedNodeData | null;
     material_analysis_non_alignment?: StringAliasedNodeData | null;
-    confirms_sample_analysis_aligns?: BooleanAliasedNodeData | null;
+    does_sample_analysis_align?: BooleanAliasedNodeData | null;
     sample_analysis_non_alignment?: StringAliasedNodeData | null;
-    confirms_significance_aligns?: BooleanAliasedNodeData | null;
+    does_significance_align?: BooleanAliasedNodeData | null;
     significance_non_alignment?: StringAliasedNodeData | null;
-    confirms_impacts_assessment_aligns?: BooleanAliasedNodeData | null;
+    does_impacts_assessment_align?: BooleanAliasedNodeData | null;
     impacts_assessment_non_alignment?: StringAliasedNodeData | null;
     collection_additional_discussion?: StringAliasedNodeData | null;
 };
@@ -11841,18 +11844,21 @@ export type HcaPermitApplicationHipRecordedArchaeologicalSitesTileWritable = {
 };
 
 export type HcaPermitApplicationMaterialCollectionAliasedDataWritable = {
-    collection_approach?: StringAliasedNodeDataWritable | null;
+    collection_approach?: ReferenceAliasedNodeDataWritable | null;
+    collection_approach_details?: StringAliasedNodeDataWritable | null;
     collection_additional_comments?: StringAliasedNodeDataWritable | null;
+    sampled_material_type?: ReferenceAliasedNodeDataWritable | null;
     sampled_material_approach?: StringAliasedNodeDataWritable | null;
-    confirms_sampling_aligns?: BooleanAliasedNodeDataWritable | null;
+    does_sampling_align?: BooleanAliasedNodeDataWritable | null;
     sampling_non_alignment?: StringAliasedNodeDataWritable | null;
-    confirms_material_analysis_aligns?: BooleanAliasedNodeDataWritable | null;
+    sampled_material_additional_comments?: StringAliasedNodeDataWritable | null;
+    does_material_analysis_align?: BooleanAliasedNodeDataWritable | null;
     material_analysis_non_alignment?: StringAliasedNodeDataWritable | null;
-    confirms_sample_analysis_aligns?: BooleanAliasedNodeDataWritable | null;
+    does_sample_analysis_align?: BooleanAliasedNodeDataWritable | null;
     sample_analysis_non_alignment?: StringAliasedNodeDataWritable | null;
-    confirms_significance_aligns?: BooleanAliasedNodeDataWritable | null;
+    does_significance_align?: BooleanAliasedNodeDataWritable | null;
     significance_non_alignment?: StringAliasedNodeDataWritable | null;
-    confirms_impacts_assessment_aligns?: BooleanAliasedNodeDataWritable | null;
+    does_impacts_assessment_align?: BooleanAliasedNodeDataWritable | null;
     impacts_assessment_non_alignment?: StringAliasedNodeDataWritable | null;
     collection_additional_discussion?: StringAliasedNodeDataWritable | null;
 };
