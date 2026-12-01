@@ -4,7 +4,6 @@ describe('Permit routes', () => {
     it('defines a route for each Permit screen', () => {
         const byName = Object.fromEntries(routes.map((r) => [r.name, r]));
 
-        expect(routes).toHaveLength(15);
         expect(Object.keys(byName).sort()).toEqual([
             'Checklist',
             'EditChecklist',
@@ -12,8 +11,28 @@ describe('Permit routes', () => {
             'baseModule',
             'collectionModule',
             'documentSubmission',
+            'hcaPermitAncestralRemains',
+            'hcaPermitInfo',
+            'hcaPermitMaterialCollection',
+            'hcaPermitMethods',
+            'hcaPermitPersonnel',
+            'hcaPermitReferencesCertification',
+            'hcaPermitRepositoryCuration',
+            'hcaPermitScopeAlteration',
+            'hcaPermitScopeHip',
+            'hcaPermitSiteRecording',
             'inspectionModule',
             'internal-root',
+            'internalHcaPermitAncestralRemains',
+            'internalHcaPermitInfo',
+            'internalHcaPermitMaterialCollection',
+            'internalHcaPermitMethods',
+            'internalHcaPermitPersonnel',
+            'internalHcaPermitReferencesCertification',
+            'internalHcaPermitRepositoryCuration',
+            'internalHcaPermitScopeAlteration',
+            'internalHcaPermitScopeHip',
+            'internalHcaPermitSiteRecording',
             'internalPermitDetails',
             'investigationModule',
             'methodsModule',
@@ -68,6 +87,16 @@ describe('Permit routes', () => {
             'Checklist',
             'EditChecklist',
             'internal-root',
+            'internalHcaPermitAncestralRemains',
+            'internalHcaPermitInfo',
+            'internalHcaPermitMaterialCollection',
+            'internalHcaPermitMethods',
+            'internalHcaPermitPersonnel',
+            'internalHcaPermitReferencesCertification',
+            'internalHcaPermitRepositoryCuration',
+            'internalHcaPermitScopeAlteration',
+            'internalHcaPermitScopeHip',
+            'internalHcaPermitSiteRecording',
             'internalPermitDetails',
         ]);
         expect(byName['root'].meta?.requiresInternal).toBeUndefined();

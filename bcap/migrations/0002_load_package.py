@@ -10,6 +10,7 @@ from arches_controlled_lists.utils.skos import SKOSReader
 class Migration(migrations.Migration):
     dependencies = [
         ("bcap", "0001e_reference_number_widget"),
+        ("bcgov_arches_common", "0002_add_reference_checkbox_widget_mapping"),
     ]
 
     create_resource_proxy_views_sql = """

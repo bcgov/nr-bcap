@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:arches="https://localhost/bcap/"
+>
+  <skos:Concept rdf:about="https://localhost/bcap/6e4e0335-22e4-434a-bdd6-5d9110d5303a">
+    <skos:inScheme>
+      <skos:ConceptScheme rdf:about="https://localhost/bcap/78f0c6cb-0f6d-4e31-a3c0-10058eae55e1">
+        <dcterms:title>Collection Approach</dcterms:title>
+      </skos:ConceptScheme>
+    </skos:inScheme>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/6e4e0335-22e4-434a-bdd6-5d9110d5303a</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Artifacts left in situ (First Nations' request)</skos:prefLabel>
+    <dcterms:description xml:lang="en">At the request of First Nations, artifacts may be left within the site, in a location unlikely to be harmed by unauthorized collection.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/932ea630-97b6-42ab-badc-cf1e0a5deb3f">
+    <skos:inScheme rdf:resource="https://localhost/bcap/78f0c6cb-0f6d-4e31-a3c0-10058eae55e1"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/932ea630-97b6-42ab-badc-cf1e0a5deb3f</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+    <skos:prefLabel xml:lang="en">All archaeological materials collected</skos:prefLabel>
+    <dcterms:description xml:lang="en">All archaeological materials (e.g., artifacts, fauna) will be collected.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/f19e19d4-f71c-4496-bfb0-aeb81ef0f376">
+    <skos:inScheme rdf:resource="https://localhost/bcap/78f0c6cb-0f6d-4e31-a3c0-10058eae55e1"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/f19e19d4-f71c-4496-bfb0-aeb81ef0f376</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Sampling for large lithic scatters (&gt;100 artifacts)</skos:prefLabel>
+    <dcterms:description xml:lang="en">For large lithic scatters (&gt;100 artifacts), sampling may be employed in consultation with the Branch; diagnostic artifacts will be collected, as well as artifacts at risk from proposed development or unauthorized collection.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/ffcb6274-5af3-41c7-bbc9-6f5bd7fb2c0f">
+    <skos:inScheme rdf:resource="https://localhost/bcap/78f0c6cb-0f6d-4e31-a3c0-10058eae55e1"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/ffcb6274-5af3-41c7-bbc9-6f5bd7fb2c0f</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Formed/expedient tools and diagnostic artifacts collected</skos:prefLabel>
+    <dcterms:description xml:lang="en">Formed or expedient tools, diagnostic artifacts, and artifacts which may provide opportunities for additional analysis (e.g., XRF; residue analysis) will be collected.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/65990406-1bfe-4586-8863-d57031a46be3">
+    <skos:inScheme rdf:resource="https://localhost/bcap/78f0c6cb-0f6d-4e31-a3c0-10058eae55e1"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/65990406-1bfe-4586-8863-d57031a46be3</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Debitage not collected</skos:prefLabel>
+    <dcterms:description xml:lang="en">Debitage will not be collected.</dcterms:description>
+  </skos:Concept>
+</rdf:RDF>

@@ -70,7 +70,7 @@ class InternalDashboardService(BaseDashboardService):
                     + [
                         cls.SR.PROCESS_REQUIREMENT,
                         cls.SR.PROCESS_REQUIREMENT_ORDER,
-                        cls.SR.MINISTRY_ASSIGNEE,
+                        cls.SR.REQUIREMENT_MINISTRY_ASSIGNEE,
                     ],
                 ),
                 as_representation=True,
@@ -99,7 +99,7 @@ class InternalDashboardService(BaseDashboardService):
         # and the assignee ids the cards need.
         tiles = chain.from_iterable(requirements_by_permit.values())
         referenced = self._referenced_ids_by_alias(
-            tiles, [self.SR.PROCESS_REQUIREMENT, self.SR.MINISTRY_ASSIGNEE]
+            tiles, [self.SR.PROCESS_REQUIREMENT, self.SR.REQUIREMENT_MINISTRY_ASSIGNEE]
         )
         chosen_by_permit = self._choose_requirements(
             requirements_by_permit, referenced[self.SR.PROCESS_REQUIREMENT]
@@ -109,7 +109,7 @@ class InternalDashboardService(BaseDashboardService):
             assignee_dates=self._assignee_change_dates(chosen_by_permit),
             hca_permits={},
             contributor_names=self._contributor_names(
-                referenced[self.SR.MINISTRY_ASSIGNEE], {}
+                referenced[self.SR.REQUIREMENT_MINISTRY_ASSIGNEE], {}
             ),
             unresolved_counts=self._unresolved_counts_by_permit(
                 service_requests,
@@ -172,7 +172,7 @@ class InternalDashboardService(BaseDashboardService):
         wins). The non-null guard stays in lockstep with _choose_requirements."""
         sr, req = GraphSlugs.BCAP_SERVICE_REQUEST, GraphSlugs.PROCESS_REQUIREMENT
         order_id, child_ng = node_info(sr, cls.SR.PROCESS_REQUIREMENT_ORDER)
-        assignee_id = node_id(sr, cls.SR.MINISTRY_ASSIGNEE)
+        assignee_id = node_id(sr, cls.SR.REQUIREMENT_MINISTRY_ASSIGNEE)
         requirement_id = node_id(sr, cls.SR.PROCESS_REQUIREMENT)
         module_order_id = node_id(sr, cls.SR.MODULE_ORDER)
         status_id, status_ng = node_info(req, cls.PR.REQUIREMENT_STATUS)
@@ -311,7 +311,7 @@ class InternalDashboardService(BaseDashboardService):
             return {}
 
         assignee_node = node_id(
-            GraphSlugs.BCAP_SERVICE_REQUEST, self.SR.MINISTRY_ASSIGNEE
+            GraphSlugs.BCAP_SERVICE_REQUEST, self.SR.REQUIREMENT_MINISTRY_ASSIGNEE
         )
 
         def assignee(column):
@@ -412,7 +412,7 @@ class InternalDashboardService(BaseDashboardService):
         tile = requirement.tile
         core = self._application_core(aliased)
 
-        assignee_id = self._resource_id(tile.aliased_data.ministry_assignee)
+        assignee_id = self._resource_id(tile.aliased_data.requirement_ministry_assignee)
         ministry_assignee_name = data.contributor_names.get(assignee_id, "")
         ministry_assignee_change_date = data.assignee_dates.get(str(tile.pk), "")
         unresolved_messages = data.unresolved_counts.get(str(service_request.pk), 0)

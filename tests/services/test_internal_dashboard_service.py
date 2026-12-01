@@ -364,7 +364,8 @@ class DashboardServiceTests(_DashboardServiceData, TestCase):
         _, permits = self.service._permits(DashboardFilter())
         by_permit = self.service._requirement_tiles_by_permit(permits)
         assignee_ids = self.service._referenced_ids(
-            chain.from_iterable(by_permit.values()), self.service.SR.MINISTRY_ASSIGNEE
+            chain.from_iterable(by_permit.values()),
+            self.service.SR.REQUIREMENT_MINISTRY_ASSIGNEE,
         )
 
         names = self.service._contributor_names(assignee_ids, {})

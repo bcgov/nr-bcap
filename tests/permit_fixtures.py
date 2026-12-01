@@ -58,9 +58,13 @@ class RequirementRow:
     assignee: object = None
 
 
-def attach_module(builder, admin, rows, name="Permit Review", order=1):
+def attach_module(
+    builder, admin, rows, name="Permit Review", order=1, assignee_alias=None
+):
     """Attach a process_module tile under the admin group, nesting one
     process_requirement child per RequirementRow."""
+    if assignee_alias is None:
+        assignee_alias = pa.MINISTRY_ASSIGNEE
     builder.prune_blank_tiles(admin, pa_groups.PROCESS_MODULE, pa.MODULE_NAME)
     module = builder.append_blank_tile_for_group(
         admin,
@@ -80,7 +84,7 @@ def attach_module(builder, admin, rows, name="Permit Review", order=1):
             module, pa.PROCESS_REQUIREMENT, values
         )
         if row.assignee is not None:
-            child.aliased_data.ministry_assignee = row.assignee
+            setattr(child.aliased_data, assignee_alias, row.assignee)
     return module
 
 
@@ -139,7 +143,9 @@ def build_service_request(
         resource, sr_groups.SERVICE_REQUEST_ADMIN, values
     )
     if rows:
-        attach_module(builder, admin, rows)
+        attach_module(
+            builder, admin, rows, assignee_alias=sr.REQUIREMENT_MINISTRY_ASSIGNEE
+        )
     else:
         builder.prune_blank_tiles(admin, sr_groups.PROCESS_MODULE, sr.MODULE_NAME)
     resource.save(**builder.save_kwargs)

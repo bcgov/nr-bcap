@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:arches="https://localhost/bcap/"
+>
+  <skos:Concept rdf:about="https://localhost/bcap/25116d5b-95dc-41b3-9b0f-3bff557beeed">
+    <skos:inScheme>
+      <skos:ConceptScheme rdf:about="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b">
+        <dcterms:title>Ancestral Remains Management</dcterms:title>
+      </skos:ConceptScheme>
+    </skos:inScheme>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/25116d5b-95dc-41b3-9b0f-3bff557beeed</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Management plan based on First Nations discussions</skos:prefLabel>
+    <dcterms:description xml:lang="en">The management plan for ancestral remains/burial places for this project is based on discussion with affected First Nations. Provide details on nature of discussions and First Nations engaged.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/70a24625-fa8a-47b5-aa48-22286c8225b6">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/70a24625-fa8a-47b5-aa48-22286c8225b6</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Management plan aligns with First Nations' policies</skos:prefLabel>
+    <dcterms:description xml:lang="en">The management plan for ancestral remains/burial places for this project aligns with affected First Nations' policies. Indicate which First Nations' policies will be followed.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/7f079a32-60be-4d15-b224-066d31578d57">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/7f079a32-60be-4d15-b224-066d31578d57</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Burial features identified, classified, and recorded</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where burial features are believed to be present, the field director will describe the basis for their identification and cite the appropriate classification scheme(s) (e.g., Mathews 2006). In addition to standard archaeological site recording, ancestral remains and burial features will be recorded to include, at minimum: horizontal and vertical extent, orientation and position, inventory of skeletal remains and grave inclusions, and integrity.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/a17af004-9434-4e9b-a858-f6b8fd28dd5b">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/a17af004-9434-4e9b-a858-f6b8fd28dd5b</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Basic osteological data recorded</skos:prefLabel>
+    <dcterms:description xml:lang="en">Where possible, basic osteological data will be recorded (e.g., minimum number of individuals, sex, age, stature, and any evidence of trauma, disease, and cultural modification).</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/ab384bc3-dae9-4279-b45e-b65a685b7f9c">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/ab384bc3-dae9-4279-b45e-b65a685b7f9c</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Reburial within permit area following First Nations protocols</skos:prefLabel>
+    <dcterms:description xml:lang="en">In consultation with all involved parties (e.g., descendent communities, property owner, etc.), efforts will be made to rebury the remains and associated grave goods following First Nations protocols, within the permit area, preferably within the archaeological site, in an area unlikely to be disturbed in the future.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/e9f3412b-5944-4efd-8c04-a99f7364f54f">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/e9f3412b-5944-4efd-8c04-a99f7364f54f</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Reburial within or near original archaeological site</skos:prefLabel>
+    <dcterms:description xml:lang="en">The reburial location is within or near the original archaeological site; it will be mapped and recorded on the site form under that Borden number.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/e8c9e91f-928a-4b2e-80c6-9fb3ded4ccaa">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/e8c9e91f-928a-4b2e-80c6-9fb3ded4ccaa</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Reburial not near original archaeological site</skos:prefLabel>
+    <dcterms:description xml:lang="en">The proposed reburial location is not anticipated to be near the original archaeological site.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/b71a073b-9c6a-4fd0-ac2c-2f7ce90c5688">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/b71a073b-9c6a-4fd0-ac2c-2f7ce90c5688</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Remains recovered and placed in secure storage</skos:prefLabel>
+    <dcterms:description xml:lang="en">If ancestral remains cannot be avoided in situ and consultation between First Nations, the Branch, and other concerned parties determines that relocation or reburial is the most appropriate option, the remains will be respectfully recovered by an archaeologist with osteological expertise and placed in secure storage (i.e., in the care of the consultant unless otherwise specified below) with associated grave goods until ready for final disposition.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/81e8f25f-d215-4a3a-b6d7-fed84567678b">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/81e8f25f-d215-4a3a-b6d7-fed84567678b</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Fragmentary/isolated remains in secure storage pending disposition</skos:prefLabel>
+    <dcterms:description xml:lang="en">Fragmentary or isolated ancestral remains identified during post-field analysis will be kept in secure storage pending final disposition.</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/c0655850-e7f4-41b3-bb42-7fdd2a76b85f">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/c0655850-e7f4-41b3-bb42-7fdd2a76b85f</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Alternate secure storage location used</skos:prefLabel>
+    <dcterms:description xml:lang="en">Another location will be used as secure storage when ancestral remains are identified and cannot be immediately reinterred. Provide location details (e.g., address, UTM, etc.).</dcterms:description>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://localhost/bcap/8d78bf42-4b7a-464c-8729-f2463b1fc2da">
+    <skos:inScheme rdf:resource="https://localhost/bcap/3a81affa-65d2-4d26-b514-5d6b01d14c4b"/>
+    <dcterms:identifier>https://localhost/bcap/plugins/controlled-list-manager/item/8d78bf42-4b7a-464c-8729-f2463b1fc2da</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Other</skos:prefLabel>
+  </skos:Concept>
+</rdf:RDF>
