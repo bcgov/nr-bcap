@@ -712,7 +712,7 @@ export const zBcapMessageArchivedByTile = z.object({
 export const zBcapServiceRequestProcessRequirementAliasedData = z.object({
     process_requirement: zResourceInstanceAliasedNodeData.nullish(),
     process_requirement_order: zNumberAliasedNodeData.nullable(),
-    ministry_assignee: zResourceInstanceAliasedNodeData.nullish()
+    requirement_ministry_assignee: zResourceInstanceAliasedNodeData.nullish()
 });
 
 export const zBcapServiceRequestProcessRequirementTile = z.object({
@@ -2002,7 +2002,7 @@ export const zBcapServiceRequestProposedProjectTile = z.object({
 });
 
 export const zBcapServiceRequestServiceRequestAdminAliasedData = z.object({
-    ministry_assignee_n1: zResourceInstanceAliasedNodeData.nullish(),
+    request_ministry_assignee: zResourceInstanceAliasedNodeData.nullish(),
     application_submission_date: zDateAliasedNodeData.nullish(),
     service_request_completion_target: zNumberAliasedNodeData.nullish(),
     process_module: z.array(zBcapServiceRequestProcessModuleTile).nullish()
@@ -6659,7 +6659,7 @@ export const zBcapMessageArchivedByTileWritable = z.object({
 export const zBcapServiceRequestProcessRequirementAliasedDataWritable = z.object({
     process_requirement: zResourceInstanceAliasedNodeDataWritable.nullish(),
     process_requirement_order: zNumberAliasedNodeDataWritable.nullable(),
-    ministry_assignee: zResourceInstanceAliasedNodeDataWritable.nullish()
+    requirement_ministry_assignee: zResourceInstanceAliasedNodeDataWritable.nullish()
 });
 
 export const zBcapServiceRequestProcessRequirementTileWritable = z.object({
@@ -7901,7 +7901,7 @@ export const zBcapServiceRequestProposedProjectTileWritable = z.object({
 });
 
 export const zBcapServiceRequestServiceRequestAdminAliasedDataWritable = z.object({
-    ministry_assignee_n1: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    request_ministry_assignee: zResourceInstanceAliasedNodeDataWritable.nullish(),
     application_submission_date: zDateAliasedNodeDataWritable.nullish(),
     service_request_completion_target: zNumberAliasedNodeDataWritable.nullish(),
     process_module: z.array(zBcapServiceRequestProcessModuleTileWritable).nullish()

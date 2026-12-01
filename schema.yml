@@ -6355,10 +6355,11 @@ components:
           - $ref: '#/components/schemas/NumberAliasedNodeData'
           nullable: true
           description: Enter number
-        ministry_assignee:
+        requirement_ministry_assignee:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
+          title: Ministry Assignee
       required:
       - process_requirement_order
     Bcap_Service_Request_Process_Requirement_Tile:
@@ -6510,7 +6511,7 @@ components:
     Bcap_Service_Request_Service_Request_Admin_Aliased_Data:
       type: object
       properties:
-        ministry_assignee_n1:
+        request_ministry_assignee:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true

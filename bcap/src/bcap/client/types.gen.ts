@@ -1944,7 +1944,7 @@ export type BcapServiceRequestProcessRequirementAliasedData = {
      * Enter number
      */
     process_requirement_order: NumberAliasedNodeData | null;
-    ministry_assignee?: ResourceInstanceAliasedNodeData | null;
+    requirement_ministry_assignee?: ResourceInstanceAliasedNodeData | null;
 };
 
 export type BcapServiceRequestProcessRequirementTile = {
@@ -2018,7 +2018,7 @@ export type BcapServiceRequestResourceAliasedData = {
 };
 
 export type BcapServiceRequestServiceRequestAdminAliasedData = {
-    ministry_assignee_n1?: ResourceInstanceAliasedNodeData | null;
+    request_ministry_assignee?: ResourceInstanceAliasedNodeData | null;
     /**
      * Enter date
      */
@@ -10675,7 +10675,7 @@ export type BcapServiceRequestProcessRequirementAliasedDataWritable = {
      * Enter number
      */
     process_requirement_order: NumberAliasedNodeDataWritable | null;
-    ministry_assignee?: ResourceInstanceAliasedNodeDataWritable | null;
+    requirement_ministry_assignee?: ResourceInstanceAliasedNodeDataWritable | null;
 };
 
 export type BcapServiceRequestProcessRequirementTileWritable = {
@@ -10749,7 +10749,7 @@ export type BcapServiceRequestResourceAliasedDataWritable = {
 };
 
 export type BcapServiceRequestServiceRequestAdminAliasedDataWritable = {
-    ministry_assignee_n1?: ResourceInstanceAliasedNodeDataWritable | null;
+    request_ministry_assignee?: ResourceInstanceAliasedNodeDataWritable | null;
     /**
      * Enter date
      */
