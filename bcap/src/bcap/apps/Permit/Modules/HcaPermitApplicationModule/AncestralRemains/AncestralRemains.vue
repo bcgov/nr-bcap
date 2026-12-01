@@ -1,0 +1,86 @@
+<script setup lang="ts">
+import WorkflowStepper from '@/bcap/apps/Permit/Modules/WorkflowStepper.vue';
+import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
+import { useDraftStore } from '@/bcap/stores/draft.ts';
+import {
+    createSectionDraft,
+    fetchWorkflowSession,
+    setRequirementStatus,
+} from '@/bcap/apps/Permit/api.ts';
+import { useRoute, useRouter } from 'vue-router';
+import type { ArchesDraftData } from '@/bcap/types.ts';
+
+import Step1_AncestralRemains from './steps/Step1_AncestralRemains.vue';
+
+const SECTION = 'ancestral_remains';
+
+const steps = [
+    { label: 'Ancestral Remains', component: Step1_AncestralRemains },
+];
+
+const draft = useDraftStore();
+const route = useRoute();
+const router = useRouter();
+
+const beforeRender = async () => {
+    const isViewOnly = !!route.query.view;
+    const requirementId = route.query.requirementId as string | undefined;
+    const sessionId =
+        (route.query.sessionId as string | undefined) ??
+        (route.query.permit as string | undefined) ??
+        requirementId ??
+        crypto.randomUUID();
+    try {
+        let sectionDraft = null;
+        try {
+            const session = await fetchWorkflowSession(
+                GraphSlug.HcaPermitApplication,
+                sessionId,
+            );
+            sectionDraft =
+                session.drafts.find((d) => d.section === SECTION) ?? null;
+        } catch {
+            // No session yet — fall through to create (or bail in view mode).
+        }
+        if (sectionDraft === null) {
+            if (isViewOnly) return;
+            sectionDraft = await createSectionDraft(
+                GraphSlug.HcaPermitApplication,
+                SECTION,
+                sessionId,
+            );
+        }
+        draft.loadDraft(
+            sectionDraft.id,
+            (sectionDraft.data || {}) as ArchesDraftData,
+            sectionDraft.current_step || '',
+        );
+        if (!isViewOnly && !route.query.sessionId) {
+            router.replace({ query: { ...route.query, sessionId } });
+        }
+    } catch {
+        // The stepper's saveError banner will surface any subsequent save failure.
+    }
+};
+
+const submit = async () => {
+    await draft.saveNow();
+    const requirementId = route.query.requirementId as string | undefined;
+    if (requirementId) {
+        await setRequirementStatus(requirementId, 'Completed');
+    }
+    return null;
+};
+</script>
+
+<template>
+    <WorkflowStepper
+        :graph-slug="GraphSlug.HcaPermitApplication"
+        title="HCA Permit Application — Ancestral Remains"
+        :steps="steps"
+        submit-label="Save Section"
+        :submit="submit"
+        :view-only="!!route.query.view"
+        :before-render="beforeRender"
+    />
+</template>

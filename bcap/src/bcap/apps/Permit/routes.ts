@@ -114,6 +114,30 @@ const routes = [
         () =>
             import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/SiteRecording/SiteRecording.vue'),
     ),
+    ...dualRoute(
+        'hcaPermitApplication/materialCollection',
+        'hcaPermitMaterialCollection',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/MaterialCollection/MaterialCollection.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/ancestralRemains',
+        'hcaPermitAncestralRemains',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/AncestralRemains/AncestralRemains.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/repositoryCuration',
+        'hcaPermitRepositoryCuration',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/RepositoryCuration/RepositoryCuration.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/referencesCertification',
+        'hcaPermitReferencesCertification',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ReferencesCertification/ReferencesCertification.vue'),
+    ),
     {
         path: arches.urls.plugin('submissions/collectionModule'),
         name: 'collectionModule',
@@ -209,6 +233,14 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     internalHcaPermitScopeAlteration: string;
     hcaPermitSiteRecording: string;
     internalHcaPermitSiteRecording: string;
+    hcaPermitMaterialCollection: string;
+    internalHcaPermitMaterialCollection: string;
+    hcaPermitAncestralRemains: string;
+    internalHcaPermitAncestralRemains: string;
+    hcaPermitRepositoryCuration: string;
+    internalHcaPermitRepositoryCuration: string;
+    hcaPermitReferencesCertification: string;
+    internalHcaPermitReferencesCertification: string;
     collectionModule: string;
     inspectionModule: string;
     investigationModule: string;
@@ -239,6 +271,15 @@ const routeNames: ExternalPermitRouteNamesType = {
     internalHcaPermitScopeAlteration: 'internalHcaPermitScopeAlteration',
     hcaPermitSiteRecording: 'hcaPermitSiteRecording',
     internalHcaPermitSiteRecording: 'internalHcaPermitSiteRecording',
+    hcaPermitMaterialCollection: 'hcaPermitMaterialCollection',
+    internalHcaPermitMaterialCollection: 'internalHcaPermitMaterialCollection',
+    hcaPermitAncestralRemains: 'hcaPermitAncestralRemains',
+    internalHcaPermitAncestralRemains: 'internalHcaPermitAncestralRemains',
+    hcaPermitRepositoryCuration: 'hcaPermitRepositoryCuration',
+    internalHcaPermitRepositoryCuration: 'internalHcaPermitRepositoryCuration',
+    hcaPermitReferencesCertification: 'hcaPermitReferencesCertification',
+    internalHcaPermitReferencesCertification:
+        'internalHcaPermitReferencesCertification',
     collectionModule: 'collectionModule',
     inspectionModule: 'inspectionModule',
     investigationModule: 'investigationModule',

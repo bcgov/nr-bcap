@@ -90,6 +90,19 @@
             "graph_slug": "hca_permit_application"
         },
         {
+            "id": "REQ-COLLECTION-006B",
+            "name": "Collection of Materials & Sampling",
+            "type": "Workflow",
+            "internal": false,
+            "due": null,
+            "notes": "",
+            "satisfied": false,
+            "process_status": "Required",
+            "sub_requirements": [],
+            "workflow_slug": "submissions/hcaPermitApplication/materialCollection",
+            "graph_slug": "hca_permit_application"
+        },
+        {
             "id": "REQ-REMAINS-007",
             "name": "Ancestral Remains",
             "type": "Workflow",
@@ -99,8 +112,8 @@
             "satisfied": false,
             "process_status": "Required",
             "sub_requirements": [],
-            "workflow_slug": "submissions/baseModule",
-            "graph_slug": "permit_application"
+            "workflow_slug": "submissions/hcaPermitApplication/ancestralRemains",
+            "graph_slug": "hca_permit_application"
         },
         {
             "id": "REQ-REMAINS-008",
@@ -112,8 +125,8 @@
             "satisfied": false,
             "process_status": "Required",
             "sub_requirements": [],
-            "workflow_slug": "submissions/baseModule",
-            "graph_slug": "permit_application"
+            "workflow_slug": "submissions/hcaPermitApplication/repositoryCuration",
+            "graph_slug": "hca_permit_application"
         },
         {
             "id": "REQ-CERTIFICATION-010",
@@ -125,8 +138,8 @@
             "satisfied": false,
             "process_status": "Required",
             "sub_requirements": [],
-            "workflow_slug": "submissions/baseModule",
-            "graph_slug": "permit_application"
+            "workflow_slug": "submissions/hcaPermitApplication/referencesCertification",
+            "graph_slug": "hca_permit_application"
         },
         {
             "id": "REQ-2026-001",
