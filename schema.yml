@@ -8737,6 +8737,61 @@ components:
       - name
       - principaluser
       - resource_instance_lifecycle_state
+    Hca_Permit_Application_Additional_Repository_Aliased_Data:
+      type: object
+      properties:
+        additional_repository:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+    Hca_Permit_Application_Additional_Repository_Tile:
+      type: object
+      properties:
+        tileid:
+          type: string
+          format: uuid
+          nullable: true
+        resourceinstance:
+          type: string
+          format: uuid
+          nullable: true
+        nodegroup:
+          type: string
+          format: uuid
+          nullable: true
+        parenttile:
+          type: string
+          format: uuid
+          nullable: true
+        aliased_data:
+          $ref: '#/components/schemas/Hca_Permit_Application_Additional_Repository_Aliased_Data'
+        sortorder:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        provisionaledits:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: object
+            properties:
+              value:
+                type: object
+                additionalProperties: true
+              status:
+                type: string
+              action:
+                type: string
+              reviewer:
+                type: integer
+                nullable: true
+              timestamp:
+                type: string
+                nullable: true
+              reviewtimestamp:
+                type: string
+                nullable: true
     Hca_Permit_Application_Affected_Archaeological_Site_Aliased_Data:
       type: object
       properties:
@@ -9960,16 +10015,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Schedule Non Alignment Description
-        archaeologist_certification_date:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
         archaeologist_certification_name:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Permit Applicant Name
+        archaeologist_certification_date:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
         proponent_certification_date:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
@@ -9978,12 +10031,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Proponent Name
         proponent_certification_affiliation:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Proponent Affiliation
     Hca_Permit_Application_References_Certification_Tile:
       type: object
       properties:
@@ -10112,6 +10163,11 @@ components:
     Hca_Permit_Application_Repository_Curation_Aliased_Data:
       type: object
       properties:
+        additional_repository:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hca_Permit_Application_Additional_Repository_Tile'
+          nullable: true
         repository_contacted:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -10121,27 +10177,10 @@ components:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
           title: Repository Written Confirmation Received
-        repository_contact_name:
+        repository:
           allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
-        repository_name:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        repository_address:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        repository_phone:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        repository_email:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          title: Repository Email or Fax
         has_multiple_repositories:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -10150,28 +10189,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-        additional_repository_name:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        additional_repository_contact_name:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        additional_repository_address:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        additional_repository_phone:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-        additional_repository_email:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          title: Additional Repository Email or Fax
-        confirms_repository_materials_align:
+        does_repository_materials_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -10180,12 +10198,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Repository Materials Non Alignment Rationale
+        alternate_disposition:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
         repository_additional_comments:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Additional Comments
     Hca_Permit_Application_Repository_Curation_Tile:
       type: object
       properties:

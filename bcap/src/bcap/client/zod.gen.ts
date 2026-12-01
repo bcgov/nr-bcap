@@ -755,6 +755,27 @@ export const zContributorAssociatedOrganizationTile = z.object({
     })).nullish()
 });
 
+export const zHcaPermitApplicationAdditionalRepositoryAliasedData = z.object({
+    additional_repository: zResourceInstanceAliasedNodeData.nullish()
+});
+
+export const zHcaPermitApplicationAdditionalRepositoryTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zHcaPermitApplicationAdditionalRepositoryAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAssessmentOversightResponsibilityAliasedData = z.object({
     cultural_area: zReferenceAliasedNodeData.nullish(),
     responsible_person: zResourceInstanceAliasedNodeData.nullish(),
@@ -2537,8 +2558,8 @@ export const zHcaPermitApplicationReferencesCertificationAliasedData = z.object(
     references_cited: zStringAliasedNodeData.nullish(),
     follows_schedule_of_deliverables: zBooleanAliasedNodeData.nullish(),
     schedule_non_alignment: zStringAliasedNodeData.nullish(),
-    archaeologist_certification_date: zStringAliasedNodeData.nullish(),
     archaeologist_certification_name: zStringAliasedNodeData.nullish(),
+    archaeologist_certification_date: zStringAliasedNodeData.nullish(),
     proponent_certification_date: zStringAliasedNodeData.nullish(),
     proponent_certification_name: zStringAliasedNodeData.nullish(),
     proponent_certification_affiliation: zStringAliasedNodeData.nullish()
@@ -2644,22 +2665,15 @@ export const zHcaPermitApplicationPermitScopeTile = z.object({
 });
 
 export const zHcaPermitApplicationRepositoryCurationAliasedData = z.object({
+    additional_repository: z.array(zHcaPermitApplicationAdditionalRepositoryTile).nullish(),
     repository_contacted: zBooleanAliasedNodeData.nullish(),
     repository_written_confirmation: zBooleanAliasedNodeData.nullish(),
-    repository_contact_name: zStringAliasedNodeData.nullish(),
-    repository_name: zStringAliasedNodeData.nullish(),
-    repository_address: zStringAliasedNodeData.nullish(),
-    repository_phone: zStringAliasedNodeData.nullish(),
-    repository_email: zStringAliasedNodeData.nullish(),
+    repository: zResourceInstanceAliasedNodeData.nullish(),
     has_multiple_repositories: zBooleanAliasedNodeData.nullish(),
     additional_repository_rationale: zStringAliasedNodeData.nullish(),
-    additional_repository_name: zStringAliasedNodeData.nullish(),
-    additional_repository_contact_name: zStringAliasedNodeData.nullish(),
-    additional_repository_address: zStringAliasedNodeData.nullish(),
-    additional_repository_phone: zStringAliasedNodeData.nullish(),
-    additional_repository_email: zStringAliasedNodeData.nullish(),
-    confirms_repository_materials_align: zBooleanAliasedNodeData.nullish(),
+    does_repository_materials_align: zBooleanAliasedNodeData.nullish(),
     repository_materials_non_alignment: zStringAliasedNodeData.nullish(),
+    alternate_disposition: zStringAliasedNodeData.nullish(),
     repository_additional_comments: zStringAliasedNodeData.nullish()
 });
 
@@ -6688,6 +6702,27 @@ export const zContributorAssociatedOrganizationTileWritable = z.object({
     })).nullish()
 });
 
+export const zHcaPermitApplicationAdditionalRepositoryAliasedDataWritable = z.object({
+    additional_repository: zResourceInstanceAliasedNodeDataWritable.nullish()
+});
+
+export const zHcaPermitApplicationAdditionalRepositoryTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zHcaPermitApplicationAdditionalRepositoryAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAssessmentOversightResponsibilityAliasedDataWritable = z.object({
     cultural_area: zReferenceAliasedNodeDataWritable.nullish(),
     responsible_person: zResourceInstanceAliasedNodeDataWritable.nullish(),
@@ -8394,8 +8429,8 @@ export const zHcaPermitApplicationReferencesCertificationAliasedDataWritable = z
     references_cited: zStringAliasedNodeDataWritable.nullish(),
     follows_schedule_of_deliverables: zBooleanAliasedNodeDataWritable.nullish(),
     schedule_non_alignment: zStringAliasedNodeDataWritable.nullish(),
-    archaeologist_certification_date: zStringAliasedNodeDataWritable.nullish(),
     archaeologist_certification_name: zStringAliasedNodeDataWritable.nullish(),
+    archaeologist_certification_date: zStringAliasedNodeDataWritable.nullish(),
     proponent_certification_date: zStringAliasedNodeDataWritable.nullish(),
     proponent_certification_name: zStringAliasedNodeDataWritable.nullish(),
     proponent_certification_affiliation: zStringAliasedNodeDataWritable.nullish()
@@ -8501,22 +8536,15 @@ export const zHcaPermitApplicationPermitScopeTileWritable = z.object({
 });
 
 export const zHcaPermitApplicationRepositoryCurationAliasedDataWritable = z.object({
+    additional_repository: z.array(zHcaPermitApplicationAdditionalRepositoryTileWritable).nullish(),
     repository_contacted: zBooleanAliasedNodeDataWritable.nullish(),
     repository_written_confirmation: zBooleanAliasedNodeDataWritable.nullish(),
-    repository_contact_name: zStringAliasedNodeDataWritable.nullish(),
-    repository_name: zStringAliasedNodeDataWritable.nullish(),
-    repository_address: zStringAliasedNodeDataWritable.nullish(),
-    repository_phone: zStringAliasedNodeDataWritable.nullish(),
-    repository_email: zStringAliasedNodeDataWritable.nullish(),
+    repository: zResourceInstanceAliasedNodeDataWritable.nullish(),
     has_multiple_repositories: zBooleanAliasedNodeDataWritable.nullish(),
     additional_repository_rationale: zStringAliasedNodeDataWritable.nullish(),
-    additional_repository_name: zStringAliasedNodeDataWritable.nullish(),
-    additional_repository_contact_name: zStringAliasedNodeDataWritable.nullish(),
-    additional_repository_address: zStringAliasedNodeDataWritable.nullish(),
-    additional_repository_phone: zStringAliasedNodeDataWritable.nullish(),
-    additional_repository_email: zStringAliasedNodeDataWritable.nullish(),
-    confirms_repository_materials_align: zBooleanAliasedNodeDataWritable.nullish(),
+    does_repository_materials_align: zBooleanAliasedNodeDataWritable.nullish(),
     repository_materials_non_alignment: zStringAliasedNodeDataWritable.nullish(),
+    alternate_disposition: zStringAliasedNodeDataWritable.nullish(),
     repository_additional_comments: zStringAliasedNodeDataWritable.nullish()
 });
 

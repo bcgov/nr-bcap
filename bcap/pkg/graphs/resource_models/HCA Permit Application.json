@@ -461,6 +461,33 @@
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true
+                },
+                {
+                    "active": true,
+                    "cardid": "e2b00001-0000-0000-0000-000000000022",
+                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
+                    "config": null,
+                    "constraints": [],
+                    "cssclass": null,
+                    "description": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "helpenabled": false,
+                    "helptext": {
+                        "en": ""
+                    },
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Additional Repository"
+                    },
+                    "nodegroup_id": "e2b00001-0000-0000-0000-000000000002",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "visible": true
                 }
             ],
             "cards_x_nodes_x_widgets": [
@@ -468,9 +495,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -497,9 +522,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Other Permit Term",
                         "maxLength": null,
                         "placeholder": {
@@ -521,9 +544,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Sector",
                         "placeholder": {
                             "en": "Select an option"
@@ -548,9 +569,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -572,9 +591,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Bulletin 28: Wet Site Guidelines",
                         "placeholder": {
                             "en": ""
@@ -599,9 +616,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -623,9 +638,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -641,35 +654,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "12c6cb23-0be4-44cb-a0bb-0eb068f03c8e",
-                    "label": {
-                        "en": "Additional Repository Name"
-                    },
-                    "node_id": "b3e9c765-31c9-4430-8a6e-4c3ac24b3e76",
-                    "sortorder": 9,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
                     "config": {
                         "defaultValue": {
@@ -678,9 +662,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Assessment Comments",
                         "maxLength": null,
                         "placeholder": {
@@ -708,9 +690,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -720,10 +700,10 @@
                     },
                     "id": "16fa25d0-55d7-445c-b67c-c834162fd955",
                     "label": {
-                        "en": "Permit Applicant Name"
+                        "en": "Archaeologist Certification Name"
                     },
                     "node_id": "a3768721-512a-4536-9350-b918f778d107",
-                    "sortorder": 4,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -732,9 +712,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -758,9 +736,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -787,9 +763,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Concurrent Permit Number(s)",
                         "maxLength": null,
                         "placeholder": {
@@ -809,35 +783,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000001"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "1c616389-a047-4fbd-80e6-4d96686e340c",
-                    "label": {
-                        "en": "Repository Address"
-                    },
-                    "node_id": "174342ef-d1c9-43e5-84d7-af75f573b4ed",
-                    "sortorder": 4,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": {
@@ -846,9 +791,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -875,9 +818,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -887,7 +828,7 @@
                     },
                     "id": "237b488a-2025-4f16-a1f8-0ece87dc5ce0",
                     "label": {
-                        "en": "Schedule Non Alignment Description"
+                        "en": "Schedule Non Alignment"
                     },
                     "node_id": "cbaf40c9-b1a6-4444-b6d1-fd910468366b",
                     "sortorder": 2,
@@ -899,9 +840,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that site recording and evaluation approaches will align with those described in Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -926,9 +865,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -938,10 +875,10 @@
                     },
                     "id": "26b7a6e5-3b73-4126-b9b7-bce94a2ec1b0",
                     "label": {
-                        "en": "Repository Materials Non Alignment Rationale"
+                        "en": "Repository Materials Non Alignment"
                     },
                     "node_id": "43decfa1-52e5-4df9-967a-e30624b3b4cf",
-                    "sortorder": 15,
+                    "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -955,9 +892,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -967,7 +902,7 @@
                     },
                     "id": "277e2836-34df-49c2-9b5a-e61df9fd4b97",
                     "label": {
-                        "en": "Proponent Affiliation"
+                        "en": "Proponent Certification Affiliation"
                     },
                     "node_id": "e48f1cdc-1aec-4ba4-acde-f02f16dd17a4",
                     "sortorder": 7,
@@ -984,9 +919,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1008,9 +941,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1020,7 +951,7 @@
                         "en": "Repository Materials Align with Appendix A"
                     },
                     "node_id": "c0edf6a6-5b71-4552-aa7d-2ce3d4a20e29",
-                    "sortorder": 14,
+                    "sortorder": 5,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -1029,9 +960,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1047,35 +976,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "2c08d7c5-047d-49fb-947a-9b73208fdd1d",
-                    "label": {
-                        "en": "Additional Repository Phone"
-                    },
-                    "node_id": "a4003e6c-4cb8-4a94-beba-fed2c81aa782",
-                    "sortorder": 12,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": {
@@ -1084,9 +984,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1108,9 +1006,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1134,9 +1030,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Name",
                         "maxLength": null,
                         "placeholder": {
@@ -1159,9 +1053,7 @@
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Is Replacement Permit",
                         "placeholder": {
                             "en": ""
@@ -1186,9 +1078,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1215,9 +1105,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1238,9 +1126,7 @@
                 {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Study Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -1260,9 +1146,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1286,9 +1170,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1307,41 +1189,10 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "3ce38188-9245-46ae-9b23-4baf36be0ad0",
-                    "label": {
-                        "en": "Repository Email or Fax"
-                    },
-                    "node_id": "72ff71fd-fb31-4917-a366-612fd7c4c7a7",
-                    "sortorder": 6,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1365,9 +1216,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": "Enter text"
@@ -1389,9 +1238,7 @@
                     "card_id": "c60c3dc2-40ae-402f-84e0-d48b3292a009",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -1416,9 +1263,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1445,9 +1290,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Existing Permit Number",
                         "maxLength": null,
                         "placeholder": {
@@ -1475,9 +1318,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1504,9 +1345,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1533,9 +1372,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Company",
                         "maxLength": null,
                         "placeholder": {
@@ -1558,9 +1395,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1576,35 +1411,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "51f2e3da-fea5-434c-9336-566249a70873",
-                    "label": {
-                        "en": "Additional Repository Contact Name"
-                    },
-                    "node_id": "7fbc44e4-204d-4b10-84ae-742da0a09b2a",
-                    "sortorder": 10,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
                     "config": {
                         "defaultValue": {
@@ -1613,9 +1419,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1625,7 +1429,7 @@
                     },
                     "id": "53a302b0-0153-4d28-9cf3-ea0ff9ea895b",
                     "label": {
-                        "en": "Proponent Name"
+                        "en": "Proponent Certification Name"
                     },
                     "node_id": "7f5db838-b740-46bc-a7fb-91a56888c32f",
                     "sortorder": 6,
@@ -1642,9 +1446,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1671,9 +1473,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1700,9 +1500,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1724,9 +1522,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1750,9 +1546,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1774,9 +1568,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that excavation approaches will align with those described in Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -1801,9 +1593,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -1831,9 +1621,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1860,9 +1648,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If Yes, describe approach. If No, provide a rationale",
                         "maxLength": null,
                         "placeholder": {
@@ -1885,9 +1671,7 @@
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -1911,9 +1695,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1956,9 +1738,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proposed Alteration Proximity",
                         "maxLength": null,
                         "placeholder": {
@@ -1986,9 +1766,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Email",
                         "maxLength": null,
                         "placeholder": {
@@ -2016,9 +1794,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2045,9 +1821,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2069,9 +1843,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2090,9 +1862,7 @@
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2116,9 +1886,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "This application requires further discussion not outlined in this section. Describe (optional)",
                         "maxLength": null,
                         "placeholder": {
@@ -2141,9 +1909,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Bulletin 27: CMT Guidelines and Appendix A: Supplemental Information",
                         "placeholder": {
                             "en": ""
@@ -2168,9 +1934,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2197,9 +1961,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2226,9 +1988,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2250,9 +2010,7 @@
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Is this permit related to any known concurrent HCA permits or pending applications? ",
                         "placeholder": {
                             "en": ""
@@ -2277,9 +2035,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2307,9 +2063,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2336,9 +2090,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2365,9 +2117,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2394,9 +2144,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2419,9 +2167,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Will this study assess historical sites subject to protection under the HCA?",
                         "placeholder": {
                             "en": ""
@@ -2446,9 +2192,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2467,35 +2211,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "90607f46-293a-4131-9c79-d6413083b2a3",
-                    "label": {
-                        "en": "Repository Contact Name"
-                    },
-                    "node_id": "e627f646-397a-4b07-a056-367a071f1917",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": {
@@ -2504,9 +2219,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2534,9 +2247,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2563,9 +2274,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2587,9 +2296,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2613,9 +2320,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If Yes, please describe approach, including artifact collection and analysis",
                         "maxLength": null,
                         "placeholder": {
@@ -2638,9 +2343,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2664,9 +2367,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If No, please provide a rationale and describe the alternate approach(es)",
                         "maxLength": null,
                         "placeholder": {
@@ -2705,9 +2406,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2726,9 +2425,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Will boundaries be flagged?",
                         "placeholder": {
                             "en": ""
@@ -2753,9 +2450,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2777,9 +2472,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2789,7 +2482,7 @@
                         "en": "Has Multiple Repositories"
                     },
                     "node_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "sortorder": 7,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2798,9 +2491,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2816,35 +2507,6 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "aa35c751-0ca9-4197-9fbf-dd62109ff15a",
-                    "label": {
-                        "en": "Repository Name"
-                    },
-                    "node_id": "fa61e746-1b91-4e62-a3cf-cd0a51491deb",
-                    "sortorder": 3,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
                     "config": {
                         "defaultValue": {
@@ -2853,9 +2515,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2868,7 +2528,7 @@
                         "en": "Archaeologist Certification Date"
                     },
                     "node_id": "d4fd7dfb-4c63-4bb4-8741-167e4fe16fdb",
-                    "sortorder": 3,
+                    "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -2877,9 +2537,7 @@
                     "card_id": "81e377e9-6a6a-41dc-89af-6e0d20976955",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2898,9 +2556,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2916,41 +2572,10 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "b22c83c7-ec83-48aa-ae03-0bbf301bc20d",
-                    "label": {
-                        "en": "Additional Repository Email or Fax"
-                    },
-                    "node_id": "2d38baf5-4f9f-4d79-8d83-1b0d548ef978",
-                    "sortorder": 13,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "HCA Permit",
                         "placeholder": {
                             "en": ""
@@ -2970,9 +2595,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -2996,9 +2619,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Address",
                         "maxLength": null,
                         "placeholder": {
@@ -3021,9 +2642,7 @@
                     "card_id": "081ac122-fc37-4627-bfac-69d00025c11a",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3042,9 +2661,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3068,9 +2685,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3092,9 +2707,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3118,9 +2731,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Proponent Phone",
                         "maxLength": null,
                         "placeholder": {
@@ -3143,9 +2754,7 @@
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3164,9 +2773,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3190,9 +2797,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "If other approach(es) or Investigations will be used, please describe and provide a rationale",
                         "maxLength": null,
                         "placeholder": {
@@ -3220,9 +2825,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3249,9 +2852,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3261,10 +2862,10 @@
                     },
                     "id": "c34a927c-0bcf-47d6-889d-23ade6982930",
                     "label": {
-                        "en": "Additional Comments"
+                        "en": "Repository Additional Comments"
                     },
                     "node_id": "50f19305-8f08-48ce-a03e-c3ff3fa9b2ee",
-                    "sortorder": 16,
+                    "sortorder": 8,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -3273,9 +2874,7 @@
                     "card_id": "b6abc801-68ba-491a-9fc5-e7718c8102a4",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3299,9 +2898,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3328,9 +2925,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3352,9 +2947,7 @@
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3372,9 +2965,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Final deliverables due date",
                         "placeholder": {
                             "en": "Select an option"
@@ -3399,9 +2990,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3428,9 +3017,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3451,9 +3038,7 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Permit Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3478,9 +3063,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3501,9 +3084,7 @@
                 {
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Cultural Area",
                         "placeholder": {
                             "en": "Select an option"
@@ -3523,9 +3104,7 @@
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -3544,9 +3123,7 @@
                 {
                     "card_id": "cc010001-0000-4000-8000-000000000001",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Responsibility Role",
                         "placeholder": {
                             "en": "Select an option"
@@ -3571,9 +3148,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3595,9 +3170,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3615,9 +3188,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Project Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3636,9 +3207,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Application Area Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3658,9 +3227,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -3678,9 +3245,7 @@
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Alteration Type",
                         "placeholder": {
                             "en": "Select an option"
@@ -3700,9 +3265,7 @@
                     "card_id": "ec010001-0000-4000-8000-000000000001",
                     "config": {
                         "defaultResourceInstance": [],
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
                             "en": ""
@@ -3728,9 +3291,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3758,9 +3319,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3788,9 +3347,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3818,9 +3375,7 @@
                             }
                         },
                         "en": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3847,9 +3402,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3876,9 +3429,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3905,9 +3456,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3934,9 +3483,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3959,9 +3506,7 @@
                     "config": {
                         "placeholder": "",
                         "labelValueType": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ]
+                        "i18n_properties": ["placeholder"]
                     },
                     "id": "e8d527d7-f939-4ae8-8b7c-bced7cbdbe38",
                     "label": {
@@ -3982,9 +3527,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Describe scope and approach for archaeological excavation",
                         "maxLength": null,
                         "placeholder": {
@@ -4007,9 +3550,7 @@
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Confirm that the approach will follow Recording petroglyphs policy (per Bulletin 26)",
                         "placeholder": {
                             "en": ""
@@ -4029,9 +3570,7 @@
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4050,9 +3589,7 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4076,9 +3613,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4126,9 +3661,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4155,9 +3688,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4170,68 +3701,10 @@
                         "en": "Additional Repository Rationale"
                     },
                     "node_id": "64fceccf-c2ca-437b-969b-c3e9784f385f",
-                    "sortorder": 8,
+                    "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
-                },
-                {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "f9e461df-7eff-4411-a480-ab455de1fedd",
-                    "label": {
-                        "en": "Additional Repository Address"
-                    },
-                    "node_id": "dc80af36-b49e-4f8e-992b-76ec4ba7ac7c",
-                    "sortorder": 11,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "fae926d1-ac8a-4b3c-86b7-c5926354792e",
-                    "label": {
-                        "en": "Repository Phone"
-                    },
-                    "node_id": "4ec211c6-75da-4f15-b296-5e82ca8ac26c",
-                    "sortorder": 5,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
                 },
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
@@ -4242,9 +3715,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "label": "Project Description",
                         "maxLength": null,
                         "placeholder": {
@@ -4267,9 +3738,7 @@
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": null,
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "placeholder": {
                             "en": ""
                         }
@@ -4289,9 +3758,7 @@
                     "config": {
                         "placeholder": "",
                         "labelValueType": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ]
+                        "i18n_properties": ["placeholder"]
                     },
                     "id": "ffa1e79b-48c1-48a3-869d-ca607e3e9cd1",
                     "label": {
@@ -4312,9 +3779,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4341,9 +3806,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4370,9 +3833,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4395,9 +3856,7 @@
                     "config": {
                         "placeholder": "",
                         "labelValueType": "",
-                        "i18n_properties": [
-                            "placeholder"
-                        ]
+                        "i18n_properties": ["placeholder"]
                     },
                     "id": "e1a0000b-0000-0000-0000-000000000002",
                     "label": {
@@ -4418,9 +3877,7 @@
                                 "value": ""
                             }
                         },
-                        "i18n_properties": [
-                            "placeholder"
-                        ],
+                        "i18n_properties": ["placeholder"],
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -4437,6 +3894,73 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
+                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "label": "",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "e2b00001-0000-0000-0000-000000000031",
+                    "label": {
+                        "en": "Repository"
+                    },
+                    "node_id": "e2b00001-0000-0000-0000-000000000001",
+                    "sortorder": 2,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
+                },
+                {
+                    "card_id": "e2b00001-0000-0000-0000-000000000022",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "label": "",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "e2b00001-0000-0000-0000-000000000032",
+                    "label": {
+                        "en": "Additional Repository"
+                    },
+                    "node_id": "e2b00001-0000-0000-0000-000000000002",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
+                },
+                {
+                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "e2b00001-0000-0000-0000-000000000033",
+                    "label": {
+                        "en": "Alternate Disposition"
+                    },
+                    "node_id": "e2b00001-0000-0000-0000-000000000003",
+                    "sortorder": 7,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000001"
                 }
             ],
             "color": null,
@@ -4505,16 +4029,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P33_used_specific_technique",
                     "rangenode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "0eb81972-7b6b-4a9f-a499-88efb6c3f8c4",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "174342ef-d1c9-43e5-84d7-af75f573b4ed",
                     "source_identifier_id": null
                 },
                 {
@@ -4615,16 +4129,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "rangenode_id": "ddf8bf83-e65b-48ec-bcff-7ebe8d603308",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "edgeid": "1b95cb97-2462-4bfd-8b3f-630da70938c5",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "b3e9c765-31c9-4430-8a6e-4c3ac24b3e76",
                     "source_identifier_id": null
                 },
                 {
@@ -4989,16 +4493,6 @@
                 },
                 {
                     "description": null,
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "6a9fdcc3-0f1b-4b51-a60c-d18db5eb25d9",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "4ec211c6-75da-4f15-b296-5e82ca8ac26c",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
                     "domainnode_id": "eba0e923-c7e8-4fce-bd59-9ad6323c9450",
                     "edgeid": "6ade8e90-816b-4632-807c-38f2a1f4a819",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -5025,16 +4519,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "e31f4f3c-c399-414d-b96e-aad1065df750",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "edgeid": "783f8d6e-38ad-414a-8505-b92a1ff3d502",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "2d38baf5-4f9f-4d79-8d83-1b0d548ef978",
                     "source_identifier_id": null
                 },
                 {
@@ -5259,16 +4743,6 @@
                 },
                 {
                     "description": null,
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "a2e35674-2e33-41dc-8cba-7f344c31e937",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "fa61e746-1b91-4e62-a3cf-cd0a51491deb",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
                     "domainnode_id": "3adcb9e6-5bbd-49f1-afd2-dc807a0e6435",
                     "edgeid": "a53eaf82-9650-4d38-8e86-a3a4391caef3",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -5325,16 +4799,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "rangenode_id": "72c6ee63-e688-4e62-8893-d51d839ab080",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "b78a61b7-c685-4854-9c14-c9bcb32368aa",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "72ff71fd-fb31-4917-a366-612fd7c4c7a7",
                     "source_identifier_id": null
                 },
                 {
@@ -5529,16 +4993,6 @@
                 },
                 {
                     "description": null,
-                    "domainnode_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "edgeid": "cbd353c4-aa1c-4abe-b4d8-dc7e6da33fd5",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "7fbc44e4-204d-4b10-84ae-742da0a09b2a",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
                     "domainnode_id": "9e45b71c-074b-430f-982a-16a7451a3452",
                     "edgeid": "cd64b6bd-36d1-4522-b39b-f730d62c5c7e",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -5575,16 +5029,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "68a3d30a-0f90-4346-9d81-957e465ce5f5",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "edgeid": "cf3cfcc3-60e4-4499-a033-9292c4b67dfe",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "dc80af36-b49e-4f8e-992b-76ec4ba7ac7c",
                     "source_identifier_id": null
                 },
                 {
@@ -5635,16 +5079,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "ce7dc629-0272-483d-b040-aab949593295",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "d625325f-532b-48ff-9faa-5a7246af44d5",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "e627f646-397a-4b07-a056-367a071f1917",
                     "source_identifier_id": null
                 },
                 {
@@ -5715,16 +5149,6 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "50f19305-8f08-48ce-a03e-c3ff3fa9b2ee",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "70cfc97f-78da-4bb8-97a3-742b966f24da",
-                    "edgeid": "dc8418df-05ea-40f4-8383-836badfb64ca",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "a4003e6c-4cb8-4a94-beba-fed2c81aa782",
                     "source_identifier_id": null
                 },
                 {
@@ -6226,6 +5650,33 @@
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "e1a00001-0000-0000-0000-000000000009",
                     "source_identifier_id": null
+                },
+                {
+                    "description": "",
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "e2b00001-0000-0000-0000-000000000011",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": "",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "rangenode_id": "e2b00001-0000-0000-0000-000000000001"
+                },
+                {
+                    "description": "",
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "e2b00001-0000-0000-0000-000000000012",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": "",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "rangenode_id": "e2b00001-0000-0000-0000-000000000002"
+                },
+                {
+                    "description": "",
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "e2b00001-0000-0000-0000-000000000013",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": "",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "e2b00001-0000-0000-0000-000000000003"
                 }
             ],
             "functions_x_graphs": [
@@ -6382,6 +5833,13 @@
                     "legacygroupid": null,
                     "nodegroupid": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
                     "parentnodegroup_id": null
+                },
+                {
+                    "cardinality": "n",
+                    "grouping_node_id": "e2b00001-0000-0000-0000-000000000002",
+                    "legacygroupid": null,
+                    "nodegroupid": "e2b00001-0000-0000-0000-000000000002",
+                    "parentnodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9"
                 }
             ],
             "nodes": [
@@ -6392,10 +5850,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6452,10 +5907,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6487,10 +5939,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6598,10 +6047,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6633,10 +6079,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6668,10 +6111,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6703,10 +6143,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6832,41 +6269,13 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "repository_address",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository Address",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "174342ef-d1c9-43e5-84d7-af75f573b4ed",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "winter_methods_align",
                     "config": {
                         "en": "",
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -6923,10 +6332,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7008,10 +6414,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7173,10 +6576,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7224,31 +6624,6 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "additional_repository_email",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository Email or Fax",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "2d38baf5-4f9f-4d79-8d83-1b0d548ef978",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -7359,10 +6734,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7394,10 +6766,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7554,10 +6923,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7598,7 +6964,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Repository Materials Non Alignment Rationale",
+                    "name": "Repository Materials Non Alignment",
                     "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
                     "nodeid": "43decfa1-52e5-4df9-967a-e30624b3b4cf",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
@@ -7637,10 +7003,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7726,31 +7089,6 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "repository_phone",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository Phone",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "4ec211c6-75da-4f15-b296-5e82ca8ac26c",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 5,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "repository_additional_comments",
                     "config": {
                         "en": ""
@@ -7766,7 +7104,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Additional Comments",
+                    "name": "Repository Additional Comments",
                     "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
                     "nodeid": "50f19305-8f08-48ce-a03e-c3ff3fa9b2ee",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
@@ -7833,10 +7171,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -7993,10 +7328,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8176,10 +7508,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8210,10 +7539,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8239,41 +7565,13 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "repository_email",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository Email or Fax",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "72ff71fd-fb31-4917-a366-612fd7c4c7a7",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "has_winter_methods",
                     "config": {
                         "en": "",
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8328,10 +7626,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8363,10 +7658,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8407,37 +7699,12 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Proponent Name",
+                    "name": "Proponent Certification Name",
                     "nodegroup_id": "22f69055-7040-4616-8769-5a56738ec9d2",
                     "nodeid": "7f5db838-b740-46bc-a7fb-91a56888c32f",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 3,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "additional_repository_contact_name",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository Contact Name",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "7fbc44e4-204d-4b10-84ae-742da0a09b2a",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -8472,10 +7739,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8632,10 +7896,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -8692,10 +7953,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9000,37 +8258,12 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Permit Applicant Name",
+                    "name": "Archaeologist Certification Name",
                     "nodegroup_id": "22f69055-7040-4616-8769-5a56738ec9d2",
                     "nodeid": "a3768721-512a-4536-9350-b918f778d107",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "additional_repository_phone",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository Phone",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "a4003e6c-4cb8-4a94-beba-fed2c81aa782",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 4,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -9250,10 +8483,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9329,31 +8559,6 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "additional_repository_name",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository Name",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "b3e9c765-31c9-4430-8a6e-4c3ac24b3e76",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "other_permit_term",
                     "config": {
                         "en": ""
@@ -9410,10 +8615,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9470,10 +8672,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9549,16 +8748,13 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "confirms_repository_materials_align",
+                    "alias": "does_repository_materials_align",
                     "config": {
                         "en": "",
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9574,7 +8770,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Repository Materials Align with Appendix A",
+                    "name": "Does Repository Materials Align",
                     "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
                     "nodeid": "c0edf6a6-5b71-4552-aa7d-2ce3d4a20e29",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
@@ -9640,10 +8836,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9725,10 +8918,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -9769,7 +8959,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Schedule Non Alignment Description",
+                    "name": "Schedule Non Alignment",
                     "nodegroup_id": "22f69055-7040-4616-8769-5a56738ec9d2",
                     "nodeid": "cbaf40c9-b1a6-4444-b6d1-fd910468366b",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
@@ -10038,10 +9228,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10193,41 +9380,13 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "additional_repository_address",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository Address",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "dc80af36-b49e-4f8e-992b-76ec4ba7ac7c",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 5,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "confirms_methods_align",
                     "config": {
                         "en": "",
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10259,10 +9418,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10294,10 +9450,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10636,10 +9789,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10680,37 +9830,12 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Proponent Affiliation",
+                    "name": "Proponent Certification Affiliation",
                     "nodegroup_id": "22f69055-7040-4616-8769-5a56738ec9d2",
                     "nodeid": "e48f1cdc-1aec-4ba4-acde-f02f16dd17a4",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 5,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "repository_contact_name",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository Contact Name",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "e627f646-397a-4b07-a056-367a071f1917",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 7,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -10721,10 +9846,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10756,10 +9878,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10939,10 +10058,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -10974,10 +10090,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11009,10 +10122,7 @@
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11038,41 +10148,13 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "repository_name",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository Name",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "fa61e746-1b91-4e62-a3cf-cd0a51491deb",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 8,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
                     "alias": "does_significance_align",
                     "config": {
                         "en": "",
                         "falseLabel": {
                             "en": "No"
                         },
-                        "i18n_properties": [
-                            "trueLabel",
-                            "falseLabel"
-                        ],
+                        "i18n_properties": ["trueLabel", "falseLabel"],
                         "trueLabel": {
                             "en": "Yes"
                         }
@@ -11323,6 +10405,95 @@
                     "sortorder": 28,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "repository",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
+                                "name": "Repository"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance",
+                    "description": {
+                        "en": ""
+                    },
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Repository",
+                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "nodeid": "e2b00001-0000-0000-0000-000000000001",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "sortorder": 2,
+                    "source_identifier_id": null
+                },
+                {
+                    "alias": "additional_repository",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
+                                "name": "Repository"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance",
+                    "description": {
+                        "en": ""
+                    },
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": true,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Additional Repository",
+                    "nodegroup_id": "e2b00001-0000-0000-0000-000000000002",
+                    "nodeid": "e2b00001-0000-0000-0000-000000000002",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "sortorder": 5,
+                    "source_identifier_id": null
+                },
+                {
+                    "alias": "alternate_disposition",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "string",
+                    "description": {
+                        "en": ""
+                    },
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Alternate Disposition",
+                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "nodeid": "e2b00001-0000-0000-0000-000000000003",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 7,
+                    "source_identifier_id": null
                 }
             ],
             "ontology_id": "e6e8db47-2ccf-11e6-927e-b8f6b115d7dd",

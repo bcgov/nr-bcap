@@ -3113,6 +3113,31 @@ export type HcaPermitApplication = {
     readonly principaluser: number | null;
 };
 
+export type HcaPermitApplicationAdditionalRepositoryAliasedData = {
+    additional_repository?: ResourceInstanceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationAdditionalRepositoryTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAdditionalRepositoryAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
 export type HcaPermitApplicationAffectedArchaeologicalSiteAliasedData = {
     /**
      * Enter text
@@ -3590,8 +3615,8 @@ export type HcaPermitApplicationReferencesCertificationAliasedData = {
     references_cited?: StringAliasedNodeData | null;
     follows_schedule_of_deliverables?: BooleanAliasedNodeData | null;
     schedule_non_alignment?: StringAliasedNodeData | null;
-    archaeologist_certification_date?: StringAliasedNodeData | null;
     archaeologist_certification_name?: StringAliasedNodeData | null;
+    archaeologist_certification_date?: StringAliasedNodeData | null;
     proponent_certification_date?: StringAliasedNodeData | null;
     proponent_certification_name?: StringAliasedNodeData | null;
     proponent_certification_affiliation?: StringAliasedNodeData | null;
@@ -3660,22 +3685,15 @@ export type HcaPermitApplicationRelatedAssessmentTile = {
 };
 
 export type HcaPermitApplicationRepositoryCurationAliasedData = {
+    additional_repository?: Array<HcaPermitApplicationAdditionalRepositoryTile> | null;
     repository_contacted?: BooleanAliasedNodeData | null;
     repository_written_confirmation?: BooleanAliasedNodeData | null;
-    repository_contact_name?: StringAliasedNodeData | null;
-    repository_name?: StringAliasedNodeData | null;
-    repository_address?: StringAliasedNodeData | null;
-    repository_phone?: StringAliasedNodeData | null;
-    repository_email?: StringAliasedNodeData | null;
+    repository?: ResourceInstanceAliasedNodeData | null;
     has_multiple_repositories?: BooleanAliasedNodeData | null;
     additional_repository_rationale?: StringAliasedNodeData | null;
-    additional_repository_name?: StringAliasedNodeData | null;
-    additional_repository_contact_name?: StringAliasedNodeData | null;
-    additional_repository_address?: StringAliasedNodeData | null;
-    additional_repository_phone?: StringAliasedNodeData | null;
-    additional_repository_email?: StringAliasedNodeData | null;
-    confirms_repository_materials_align?: BooleanAliasedNodeData | null;
+    does_repository_materials_align?: BooleanAliasedNodeData | null;
     repository_materials_non_alignment?: StringAliasedNodeData | null;
+    alternate_disposition?: StringAliasedNodeData | null;
     repository_additional_comments?: StringAliasedNodeData | null;
 };
 
@@ -11601,6 +11619,31 @@ export type HcaPermitApplicationWritable = {
     graph?: string | null;
 };
 
+export type HcaPermitApplicationAdditionalRepositoryAliasedDataWritable = {
+    additional_repository?: ResourceInstanceAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationAdditionalRepositoryTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAdditionalRepositoryAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
 export type HcaPermitApplicationAffectedArchaeologicalSiteAliasedDataWritable =
     {
         /**
@@ -12082,8 +12125,8 @@ export type HcaPermitApplicationReferencesCertificationAliasedDataWritable = {
     references_cited?: StringAliasedNodeDataWritable | null;
     follows_schedule_of_deliverables?: BooleanAliasedNodeDataWritable | null;
     schedule_non_alignment?: StringAliasedNodeDataWritable | null;
-    archaeologist_certification_date?: StringAliasedNodeDataWritable | null;
     archaeologist_certification_name?: StringAliasedNodeDataWritable | null;
+    archaeologist_certification_date?: StringAliasedNodeDataWritable | null;
     proponent_certification_date?: StringAliasedNodeDataWritable | null;
     proponent_certification_name?: StringAliasedNodeDataWritable | null;
     proponent_certification_affiliation?: StringAliasedNodeDataWritable | null;
@@ -12152,22 +12195,15 @@ export type HcaPermitApplicationRelatedAssessmentTileWritable = {
 };
 
 export type HcaPermitApplicationRepositoryCurationAliasedDataWritable = {
+    additional_repository?: Array<HcaPermitApplicationAdditionalRepositoryTileWritable> | null;
     repository_contacted?: BooleanAliasedNodeDataWritable | null;
     repository_written_confirmation?: BooleanAliasedNodeDataWritable | null;
-    repository_contact_name?: StringAliasedNodeDataWritable | null;
-    repository_name?: StringAliasedNodeDataWritable | null;
-    repository_address?: StringAliasedNodeDataWritable | null;
-    repository_phone?: StringAliasedNodeDataWritable | null;
-    repository_email?: StringAliasedNodeDataWritable | null;
+    repository?: ResourceInstanceAliasedNodeDataWritable | null;
     has_multiple_repositories?: BooleanAliasedNodeDataWritable | null;
     additional_repository_rationale?: StringAliasedNodeDataWritable | null;
-    additional_repository_name?: StringAliasedNodeDataWritable | null;
-    additional_repository_contact_name?: StringAliasedNodeDataWritable | null;
-    additional_repository_address?: StringAliasedNodeDataWritable | null;
-    additional_repository_phone?: StringAliasedNodeDataWritable | null;
-    additional_repository_email?: StringAliasedNodeDataWritable | null;
-    confirms_repository_materials_align?: BooleanAliasedNodeDataWritable | null;
+    does_repository_materials_align?: BooleanAliasedNodeDataWritable | null;
     repository_materials_non_alignment?: StringAliasedNodeDataWritable | null;
+    alternate_disposition?: StringAliasedNodeDataWritable | null;
     repository_additional_comments?: StringAliasedNodeDataWritable | null;
 };
 
