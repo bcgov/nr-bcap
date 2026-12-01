@@ -50,6 +50,7 @@ class ArchesDefaultDenyApplicantGate:
         "arches_vue_components.views.api.concept",
         "arches_vue_components.views.api.language",
         "arches_vue_components.views.api.map",
+        "bcgov_arches_common.views.api.controlled_list_options",
         "bcgov_arches_common.views.api.map",
         "bcgov_arches_common.views.auth",
         "bcgov_arches_common.views.map",
