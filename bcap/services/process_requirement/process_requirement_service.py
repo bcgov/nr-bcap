@@ -257,25 +257,30 @@ class ProcessRequirementService:
         module. The save writes the edit log the dashboard reads the assignment
         date from. Supports both BCAP Service Request and Permit Application."""
         slug = self._resource_graph_slug(permit_id)
-        nodes = [pa.PROCESS_REQUIREMENT, pa.MINISTRY_ASSIGNEE]
         if slug == GraphSlugs.BCAP_SERVICE_REQUEST:
+            nodes = [sr.PROCESS_REQUIREMENT, sr.REQUIREMENT_MINISTRY_ASSIGNEE]
             permit = ResourceTileTree.get_tiles(
                 GraphSlugs.BCAP_SERVICE_REQUEST,
                 nodes=nodes_for(GraphSlugs.BCAP_SERVICE_REQUEST, nodes),
             ).get(pk=permit_id)
             admin = permit.aliased_data.service_request_admin
+            assignee_alias = sr.REQUIREMENT_MINISTRY_ASSIGNEE
         else:
+            nodes = [pa.PROCESS_REQUIREMENT, pa.MINISTRY_ASSIGNEE]
             permit = ResourceTileTree.get_tiles(
                 GraphSlugs.PERMIT_APPLICATION,
                 nodes=nodes_for(GraphSlugs.PERMIT_APPLICATION, nodes),
             ).get(pk=permit_id)
             admin = permit.aliased_data.application_admin
+            assignee_alias = pa.MINISTRY_ASSIGNEE
         module = self._module_by_tileid(admin, module_tileid)
         child = self._requirement_child(module, requirement_id)
         if child is None:
             return False
-        child.aliased_data.ministry_assignee = (
-            str(contributor_id) if contributor_id else None
+        setattr(
+            child.aliased_data,
+            assignee_alias,
+            str(contributor_id) if contributor_id else None,
         )
         permit.save(**self._save_as, partial=True)
         return True

@@ -59,7 +59,7 @@ def _module_children(module):
 def _assignee_of(module, requirement_id):
     """The requirement child's ministry_assignee id, or None."""
     child = _module_children(module)[str(requirement_id)]
-    assignee = child.aliased_data.ministry_assignee
+    assignee = child.aliased_data.requirement_ministry_assignee
     return str(assignee.pk) if assignee else None
 
 
