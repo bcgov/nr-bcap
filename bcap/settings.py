@@ -781,6 +781,10 @@ BC_TILESERVER_URLS = {
         "url": TILESERVER_URL,
         "use_outbound_proxy": True,  # Don't use outbound proxy for this source
     },
+    "arcgis": {
+        "url": "https://tiles.arcgis.com/",
+        "use_outbound_proxy": True,  # Use outbound proxy for this source
+    },
     "local": {
         "url": get_env_variable("TILESERVER_LOCAL_URL"),
         "use_outbound_proxy": False,  # Local doesn't need outbound proxy
