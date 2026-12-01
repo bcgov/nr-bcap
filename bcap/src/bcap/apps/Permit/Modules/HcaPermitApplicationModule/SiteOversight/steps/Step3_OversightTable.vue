@@ -20,7 +20,7 @@ interface SelectOption {
 
 function flattenOptions(nodes: ReferenceSelectTreeNode[]): SelectOption[] {
     return nodes.flatMap((node) => [
-        { uri: node.data.uri, label: node.label },
+        { uri: node.uri, label: node.display_value },
         ...flattenOptions(node.children ?? []),
     ]);
 }
