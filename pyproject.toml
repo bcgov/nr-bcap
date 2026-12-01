@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bcap"
-version = "1.0.0a5"
+version = "1.0.0a6"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "AGPL-3.0-or-later"
