@@ -194,6 +194,35 @@
                 },
                 {
                     "active": true,
+                    "cardid": "7b91e7ee-9c0a-4643-b9e8-439ff97b73fd",
+                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
+                    "config": null,
+                    "constraints": [],
+                    "cssclass": null,
+                    "description": {
+                        "en": "{'en': ''}"
+                    },
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "helpenabled": false,
+                    "helptext": {
+                        "en": ""
+                    },
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Additional Repository"
+                    },
+                    "nodegroup_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "visible": true
+                },
+                {
+                    "active": true,
                     "cardid": "81e377e9-6a6a-41dc-89af-6e0d20976955",
                     "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
                     "config": null,
@@ -461,33 +490,6 @@
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true
-                },
-                {
-                    "active": true,
-                    "cardid": "7b91e7ee-9c0a-4643-b9e8-439ff97b73fd",
-                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
-                    "config": null,
-                    "constraints": [],
-                    "cssclass": null,
-                    "description": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "helpenabled": false,
-                    "helptext": {
-                        "en": ""
-                    },
-                    "helptitle": {
-                        "en": ""
-                    },
-                    "instructions": {
-                        "en": ""
-                    },
-                    "name": {
-                        "en": "Additional Repository"
-                    },
-                    "nodegroup_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true
                 }
             ],
             "cards_x_nodes_x_widgets": [
@@ -602,7 +604,7 @@
                         "en": "Confirm that the approach will follow Bulletin 28: Wet Site Guidelines"
                     },
                     "node_id": "0c79b673-8ccf-44cc-87d6-ebd38c261555",
-                    "sortorder": 10,
+                    "sortorder": 11,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -778,6 +780,33 @@
                     },
                     "node_id": "5fd1453d-af4d-4bb2-8365-81228667c662",
                     "sortorder": 6,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                },
+                {
+                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "1b68cfc6-23f4-488c-923c-21548cb6d236",
+                    "label": {
+                        "en": "Alternate Disposition"
+                    },
+                    "node_id": "24b1c808-c14e-46bf-af89-6cfe3d23a392",
+                    "sortorder": 7,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -961,6 +990,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Collected Sample Analysis Aligns",
                         "placeholder": {
                             "en": ""
                         }
@@ -976,6 +1006,34 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
+                    "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "If other approaches or Investigations will be also utilized, please describe and provide a rationale (optional) :",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "2c1189d4-fd2c-4b8a-a032-a3790d9d454e",
+                    "label": {
+                        "en": "If other approaches or Investigations will be also utilized, please describe and provide a rationale (optional) :"
+                    },
+                    "node_id": "b0b76eb6-e932-4f42-8b05-8a6ef6a0e1d9",
+                    "sortorder": 2,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
                         "defaultValue": {
@@ -985,6 +1043,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Sample Analysis Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1106,6 +1165,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Significance Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1141,6 +1201,26 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
+                },
+                {
+                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "label": "",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "395d00db-7d11-4626-8f80-f91322e577d1",
+                    "label": {
+                        "en": "Repository"
+                    },
+                    "node_id": "7ddc3e58-4827-443a-8355-81e47e10659a",
+                    "sortorder": 2,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
@@ -1193,6 +1273,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Collected Material Analysis Aligns",
                         "placeholder": {
                             "en": ""
                         }
@@ -1264,6 +1345,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Collection Additional Comments",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1362,6 +1444,26 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
+                    "card_id": "7b91e7ee-9c0a-4643-b9e8-439ff97b73fd",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "label": "",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "4e6b7122-5e92-4043-a1ba-a2f5138b5850",
+                    "label": {
+                        "en": "Additional Repository"
+                    },
+                    "node_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
                     "card_id": "c60c3dc2-40ae-402f-84e0-d48b3292a009",
@@ -1579,7 +1681,7 @@
                         "en": "Confirm that excavation approaches will align with those described in Appendix A: Supplemental Information"
                     },
                     "node_id": "cb701958-d561-466e-b8c7-159c08961834",
-                    "sortorder": 3,
+                    "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -1607,7 +1709,7 @@
                         "en": "If No, please provide a rationale and describe the alternate approach(es)"
                     },
                     "node_id": "ce7dc629-0272-483d-b040-aab949593295",
-                    "sortorder": 9,
+                    "sortorder": 10,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -1662,7 +1764,7 @@
                         "en": "If Yes, describe approach. If No, provide a rationale"
                     },
                     "node_id": "1aa7a308-cd9e-4fbf-a219-a72ecfd99fce",
-                    "sortorder": 15,
+                    "sortorder": 16,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -1900,7 +2002,7 @@
                         "en": "This application requires further discussion not outlined in this section. Describe (optional)"
                     },
                     "node_id": "91544751-cdae-4404-aa7e-698c9ad755bd",
-                    "sortorder": 16,
+                    "sortorder": 17,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -1920,7 +2022,7 @@
                         "en": "Confirm that the approach will follow Bulletin 27: CMT Guidelines and Appendix A: Supplemental Information"
                     },
                     "node_id": "423ba296-174e-43f8-94b2-d13f689bc66a",
-                    "sortorder": 6,
+                    "sortorder": 7,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -1935,6 +2037,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Material Analysis Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1989,6 +2092,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Sampling Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2052,7 +2156,7 @@
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
@@ -2158,7 +2262,7 @@
                         "en": "If No, please provide a rationale and describe the alternate approach(es)"
                     },
                     "node_id": "131efaf3-1573-470d-b8c7-61abe63c267a",
-                    "sortorder": 4,
+                    "sortorder": 5,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -2178,7 +2282,7 @@
                         "en": "Will this study assess historical sites subject to protection under the HCA?"
                     },
                     "node_id": "ddf8bf83-e65b-48ec-bcff-7ebe8d603308",
-                    "sortorder": 12,
+                    "sortorder": 13,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2193,6 +2297,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Impacts Assessment Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2233,7 +2338,7 @@
                         "en": "If No, please provide a rationale and describe the alternate approach(es)"
                     },
                     "node_id": "c8ae442e-c09d-4b27-8d09-c7dc631d77e4",
-                    "sortorder": 7,
+                    "sortorder": 8,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -2275,6 +2380,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2290,7 +2396,7 @@
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
@@ -2334,7 +2440,7 @@
                         "en": "If Yes, please describe approach, including artifact collection and analysis"
                     },
                     "node_id": "d1f074e6-6e36-4b66-9d34-1fb4de4fe5bb",
-                    "sortorder": 13,
+                    "sortorder": 14,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -2381,7 +2487,7 @@
                         "en": "If No, please provide a rationale and describe the alternate approach(es)"
                     },
                     "node_id": "aefbd604-c298-473f-b2ac-dff0a94d750b",
-                    "sortorder": 11,
+                    "sortorder": 12,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -2407,6 +2513,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Significance Evaluation Aligns",
                         "placeholder": {
                             "en": ""
                         }
@@ -2436,7 +2543,7 @@
                         "en": "Will boundaries be flagged?"
                     },
                     "node_id": "aeca30de-d7c8-444c-9e13-5c651f688f6c",
-                    "sortorder": 14,
+                    "sortorder": 15,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2538,6 +2645,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Protocol Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -2557,6 +2665,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Sampling Strategies Align with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -2811,7 +2920,7 @@
                         "en": "If other approach(es) or Investigations will be used, please describe and provide a rationale"
                     },
                     "node_id": "455a3182-309e-45b6-9f11-a14d937d7667",
-                    "sortorder": 5,
+                    "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -2899,6 +3008,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Additional Comments",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2948,6 +3058,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Impacts Assessment Aligns",
                         "placeholder": {
                             "en": ""
                         }
@@ -3018,6 +3129,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Sampled Material Approach",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3475,6 +3587,82 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
+                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Collection Approach Details",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "e1a0000b-0000-0000-0000-000000000001",
+                    "label": {
+                        "en": "Collection Approach Details"
+                    },
+                    "node_id": "e1a00001-0000-0000-0000-000000000007",
+                    "sortorder": 1,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
+                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
+                    "config": {
+                        "i18n_properties": ["placeholder"],
+                        "label": "Sampled Material Type",
+                        "labelValueType": "description",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "e1a0000b-0000-0000-0000-000000000002",
+                    "label": {
+                        "en": "Sampled Material Type"
+                    },
+                    "node_id": "e1a00001-0000-0000-0000-000000000008",
+                    "sortorder": 3,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "1cce9f4a-5ba2-4f7e-8d1c-b6a8294e3f10"
+                },
+                {
+                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Sampled Material Additional Comments",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "e1a0000b-0000-0000-0000-000000000003",
+                    "label": {
+                        "en": "Sampled Material Additional Comments"
+                    },
+                    "node_id": "e1a00001-0000-0000-0000-000000000009",
+                    "sortorder": 7,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
                     "config": {
                         "defaultValue": {
@@ -3504,13 +3692,16 @@
                 {
                     "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
                     "config": {
-                        "placeholder": "",
-                        "labelValueType": "",
-                        "i18n_properties": ["placeholder"]
+                        "i18n_properties": ["placeholder"],
+                        "label": "Collection Approach - Select as appropriate",
+                        "labelValueType": "description",
+                        "placeholder": {
+                            "en": ""
+                        }
                     },
                     "id": "e8d527d7-f939-4ae8-8b7c-bced7cbdbe38",
                     "label": {
-                        "en": "Collection Approach"
+                        "en": "Collection Approach - Select as appropriate"
                     },
                     "node_id": "73525fd3-1c1e-4f19-b912-d9195a518bce",
                     "sortorder": 0,
@@ -3541,7 +3732,7 @@
                         "en": "Describe scope and approach for archaeological excavation"
                     },
                     "node_id": "9ea4ce04-c169-4db8-a49e-bc0c29cbcc4c",
-                    "sortorder": 2,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -3561,7 +3752,7 @@
                         "en": "Confirm that the approach will follow Recording petroglyphs policy (per Bulletin 26)"
                     },
                     "node_id": "bcf51d04-d253-4877-a16a-d7cb720b2459",
-                    "sortorder": 8,
+                    "sortorder": 9,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -3756,9 +3947,12 @@
                 {
                     "card_id": "81e377e9-6a6a-41dc-89af-6e0d20976955",
                     "config": {
-                        "placeholder": "",
-                        "labelValueType": "",
-                        "i18n_properties": ["placeholder"]
+                        "i18n_properties": ["placeholder"],
+                        "label": "Ancestral Remains Management",
+                        "labelValueType": "description",
+                        "placeholder": {
+                            "en": ""
+                        }
                     },
                     "id": "ffa1e79b-48c1-48a3-869d-ca607e3e9cd1",
                     "label": {
@@ -3780,6 +3974,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Additional Discussion",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3823,144 +4018,6 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
-                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "e1a0000b-0000-0000-0000-000000000001",
-                    "label": {
-                        "en": "Collection Approach Details"
-                    },
-                    "node_id": "e1a00001-0000-0000-0000-000000000007",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000005"
-                },
-                {
-                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
-                    "config": {
-                        "placeholder": "",
-                        "labelValueType": "",
-                        "i18n_properties": ["placeholder"]
-                    },
-                    "id": "e1a0000b-0000-0000-0000-000000000002",
-                    "label": {
-                        "en": "Sampled Material Type"
-                    },
-                    "node_id": "e1a00001-0000-0000-0000-000000000008",
-                    "sortorder": 3,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "1cce9f4a-5ba2-4f7e-8d1c-b6a8294e3f10"
-                },
-                {
-                    "card_id": "d7fe75ef-3ffd-4c05-a2f4-e011862567f8",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "e1a0000b-0000-0000-0000-000000000003",
-                    "label": {
-                        "en": "Sampled Material Additional Comments"
-                    },
-                    "node_id": "e1a00001-0000-0000-0000-000000000009",
-                    "sortorder": 7,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000005"
-                },
-                {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "",
-                        "placeholder": {
-                            "en": ""
-                        }
-                    },
-                    "id": "395d00db-7d11-4626-8f80-f91322e577d1",
-                    "label": {
-                        "en": "Repository"
-                    },
-                    "node_id": "7ddc3e58-4827-443a-8355-81e47e10659a",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "7b91e7ee-9c0a-4643-b9e8-439ff97b73fd",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "",
-                        "placeholder": {
-                            "en": ""
-                        }
-                    },
-                    "id": "4e6b7122-5e92-4043-a1ba-a2f5138b5850",
-                    "label": {
-                        "en": "Additional Repository"
-                    },
-                    "node_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "1b68cfc6-23f4-488c-923c-21548cb6d236",
-                    "label": {
-                        "en": "Alternate Disposition"
-                    },
-                    "node_id": "24b1c808-c14e-46bf-af89-6cfe3d23a392",
-                    "sortorder": 7,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
                 }
             ],
             "color": null,
@@ -3968,7 +4025,7 @@
             "deploymentdate": null,
             "deploymentfile": null,
             "description": {
-                "en": "Heritage Conservation Act permit application — all sections."
+                "en": "Heritage Conservation Act permit application \u2014 all sections."
             },
             "edges": [
                 {
@@ -4183,6 +4240,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "21df0534-2aa6-469b-8229-37b320eb03c6",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "24b1c808-c14e-46bf-af89-6cfe3d23a392",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "3c46bd39-909f-4e53-a728-6d37bf5cc164",
                     "edgeid": "21e90e13-b64b-4fc5-896f-d046086ba12a",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -4219,6 +4286,16 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "a3768721-512a-4536-9350-b918f778d107",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "31135e19-3ff5-42ea-b37b-3f451eed0361",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "rangenode_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
                     "source_identifier_id": null
                 },
                 {
@@ -4943,6 +5020,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "edgeid": "c315f1cf-42cf-4eaa-964c-b8e24e187fc9",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "rangenode_id": "7ddc3e58-4827-443a-8355-81e47e10659a",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
                     "edgeid": "c4029098-17a8-484a-b960-757c2828f0b3",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -5153,6 +5240,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "19b4e572-1d88-40bf-85d7-4265381cb67a",
+                    "edgeid": "def7601b-97fb-4dcb-8e70-cacda8e0d5fb",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "b0b76eb6-e932-4f42-8b05-8a6ef6a0e1d9",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "eba0e923-c7e8-4fce-bd59-9ad6323c9450",
                     "edgeid": "e1000001-0000-4000-8000-000000000002",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -5169,6 +5266,56 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "e1000002-0000-4000-8000-000000000001",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "edgeid": "e1a0000a-0000-0000-0000-000000000001",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
+                    "rangenode_id": "e1a00001-0000-0000-0000-000000000001",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "edgeid": "e1a0000a-0000-0000-0000-000000000002",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
+                    "rangenode_id": "e1a00001-0000-0000-0000-000000000002",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "e1a00001-0000-0000-0000-000000000001",
+                    "edgeid": "e1a0000a-0000-0000-0000-000000000007",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "e1a00001-0000-0000-0000-000000000007",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "e1a00001-0000-0000-0000-000000000002",
+                    "edgeid": "e1a0000a-0000-0000-0000-000000000008",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "rangenode_id": "e1a00001-0000-0000-0000-000000000008",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "e1a00001-0000-0000-0000-000000000002",
+                    "edgeid": "e1a0000a-0000-0000-0000-000000000009",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "e1a00001-0000-0000-0000-000000000009",
                     "source_identifier_id": null
                 },
                 {
@@ -5600,83 +5747,6 @@
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "8f137848-397c-41e6-b1c0-e8edac935829",
                     "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "edgeid": "e1a0000a-0000-0000-0000-000000000001",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
-                    "rangenode_id": "e1a00001-0000-0000-0000-000000000001",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "edgeid": "e1a0000a-0000-0000-0000-000000000002",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
-                    "rangenode_id": "e1a00001-0000-0000-0000-000000000002",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e1a00001-0000-0000-0000-000000000001",
-                    "edgeid": "e1a0000a-0000-0000-0000-000000000007",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "e1a00001-0000-0000-0000-000000000007",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e1a00001-0000-0000-0000-000000000002",
-                    "edgeid": "e1a0000a-0000-0000-0000-000000000008",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "rangenode_id": "e1a00001-0000-0000-0000-000000000008",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e1a00001-0000-0000-0000-000000000002",
-                    "edgeid": "e1a0000a-0000-0000-0000-000000000009",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "e1a00001-0000-0000-0000-000000000009",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": "",
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "c315f1cf-42cf-4eaa-964c-b8e24e187fc9",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": "",
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
-                    "rangenode_id": "7ddc3e58-4827-443a-8355-81e47e10659a"
-                },
-                {
-                    "description": "",
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "31135e19-3ff5-42ea-b37b-3f451eed0361",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": "",
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
-                    "rangenode_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d"
-                },
-                {
-                    "description": "",
-                    "domainnode_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "edgeid": "21df0534-2aa6-469b-8229-37b320eb03c6",
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "name": "",
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "24b1c808-c14e-46bf-af89-6cfe3d23a392"
                 }
             ],
             "functions_x_graphs": [
@@ -5693,7 +5763,7 @@
                             },
                             "name": {
                                 "nodegroup_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
-                                "string_template": "<Permit Type> — <Project Description>"
+                                "string_template": "<Permit Type> \u2014 <Project Description>"
                             }
                         },
                         "triggering_nodegroups": []
@@ -5735,6 +5805,13 @@
                     "legacygroupid": null,
                     "nodegroupid": "3adcb9e6-5bbd-49f1-afd2-dc807a0e6435",
                     "parentnodegroup_id": null
+                },
+                {
+                    "cardinality": "n",
+                    "grouping_node_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "legacygroupid": null,
+                    "nodegroupid": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "parentnodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9"
                 },
                 {
                     "cardinality": "1",
@@ -5833,13 +5910,6 @@
                     "legacygroupid": null,
                     "nodegroupid": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
                     "parentnodegroup_id": null
-                },
-                {
-                    "cardinality": "n",
-                    "grouping_node_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "legacygroupid": null,
-                    "nodegroupid": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "parentnodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9"
                 }
             ],
             "nodes": [
@@ -6011,32 +6081,6 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 12,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "collection_approach",
-                    "config": {
-                        "controlledList": "78f0c6cb-0f6d-4e31-a3c0-10058eae55e1",
-                        "multiValue": true
-                    },
-                    "datatype": "reference",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Collection Approach",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "73525fd3-1c1e-4f19-b912-d9195a518bce",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 4,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -6547,6 +6591,31 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "alternate_disposition",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "string",
+                    "description": "{'en': ''}",
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Alternate Disposition",
+                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "nodeid": "24b1c808-c14e-46bf-af89-6cfe3d23a392",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 7,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "assessment_comments",
                     "config": {},
                     "datatype": "string",
@@ -6566,6 +6635,32 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L47_has_comment",
                     "sortorder": 4,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "ancestral_remains_management",
+                    "config": {
+                        "controlledList": "3a81affa-65d2-4d26-b514-5d6b01d14c4b",
+                        "multiValue": true
+                    },
+                    "datatype": "reference",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Ancestral Remains Management",
+                    "nodegroup_id": "ebee893d-4f63-43f7-bb76-0d0ac72bde14",
+                    "nodeid": "27ee1d65-2d8f-41b5-b460-0845a36e156d",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -6598,32 +6693,6 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "ancestral_remains_management",
-                    "config": {
-                        "controlledList": "3a81affa-65d2-4d26-b514-5d6b01d14c4b",
-                        "multiValue": true
-                    },
-                    "datatype": "reference",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Ancestral Remains Management",
-                    "nodegroup_id": "ebee893d-4f63-43f7-bb76-0d0ac72bde14",
-                    "nodeid": "27ee1d65-2d8f-41b5-b460-0845a36e156d",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -6872,7 +6941,7 @@
                         "en": ""
                     },
                     "datatype": "string",
-                    "description": null,
+                    "description": "Only if Site Recording does not Align",
                     "exportable": false,
                     "fieldname": null,
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -7193,6 +7262,38 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "sortorder": 3,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "additional_repository",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
+                                "name": "Repository"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance",
+                    "description": "{'en': ''}",
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": true,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Additional Repository",
+                    "nodegroup_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "nodeid": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "sortorder": 5,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -7565,6 +7666,32 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "collection_approach",
+                    "config": {
+                        "controlledList": "78f0c6cb-0f6d-4e31-a3c0-10058eae55e1",
+                        "multiValue": true
+                    },
+                    "datatype": "reference",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Collection Approach",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "73525fd3-1c1e-4f19-b912-d9195a518bce",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "sortorder": 4,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "has_winter_methods",
                     "config": {
                         "en": "",
@@ -7680,6 +7807,38 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "sortorder": 9,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "repository",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
+                                "name": "Repository"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance",
+                    "description": "{'en': ''}",
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Repository",
+                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
+                    "nodeid": "7ddc3e58-4827-443a-8355-81e47e10659a",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -8530,6 +8689,29 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "site_recording_other_approach_rationale",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Site Recording Other Approach Rationale",
+                    "nodegroup_id": "663a3290-307e-41fd-b373-198b81aaaaa0",
+                    "nodeid": "b0b76eb6-e932-4f42-8b05-8a6ef6a0e1d9",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -9608,6 +9790,132 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "collection_of_materials",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "semantic",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Collection of Materials",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "e1a00001-0000-0000-0000-000000000001",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
+                    "sortorder": 10,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "sampled_material",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "semantic",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": true,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Sampled Material",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "e1a00001-0000-0000-0000-000000000002",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
+                    "sortorder": 20,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "collection_approach_details",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Collection Approach Details",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "e1a00001-0000-0000-0000-000000000007",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 11,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "sampled_material_type",
+                    "config": {
+                        "controlledList": "24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb",
+                        "multiValue": true
+                    },
+                    "datatype": "reference",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Sampled Material Type",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "e1a00001-0000-0000-0000-000000000008",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "sortorder": 21,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "sampled_material_additional_comments",
+                    "config": {
+                        "en": ""
+                    },
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Sampled Material Additional Comments",
+                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
+                    "nodeid": "e1a00001-0000-0000-0000-000000000009",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 28,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "hip_previous_studies",
                     "config": {
                         "en": ""
@@ -10279,230 +10587,15 @@
                     "sortorder": 7,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "collection_of_materials",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "semantic",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": true,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Collection of Materials",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "e1a00001-0000-0000-0000-000000000001",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
-                    "sortorder": 10,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "sampled_material",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "semantic",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": true,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Sampled Material",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "e1a00001-0000-0000-0000-000000000002",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
-                    "sortorder": 20,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "collection_approach_details",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Collection Approach Details",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "e1a00001-0000-0000-0000-000000000007",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 11,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "sampled_material_type",
-                    "config": {
-                        "controlledList": "24803fcc-f73e-4ae2-9cb6-cd4b8ae393eb",
-                        "multiValue": true
-                    },
-                    "datatype": "reference",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Sampled Material Type",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "e1a00001-0000-0000-0000-000000000008",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 21,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "sampled_material_additional_comments",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Sampled Material Additional Comments",
-                    "nodegroup_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
-                    "nodeid": "e1a00001-0000-0000-0000-000000000009",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 28,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "repository",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
-                                "name": "Repository"
-                            }
-                        ],
-                        "searchDsl": "",
-                        "searchString": ""
-                    },
-                    "datatype": "resource-instance",
-                    "description": {
-                        "en": ""
-                    },
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": true,
-                    "is_collector": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Repository",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "7ddc3e58-4827-443a-8355-81e47e10659a",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
-                    "sortorder": 2,
-                    "source_identifier_id": null
-                },
-                {
-                    "alias": "additional_repository",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "3e6a2880-14d4-11ec-9df0-5254008afee6",
-                                "name": "Repository"
-                            }
-                        ],
-                        "searchDsl": "",
-                        "searchString": ""
-                    },
-                    "datatype": "resource-instance",
-                    "description": {
-                        "en": ""
-                    },
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": true,
-                    "is_collector": true,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Additional Repository",
-                    "nodegroup_id": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "nodeid": "5d7e6f4f-5cfc-4666-9cd4-8671e467493d",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper",
-                    "sortorder": 5,
-                    "source_identifier_id": null
-                },
-                {
-                    "alias": "alternate_disposition",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": {
-                        "en": ""
-                    },
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
-                    "hascustomalias": true,
-                    "is_collector": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Alternate Disposition",
-                    "nodegroup_id": "2e0e6384-a32d-4599-8c68-a42fbaba4cf9",
-                    "nodeid": "24b1c808-c14e-46bf-af89-6cfe3d23a392",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 7,
-                    "source_identifier_id": null
                 }
             ],
             "ontology_id": "e6e8db47-2ccf-11e6-927e-b8f6b115d7dd",
             "publication": {
                 "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                 "most_recent_edit_id": null,
-                "notes": "Updates to recording node names",
-                "publicationid": "1642bc1f-362a-43f0-8364-597a203ad6ee",
-                "published_time": "2026-11-26T20:23:42.515"
+                "notes": "Add missing site recording alternative rationale, use LOV descriptions not prefLabels for now",
+                "publicationid": "dcd74da4-a129-46ce-9320-681f04852801",
+                "published_time": "2026-12-02T14:23:29.476"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],
