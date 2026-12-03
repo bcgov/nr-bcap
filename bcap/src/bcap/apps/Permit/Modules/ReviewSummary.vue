@@ -40,12 +40,6 @@ const mapOverrides = {
     },
 } satisfies Partial<CardXNodeXWidgetData>;
 
-const stripHtml = (html?: unknown) => {
-    if (typeof html !== 'string' || !html) return '';
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    return doc.body.textContent || '';
-};
-
 const hasValue = (val: unknown): boolean => {
     if (val === null || val === undefined) return false;
     if (typeof val === 'string' && val.trim() === '') return false;
@@ -129,9 +123,10 @@ const isRow = (field: ReviewField): boolean =>
                         </tbody>
                     </table>
                 </dd>
-                <dd v-else-if="field.type === 'html'">
-                    {{ stripHtml(field.value) }}
-                </dd>
+                <dd
+                    v-else-if="field.type === 'html'"
+                    v-html="String(field.value)"
+                />
                 <dd v-else>
                     {{ field.value }}
                 </dd>

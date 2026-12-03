@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
 import { Form } from '@primevue/forms';
 import GenericWidget from '@/arches_vue_components/generics/GenericWidget/GenericWidget.vue';
 import { EDIT } from '@/arches_vue_components/widgets/constants.ts';
@@ -9,18 +8,12 @@ import type { HcaPermitApplicationResourceAliasedData } from '@/bcap/client/type
 
 const emit = defineEmits(['update:step-is-valid']);
 
-const { draftData, typedDraftData, isValid, updateValue } =
+const { draftData, isValid, updateValue } =
     useDraftStep<HcaPermitApplicationResourceAliasedData>(
         undefined,
         'site_recording',
         emit,
     );
-
-const excavationAlternateVisible = computed(
-    () =>
-        typedDraftData.value?.site_recording?.aliased_data
-            ?.does_excavation_align?.node_value === false,
-);
 
 defineExpose({ isValid });
 </script>
@@ -65,7 +58,6 @@ defineExpose({ isValid });
                 "
             />
             <GenericWidget
-                v-if="excavationAlternateVisible"
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.site_recording?.aliased_data
@@ -82,7 +74,6 @@ defineExpose({ isValid });
                 "
             />
             <GenericWidget
-                v-if="excavationAlternateVisible"
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.site_recording?.aliased_data

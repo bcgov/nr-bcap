@@ -36,6 +36,22 @@ defineExpose({ isValid });
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.material_collection?.aliased_data
+                        ?.sampled_material_type
+                "
+                graph-slug="hca_permit_application"
+                node-alias="sampled_material_type"
+                @update:aliased-node-data="
+                    updateValue(
+                        $event,
+                        'sampled_material_type',
+                        'material_collection',
+                    )
+                "
+            />
+            <GenericWidget
+                :mode="EDIT"
+                :aliased-node-data="
+                    draftData?.material_collection?.aliased_data
                         ?.sampled_material_approach
                 "
                 graph-slug="hca_permit_application"
@@ -77,22 +93,6 @@ defineExpose({ isValid });
                     updateValue(
                         $event,
                         'sampling_non_alignment',
-                        'material_collection',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.material_collection?.aliased_data
-                        ?.sampled_material_type
-                "
-                graph-slug="hca_permit_application"
-                node-alias="sampled_material_type"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'sampled_material_type',
                         'material_collection',
                     )
                 "
