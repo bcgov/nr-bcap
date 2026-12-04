@@ -917,7 +917,8 @@ export const zProcessRequirementIsTemplateRequirementAliasedData = z.object({
     is_internal_requirement: zBooleanAliasedNodeData.nullable(),
     workflow_slug: zNonLocalizedStringAliasedNodeData.nullish(),
     default_target_processing_time: zNumberAliasedNodeData.nullish(),
-    graph_slug: zNonLocalizedStringAliasedNodeData.nullish()
+    graph_slug: zNonLocalizedStringAliasedNodeData.nullish(),
+    complete_label: zNonLocalizedStringAliasedNodeData.nullish()
 });
 
 export const zProcessRequirementIsTemplateRequirementTile = z.object({
@@ -2697,6 +2698,7 @@ export const zHcaPermitApplicationRepositoryCurationTile = z.object({
 export const zHcaPermitApplicationSiteRecordingAliasedData = z.object({
     does_site_recording_align: zBooleanAliasedNodeData.nullish(),
     site_recording_alternate_approach: zStringAliasedNodeData.nullish(),
+    site_recording_other_approach_rationale: zStringAliasedNodeData.nullish(),
     excavation_description: zStringAliasedNodeData.nullish(),
     does_excavation_align: zBooleanAliasedNodeData.nullish(),
     excavation_alternate_approach: zStringAliasedNodeData.nullish(),
@@ -6864,7 +6866,8 @@ export const zProcessRequirementIsTemplateRequirementAliasedDataWritable = z.obj
     is_internal_requirement: zBooleanAliasedNodeDataWritable.nullable(),
     workflow_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
     default_target_processing_time: zNumberAliasedNodeDataWritable.nullish(),
-    graph_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish()
+    graph_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    complete_label: zNonLocalizedStringAliasedNodeDataWritable.nullish()
 });
 
 export const zProcessRequirementIsTemplateRequirementTileWritable = z.object({
@@ -8568,6 +8571,7 @@ export const zHcaPermitApplicationRepositoryCurationTileWritable = z.object({
 export const zHcaPermitApplicationSiteRecordingAliasedDataWritable = z.object({
     does_site_recording_align: zBooleanAliasedNodeDataWritable.nullish(),
     site_recording_alternate_approach: zStringAliasedNodeDataWritable.nullish(),
+    site_recording_other_approach_rationale: zStringAliasedNodeDataWritable.nullish(),
     excavation_description: zStringAliasedNodeDataWritable.nullish(),
     does_excavation_align: zBooleanAliasedNodeDataWritable.nullish(),
     excavation_alternate_approach: zStringAliasedNodeDataWritable.nullish(),

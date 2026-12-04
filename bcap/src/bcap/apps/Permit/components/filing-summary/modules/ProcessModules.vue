@@ -136,6 +136,16 @@ const onViewSubmission = (
 const visibleRequirements = (row: ModuleRow): RequirementItem[] =>
     row.requirements;
 
+// TODO: replace with real cross-requirement readiness logic.
+// For now, unconditionally disable the HCA Permit Application certification
+// section until the prerequisite sections are complete.
+const DISABLED_WORKFLOW_SLUGS = new Set(['referencesCertification']);
+
+const isCompleteDisabled = (requirement: RequirementItem): boolean =>
+    DISABLED_WORKFLOW_SLUGS.has(
+        requirement.workflowUrl.split('/').at(-1) ?? '',
+    );
+
 const archesResourceId = (row: ModuleRow, index: number): string =>
     row.hostResourceId || (index === 0 ? props.permitId : '');
 </script>
@@ -279,6 +289,9 @@ const archesResourceId = (row: ModuleRow, index: number): string =>
                                         "
                                         :assignees="state.assignees"
                                         :position="reqIndex + 1"
+                                        :complete-disabled="
+                                            isCompleteDisabled(requirement)
+                                        "
                                         @toggle="
                                             onToggleRequirement(requirement)
                                         "

@@ -138,6 +138,7 @@ class HCAPermitApplicationAliases(AbstractAliases):
     SITE_FLAGGING_APPROACH = "site_flagging_approach"
     SITE_RECORDING_ADDITIONAL_DISCUSSION = "site_recording_additional_discussion"
     SITE_RECORDING_ALTERNATE_APPROACH = "site_recording_alternate_approach"
+    SITE_RECORDING_OTHER_APPROACH_RATIONALE = "site_recording_other_approach_rationale"
     STANDARD_PERMIT_TERM = "standard_permit_term"
     STOCKPILE_PLAN_APPROACH = "stockpile_plan_approach"
     STOCKPILE_PLAN_REQUIRED = "stockpile_plan_required"

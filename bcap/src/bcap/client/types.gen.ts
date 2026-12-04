@@ -3734,6 +3734,7 @@ export type HcaPermitApplicationResourceAliasedData = {
 export type HcaPermitApplicationSiteRecordingAliasedData = {
     does_site_recording_align?: BooleanAliasedNodeData | null;
     site_recording_alternate_approach?: StringAliasedNodeData | null;
+    site_recording_other_approach_rationale?: StringAliasedNodeData | null;
     excavation_description?: StringAliasedNodeData | null;
     does_excavation_align?: BooleanAliasedNodeData | null;
     excavation_alternate_approach?: StringAliasedNodeData | null;
@@ -6608,6 +6609,10 @@ export type ProcessRequirementIsTemplateRequirementAliasedData = {
      * Enter graph slug
      */
     graph_slug?: NonLocalizedStringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    complete_label?: NonLocalizedStringAliasedNodeData | null;
 };
 
 export type ProcessRequirementIsTemplateRequirementTile = {
@@ -12244,6 +12249,7 @@ export type HcaPermitApplicationResourceAliasedDataWritable = {
 export type HcaPermitApplicationSiteRecordingAliasedDataWritable = {
     does_site_recording_align?: BooleanAliasedNodeDataWritable | null;
     site_recording_alternate_approach?: StringAliasedNodeDataWritable | null;
+    site_recording_other_approach_rationale?: StringAliasedNodeDataWritable | null;
     excavation_description?: StringAliasedNodeDataWritable | null;
     does_excavation_align?: BooleanAliasedNodeDataWritable | null;
     excavation_alternate_approach?: StringAliasedNodeDataWritable | null;
@@ -14712,6 +14718,10 @@ export type ProcessRequirementIsTemplateRequirementAliasedDataWritable = {
      * Enter graph slug
      */
     graph_slug?: NonLocalizedStringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    complete_label?: NonLocalizedStringAliasedNodeDataWritable | null;
 };
 
 export type ProcessRequirementIsTemplateRequirementTileWritable = {

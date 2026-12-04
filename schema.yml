@@ -9315,6 +9315,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/ReferenceAliasedNodeData'
           nullable: true
+          title: Collection Approach - Select as appropriate
         collection_approach_details:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
@@ -10312,6 +10313,12 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: If No, please provide a rationale and describe the alternate approach(es)
+        site_recording_other_approach_rationale:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          title: 'If other approaches or Investigations will be also utilized, please
+            describe and provide a rationale (optional) :'
         excavation_description:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
@@ -16273,6 +16280,11 @@ components:
           - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
           nullable: true
           description: Enter graph slug
+        complete_label:
+          allOf:
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
+          nullable: true
+          description: Enter text
       required:
       - is_internal_requirement
       - is_template_requirement

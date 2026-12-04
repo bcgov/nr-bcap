@@ -27,6 +27,7 @@ const props = defineProps<{
     canViewSubmission?: boolean;
     assignees?: ContributorSummary[];
     position?: number;
+    completeDisabled?: boolean;
 }>();
 
 const STATUS_MAP: Record<string, { label: string; tone: string }> = {
@@ -295,12 +296,18 @@ const moreItems = computed(() => [
                 <a
                     v-else-if="showEnterSubmission"
                     class="req-action req-primary req-enter-submission"
-                    :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                    target="_blank"
-                    rel="noopener"
+                    :class="{ 'is-complete-disabled': completeDisabled }"
+                    :href="
+                        completeDisabled
+                            ? undefined
+                            : `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`
+                    "
+                    :aria-disabled="completeDisabled || undefined"
+                    :target="completeDisabled ? undefined : '_blank'"
+                    :rel="completeDisabled ? undefined : 'noopener'"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
-                    Complete Module
+                    {{ requirement.completeLabel || 'Complete Module' }}
                 </a>
                 <Button
                     v-else-if="showViewSubmission"
@@ -718,6 +725,18 @@ const moreItems = computed(() => [
 .req-satisfy:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 /* The shared Messages trigger is footer-sized and navy-filled; on the row it
