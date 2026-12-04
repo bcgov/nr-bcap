@@ -65,7 +65,7 @@ const props = withDefaults(
         beforeRender?: () => Promise<void>;
     }>(),
     {
-        submitLabel: 'Create Filing',
+        submitLabel: 'Create Request',
         reviewComponent: Step99_Review,
         submit: undefined,
         viewOnly: false,
@@ -344,7 +344,7 @@ onMounted(async () => {
                 class="back-to-permit"
             >
                 <i class="fa-solid fa-chevron-left"></i>
-                Back to Filing Summary
+                Back to Summary
             </RouterLink>
             <component :is="reviewComponent" />
         </div>
@@ -378,7 +378,7 @@ onMounted(async () => {
                         class="back-to-permit"
                     >
                         <i class="fa-solid fa-chevron-left"></i>
-                        Back to Filing Summary
+                        Back to Summary
                     </RouterLink>
                     <header class="bc-step-header">
                         <div>
@@ -491,7 +491,7 @@ onMounted(async () => {
                                 class="back-to-permit mt-4"
                             >
                                 <i class="fa-solid fa-chevron-left"></i>
-                                Back to Filing Summary
+                                Back to Summary
                             </RouterLink>
                         </StepPanel>
                         <div class="bc-step-actions">

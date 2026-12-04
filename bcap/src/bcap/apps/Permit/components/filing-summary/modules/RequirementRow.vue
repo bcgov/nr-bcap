@@ -109,6 +109,13 @@ const assigneeName = (id: string) =>
 const selectedAssignee = (id: string) =>
     (id && (assigneeName(id) || props.requirement.ministryAssignee)) || '';
 
+const showMessageDialog = computed(
+    () =>
+        (props.requirement.type === 'Checklist' &&
+            props.requirement.ministryAssignee) ||
+        (props.requirement.title === 'Submit Permit Application' &&
+            props.requirement.processStatus === 'Submitted'),
+);
 // The secondary actions; the destructive one is separated and styled by class.
 const moreItems = computed(() => [
     {
@@ -256,6 +263,7 @@ const moreItems = computed(() => [
                 class="req-messages"
             >
                 <MessageDialog
+                    v-if="showMessageDialog"
                     :key="requirement.resourceId"
                     :application-id="applicationId"
                     :resource-id="requirement.resourceId"
@@ -307,7 +315,7 @@ const moreItems = computed(() => [
                     :rel="completeDisabled ? undefined : 'noopener'"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
-                    {{ requirement.completeLabel || 'Complete Module' }}
+                    {{ requirement.completeLabel || 'Start Section' }}
                 </a>
                 <Button
                     v-else-if="showViewSubmission"

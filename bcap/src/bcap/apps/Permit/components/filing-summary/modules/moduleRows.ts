@@ -180,7 +180,7 @@ const requirementItems = (
                 hostGraphSlug: meta?.hostGraphSlug ?? '',
                 workflowUrl: meta?.workflowUrl ?? '',
                 graphSlug: meta?.graphSlug ?? '',
-                completeLabel: meta?.completeLabel || 'Complete Module',
+                completeLabel: meta?.completeLabel || 'Start Section',
             };
         });
 
@@ -251,7 +251,7 @@ export const hydrateRows = async (rows: ModuleRow[]) => {
             requirement.hostGraphSlug = meta.hostGraphSlug;
             requirement.workflowUrl = meta.workflowUrl;
             requirement.graphSlug = meta.graphSlug;
-            requirement.completeLabel = meta.completeLabel || 'Complete Module';
+            requirement.completeLabel = meta.completeLabel || 'Start Section';
         }
         row.hostResourceId = moduleHost(row.requirements);
     }
