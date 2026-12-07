@@ -5,60 +5,28 @@
             "cards": [
                 {
                     "active": true,
-                    "cardid": "247a4e3c-3122-4351-9b1e-83f1d5e104bb",
+                    "cardid": "54007994-7b43-49b5-8f0e-56d3e78e24b3",
                     "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": {
-                        "en": "Notes sent to the Local Government regarding the site submission"
+                    "description": null,
+                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
+                    "helpenabled": false,
+                    "helptext": {
+                        "en": ""
                     },
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Comments to Submitting Government" },
-                    "nodegroup_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true
-                },
-                {
-                    "active": true,
-                    "cardid": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
-                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
-                    "config": null,
-                    "constraints": [],
-                    "cssclass": null,
-                    "description": null,
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Submission Details" },
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true
-                },
-                {
-                    "active": true,
-                    "cardid": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
-                    "config": null,
-                    "constraints": [],
-                    "cssclass": null,
-                    "description": null,
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "helpenabled": true,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Archaeological Site" },
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "sortorder": 0,
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Email Recipients"
+                    },
+                    "nodegroup_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
+                    "sortorder": null,
                     "source_identifier_id": null,
                     "visible": true
                 },
@@ -74,18 +42,26 @@
                     },
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Submission Internal Notes" },
+                    "helptext": {
+                        "en": ""
+                    },
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Submission Internal Notes"
+                    },
                     "nodegroup_id": "84d8005c-a322-11ed-94a9-5254004d77d3",
-                    "sortorder": 3,
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "visible": true
                 },
                 {
                     "active": true,
-                    "cardid": "9cb75982-f020-4ac8-9585-0ef3e1589042",
+                    "cardid": "b300a930-7da5-4eba-bf11-bfb79dd9e103",
                     "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
                     "config": null,
                     "constraints": [],
@@ -93,111 +69,80 @@
                     "description": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Submission Documents" },
-                    "nodegroup_id": "749a361e-5bf1-11ee-943d-080027b7463b",
+                    "helptext": {
+                        "en": ""
+                    },
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Email Metadata"
+                    },
+                    "nodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "visible": true
                 },
                 {
                     "active": true,
-                    "cardid": "e56e7935-132a-452a-a098-3e8e9f8ea760",
+                    "cardid": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
                     "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": { "en": "List of sites submitted to BCAP" },
+                    "description": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": {
-                        "en": "Details about the sites that have been submittied for processing / review"
+                    "helptext": {
+                        "en": ""
                     },
-                    "name": { "en": "Submitted Sites" },
-                    "nodegroup_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true
-                },
-                {
-                    "active": true,
-                    "cardid": "069f78f6-368a-45a9-b214-d796a641206c",
-                    "component_id": "f05e4d3a-53c1-11e8-b0ea-784f435179ea",
-                    "config": null,
-                    "constraints": [],
-                    "cssclass": null,
-                    "description": { "en": "" },
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "helpenabled": false,
-                    "helptext": { "en": "" },
-                    "helptitle": { "en": "" },
-                    "instructions": { "en": "" },
-                    "name": { "en": "Associated Site Visit" },
-                    "nodegroup_id": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
-                    "sortorder": 4,
+                    "helptitle": {
+                        "en": ""
+                    },
+                    "instructions": {
+                        "en": ""
+                    },
+                    "name": {
+                        "en": "Email Attachment"
+                    },
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true
                 }
             ],
             "cards_x_nodes_x_widgets": [
                 {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "i18n_properties": ["placeholder"],
-                        "label": "Requested Operation",
-                        "placeholder": { "en": "Select an option" }
-                    },
-                    "id": "05698d6f-b07c-4c59-bebc-4e0eb72e77b7",
-                    "label": { "en": "Requested Operation" },
-                    "node_id": "02c57cd4-a985-11ed-9f00-5254004d77d3",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
-                },
-                {
-                    "card_id": "247a4e3c-3122-4351-9b1e-83f1d5e104bb",
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
                     "config": {
                         "defaultResourceInstance": [],
                         "i18n_properties": ["placeholder"],
-                        "label": "Recipients",
+                        "label": "Associated Arch Site",
                         "placeholder": {
-                            "en": "Select recipients of this comment"
+                            "en": ""
                         }
                     },
-                    "id": "20879fb9-72e3-4eb3-b9f7-f48c01debd16",
-                    "label": { "en": "Recipients" },
-                    "node_id": "9d1f461e-a32e-11ed-8f5c-5254004d77d3",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "ff3c400a-76ec-11e7-a793-784f435179ea"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "i18n_properties": ["placeholder"],
-                        "label": "Submission Type",
-                        "placeholder": { "en": "Select an option" },
-                        "url": "/bcap/concepts/dropdown?conceptid=c99b8763-d118-4869-9c58-4bcbf705e810"
+                    "id": "1f2b6a8e-717e-497a-8917-543ae243c75d",
+                    "label": {
+                        "en": "Associated Arch Site"
                     },
-                    "id": "21c70708-de8b-4175-aad1-994ecba2e746",
-                    "label": { "en": "Submission Type" },
-                    "node_id": "02c580a8-a985-11ed-9f00-5254004d77d3",
+                    "node_id": "bc06f9f0-7b37-4ff7-ba8e-9b7ea2e0ee11",
                     "sortorder": 3,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
                     "card_id": "7e0b688b-f0d8-44b0-a795-0861370b0f6a",
                     "config": {
                         "defaultValue": {
-                            "en": { "direction": "ltr", "value": "" }
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
                         },
                         "i18n_properties": ["placeholder"],
                         "label": "Internal Notes",
@@ -209,7 +154,9 @@
                         "width": "100%"
                     },
                     "id": "2fe22180-e61e-4731-acdb-6bb1fb6b8b39",
-                    "label": { "en": "Internal Notes" },
+                    "label": {
+                        "en": "Internal Notes"
+                    },
                     "node_id": "84d8005c-a322-11ed-94a9-5254004d77d3",
                     "sortorder": 0,
                     "source_identifier_id": null,
@@ -217,462 +164,200 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
-                    "card_id": "9cb75982-f020-4ac8-9585-0ef3e1589042",
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
                     "config": {
-                        "acceptedFiles": ".pdf, .jpg, .jpeg, .png, .gif",
+                        "acceptedFiles": "",
                         "defaultValue": [],
-                        "label": "Submission Documents",
-                        "maxFilesize": "20",
+                        "label": "Email Attachment",
+                        "maxFilesize": "200",
                         "rerender": true
                     },
-                    "id": "6504d542-f1d8-4668-bd5b-e46e3e58b617",
-                    "label": { "en": "Submission Documents" },
-                    "node_id": "749a361e-5bf1-11ee-943d-080027b7463b",
+                    "id": "30c74008-97a0-4dc5-8b99-1ad8e3c62c9f",
+                    "label": {
+                        "en": "Email Attachment"
+                    },
+                    "node_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000019"
                 },
                 {
-                    "card_id": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
                     "config": {
-                        "dateFormat": "YYYY-MM-DD",
                         "defaultValue": "",
-                        "label": "Submission Date",
-                        "maxDate": false,
-                        "minDate": false,
-                        "placeholder": "Enter date",
-                        "viewMode": "days"
-                    },
-                    "id": "66e219a4-62a7-444f-97b2-9db42a9143d4",
-                    "label": { "en": "Submission Date" },
-                    "node_id": "29e141e0-a327-11ed-8ef6-5254004d77d3",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000004"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "defaultValue": {
-                            "en": { "direction": "ltr", "value": "" }
-                        },
                         "i18n_properties": ["placeholder"],
-                        "label": "Site Internal Notes",
-                        "maxLength": null,
-                        "placeholder": { "en": "Enter text" },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "6cf28e30-8ec7-4e9d-bb1c-8a18064388d5",
-                    "label": { "en": "Site Internal Notes" },
-                    "node_id": "55129e2c-a32c-11ed-a0e3-5254004d77d3",
-                    "sortorder": 6,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000005"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "defaultValue": {
-                            "en": { "direction": "ltr", "value": "" }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "label": "Operation Details",
+                        "label": "Extracted Data",
                         "maxLength": null,
                         "placeholder": {
-                            "en": "Details about the requested opertion (Eg Update SOS)"
+                            "en": "Enter text"
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
-                    "id": "75baa26e-5104-432d-8a14-d8ff31d897c5",
-                    "label": { "en": "Operation Details" },
-                    "node_id": "02c57ef0-a985-11ed-9f00-5254004d77d3",
+                    "id": "8020c206-ba60-47da-ae1c-fcb4e1e76e31",
+                    "label": {
+                        "en": "Extracted Data"
+                    },
+                    "node_id": "76e3cd1c-8fe6-4a78-ac9e-fe2412a65756",
                     "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
-                    "card_id": "e56e7935-132a-452a-a098-3e8e9f8ea760",
-                    "config": {
-                        "defaultValue": 0,
-                        "format": "",
-                        "i18n_properties": ["placeholder", "prefix", "suffix"],
-                        "label": "Total Number Submitted",
-                        "max": "",
-                        "min": "0",
-                        "placeholder": { "en": "Enter number" },
-                        "precision": "0",
-                        "prefix": { "en": "" },
-                        "step": "",
-                        "suffix": { "en": "" },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "764093a6-5c45-4824-b5b4-7269f3ae9a50",
-                    "label": { "en": "Total Number Submitted" },
-                    "node_id": "a4c726e4-a323-11ed-8c5a-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000008"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "Alternate BCAP Asignee",
-                        "placeholder": {
-                            "en": "Select BCAP Assignee if different from Submission Assignee"
-                        }
-                    },
-                    "id": "7eb9cbcc-b60c-4fdf-a75c-62654ce64ea8",
-                    "label": { "en": "Alternate BCAP Asignee" },
-                    "node_id": "02c58238-a985-11ed-9f00-5254004d77d3",
-                    "sortorder": 5,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
-                    "config": {
-                        "dateFormat": "YYYY-MM-DD",
-                        "defaultValue": "",
-                        "label": "Completion Date",
-                        "maxDate": false,
-                        "minDate": false,
-                        "placeholder": "Enter date",
-                        "viewMode": "days"
-                    },
-                    "id": "8e7b95fe-1e4b-4661-a25e-1c5753240de5",
-                    "label": { "en": "Completion Date" },
-                    "node_id": "964aed72-a327-11ed-a0e3-5254004d77d3",
-                    "sortorder": 3,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000004"
-                },
-                {
-                    "card_id": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "Submitting Government",
-                        "placeholder": {
-                            "en": "Select government responsible for the submitted site(s)"
-                        }
-                    },
-                    "id": "9bb9ed89-96a1-4f19-8736-a47fd667affd",
-                    "label": { "en": "Submitting Government" },
-                    "node_id": "e0ec1df6-a985-11ed-b137-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "Archaeological Site",
-                        "placeholder": { "en": "Select or create the site" }
-                    },
-                    "id": "9ed5afd9-839d-44c0-8a97-a9bcb86e8a13",
-                    "label": { "en": "Archaeological Site" },
-                    "node_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "496b9d34-958a-41fd-8302-d6d877bbb477",
-                    "config": {
-                        "defaultValue": "",
-                        "i18n_properties": ["placeholder"],
-                        "label": "Information Provided",
-                        "options": [
-                            {
-                                "children": [],
-                                "collector": "",
-                                "conceptid": "67b1e543-c947-46a6-b138-18621aa5ac85",
-                                "id": "5b940fe7-75f2-48e3-b0dd-0562f0f291aa",
-                                "sortorder": "",
-                                "text": "Basic Record"
-                            },
-                            {
-                                "children": [],
-                                "collector": "",
-                                "conceptid": "24a4a0a5-3233-4842-a58b-c5fbf69caebe",
-                                "id": "33ddc451-9f67-42b7-bdf7-f7f4d8c924a3",
-                                "sortorder": "",
-                                "text": "Full Record"
-                            }
-                        ],
-                        "placeholder": { "en": "Select an option" },
-                        "url": "/bcap/concepts/dropdown?conceptid=72c95a59-0d85-4ee9-8491-7def12dd9b9e"
-                    },
-                    "id": "a21636ac-6a5d-40ab-aa63-7773187d7d39",
-                    "label": { "en": "Information Provided" },
-                    "node_id": "59066780-5c0d-11ee-b28c-080027b7463b",
-                    "sortorder": 4,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000009"
-                },
-                {
-                    "card_id": "247a4e3c-3122-4351-9b1e-83f1d5e104bb",
-                    "config": {
-                        "dateFormat": "YYYY-MM-DD HH:mm:ssZ",
-                        "defaultValue": "",
-                        "label": "Date",
-                        "maxDate": false,
-                        "minDate": false,
-                        "placeholder": "Enter date",
-                        "viewMode": "days"
-                    },
-                    "id": "d1904688-dc81-444e-9252-de11dc2bbce3",
-                    "label": { "en": "Date" },
-                    "node_id": "75f702a2-a32e-11ed-ab8e-5254004d77d3",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000004"
-                },
-                {
-                    "card_id": "247a4e3c-3122-4351-9b1e-83f1d5e104bb",
-                    "config": {
-                        "defaultValue": {
-                            "en": { "direction": "ltr", "value": "" }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "label": "Comments to Submitting Government",
-                        "maxLength": null,
-                        "placeholder": { "en": "Enter text" },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "de8c9b00-b865-40f9-bc1b-84bdd57cd7e7",
-                    "label": { "en": "Comments to Submitting Government" },
-                    "node_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000005"
-                },
-                {
-                    "card_id": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
-                    "config": {
-                        "defaultResourceInstance": [],
-                        "i18n_properties": ["placeholder"],
-                        "label": "Assigned To",
-                        "placeholder": { "en": "" }
-                    },
-                    "id": "e57ec601-8888-41b4-a0ce-5a809080c4c6",
-                    "label": { "en": "Assigned To" },
-                    "node_id": "119a788a-a986-11ed-b0c4-5254004d77d3",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
-                },
-                {
-                    "card_id": "29b8f4ca-7306-406b-9e30-f617e86d3eb5",
-                    "config": {
-                        "defaultValue": "",
-                        "i18n_properties": ["placeholder"],
-                        "label": "Extraction Data",
-                        "maxLength": null,
-                        "placeholder": { "en": "" },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "4ca63931-83c6-4cf5-8762-9d5254a21d85",
-                    "label": { "en": "Extraction Data" },
-                    "node_id": "07f28306-3261-426a-af2e-5424ab1225d3",
-                    "sortorder": 5,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b"
                 },
                 {
-                    "card_id": "069f78f6-368a-45a9-b214-d796a641206c",
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
                     "config": {
                         "defaultResourceInstance": [],
                         "i18n_properties": ["placeholder"],
                         "label": "Associated Site Visit",
-                        "placeholder": { "en": "Select the site visit" }
+                        "placeholder": {
+                            "en": ""
+                        }
                     },
-                    "id": "0ab39794-f666-4808-b44e-7ff89d6f685d",
-                    "label": { "en": "Associated Site Visit" },
-                    "node_id": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
-                    "sortorder": 0,
+                    "id": "acab2385-ec3f-49e9-9d4a-f3500dac370f",
+                    "label": {
+                        "en": "Associated Site Visit"
+                    },
+                    "node_id": "6978a9f1-b648-4490-b7bb-6ca51163291b",
+                    "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
+                },
+                {
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "label": "Associated Permit",
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "d956b133-c2d7-4c31-975d-6a14cf82f57f",
+                    "label": {
+                        "en": "Associated Permit"
+                    },
+                    "node_id": "f122e27d-7778-4735-ae76-f7779dc6d35e",
+                    "sortorder": 5,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
+                },
+                {
+                    "card_id": "e5aa339e-2af4-4c86-ae67-efed5dc11c83",
+                    "config": {
+                        "defaultValue": null,
+                        "label": "Is Site Update Form"
+                    },
+                    "id": "ebab9887-d377-463a-95cc-948c250c860c",
+                    "label": {
+                        "en": "Is Site Update Form"
+                    },
+                    "node_id": "3a171dfa-10c3-4787-9674-6b46272ed8d8",
+                    "sortorder": 1,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000006"
                 }
             ],
             "color": null,
             "config": {},
             "deploymentdate": null,
             "deploymentfile": null,
-            "description": { "en": "" },
+            "description": {
+                "en": ""
+            },
             "edges": [
                 {
                     "description": null,
-                    "domainnode_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "edgeid": "0184a3cf-952b-41d7-9df4-840528875847",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P10i_contains",
-                    "rangenode_id": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "edgeid": "02c5caa4-a985-11ed-9f00-5254004d77d3",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "rangenode_id": "02c580a8-a985-11ed-9f00-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "02c57cd4-a985-11ed-9f00-5254004d77d3",
-                    "edgeid": "02c5cf22-a985-11ed-9f00-5254004d77d3",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "rangenode_id": "02c57ef0-a985-11ed-9f00-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "edgeid": "02c5d0f8-a985-11ed-9f00-5254004d77d3",
+                    "domainnode_id": "4443720a-9da1-11ed-976d-5254004d77d3",
+                    "edgeid": "07edc780-7fde-4f7b-9662-0081c2165ebf",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "rangenode_id": "02c57cd4-a985-11ed-9f00-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "edgeid": "02c5d2a6-a985-11ed-9f00-5254004d77d3",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P141_assigned",
-                    "rangenode_id": "02c58238-a985-11ed-9f00-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "073bfc95-4d2a-405d-9fac-c6937b87e460",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P116_starts",
-                    "rangenode_id": "29e141e0-a327-11ed-8ef6-5254004d77d3",
+                    "rangenode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
                     "domainnode_id": "4443720a-9da1-11ed-976d-5254004d77d3",
-                    "edgeid": "19828804-771b-440a-92bc-9367b0f74a4e",
+                    "edgeid": "3870796d-fbf6-4137-9d8c-a97aa38d52c8",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P10i_contains",
-                    "rangenode_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
+                    "rangenode_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "edgeid": "219a46d6-fe82-427c-b03e-5949b535a836",
+                    "domainnode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "edgeid": "3adcbb4f-c0d4-412c-bf61-1d4e0414a34d",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of",
-                    "rangenode_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "76e3cd1c-8fe6-4a78-ac9e-fe2412a65756",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "edgeid": "35758100-b224-4938-bd6e-e80a6d5ba5ec",
+                    "domainnode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "edgeid": "63af8576-f0be-4359-b236-937d72e85bf2",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "rangenode_id": "a4c726e4-a323-11ed-8c5a-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+                    "rangenode_id": "6978a9f1-b648-4490-b7bb-6ca51163291b",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "edgeid": "3cc1b200-ca13-4a38-8173-ce004c85b24e",
+                    "domainnode_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "edgeid": "6a2d2f4a-084e-4650-832a-f2e49c6a6243",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P19i_was_made_for",
-                    "rangenode_id": "e8794174-a32d-11ed-8e85-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
+                    "rangenode_id": "4203c2b7-1ffe-4c1c-9486-e569e3629de4",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "e8794174-a32d-11ed-8e85-5254004d77d3",
-                    "edgeid": "3f7704b0-3a2e-4d8e-b9f4-b8fc4b61b6ed",
+                    "domainnode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "edgeid": "9191cab4-ee8c-40ff-81df-5d8a305ba73b",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P116_starts",
-                    "rangenode_id": "75f702a2-a32e-11ed-ab8e-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "rangenode_id": "3a171dfa-10c3-4787-9674-6b46272ed8d8",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "edgeid": "412773a0-6a3b-4cc4-a8de-a1f1405ea737",
+                    "domainnode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "edgeid": "96016ccf-649f-4502-b7f6-c015e3ea0bf0",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L43i_is_annotated_by",
-                    "rangenode_id": "55129e2c-a32c-11ed-a0e3-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+                    "rangenode_id": "bc06f9f0-7b37-4ff7-ba8e-9b7ea2e0ee11",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "edgeid": "8ac551d7-6225-4ca2-a93f-9161d0e7ae73",
+                    "domainnode_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "edgeid": "98cf4e6c-0448-449f-bc4e-4c1add0f36dc",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L43i_is_annotated_by",
-                    "rangenode_id": "59066780-5c0d-11ee-b28c-080027b7463b",
+                    "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L33_has_maker",
+                    "rangenode_id": "2213ad74-522b-4035-988f-6285a8d4aba2",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "9c083a70-c39e-4fd0-801b-a460cc61c55b",
+                    "domainnode_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "edgeid": "b4e4122c-ac5b-4a0c-9d5e-def8d1ca6913",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P115_finishes",
-                    "rangenode_id": "964aed72-a327-11ed-a0e3-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "4443720a-9da1-11ed-976d-5254004d77d3",
-                    "edgeid": "a40bb16b-b630-4402-92c5-8e8744bfbe4a",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "rangenode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
                     "source_identifier_id": null
                 },
                 {
@@ -687,72 +372,22 @@
                 },
                 {
                     "description": null,
-                    "domainnode_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "edgeid": "dba3f884-cf20-409c-ad30-6c847574bbcc",
+                    "domainnode_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "edgeid": "e54cdc47-ecee-4089-ad4c-57aa44ae37b5",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "rangenode_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
+                    "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L53_is_not_uniquely_identified_by",
+                    "rangenode_id": "959a005a-7eb7-429f-83c5-33b8d9594b65",
                     "source_identifier_id": null
                 },
                 {
                     "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "e47d6414-b32e-4d72-a969-a97b178a6487",
+                    "domainnode_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "edgeid": "f6ffcd01-4c10-4891-aa76-deb4786f6afc",
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by",
-                    "rangenode_id": "e0ec1df6-a985-11ed-b137-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "e5039333-9b19-45c2-87a0-178e0d786cbb",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P141_assigned",
-                    "rangenode_id": "119a788a-a986-11ed-b0c4-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "f18d13a4-f2e6-42e3-a317-33a99a352588",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "rangenode_id": "749a361e-5bf1-11ee-943d-080027b7463b",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e8794174-a32d-11ed-8e85-5254004d77d3",
-                    "edgeid": "f7c4235a-d800-4d20-b868-3602e7ac5004",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P11_had_participant",
-                    "rangenode_id": "9d1f461e-a32e-11ed-8f5c-5254004d77d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "edgeid": "a666d24e-cb7b-4b24-b131-dda53687f96c",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "07f28306-3261-426a-af2e-5424ab1225d3",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "4443720a-9da1-11ed-976d-5254004d77d3",
-                    "edgeid": "00d59be3-465b-4872-b163-4b0ae9c03099",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P15_was_influenced_by",
-                    "rangenode_id": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+                    "rangenode_id": "f122e27d-7778-4735-ae76-f7779dc6d35e",
                     "source_identifier_id": null
                 }
             ],
@@ -781,28 +416,16 @@
             "is_copy_immutable": false,
             "isresource": true,
             "jsonldcontext": null,
-            "name": { "en": "Archaeological Site Submission" },
+            "name": {
+                "en": "Archaeological Site Submission"
+            },
             "nodegroups": [
                 {
-                    "cardinality": "1",
-                    "grouping_node_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "legacygroupid": null,
-                    "nodegroupid": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "parentnodegroup_id": null
-                },
-                {
                     "cardinality": "n",
-                    "grouping_node_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
+                    "grouping_node_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
                     "legacygroupid": null,
-                    "nodegroupid": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "parentnodegroup_id": "12b4bf14-a323-11ed-8e85-5254004d77d3"
-                },
-                {
-                    "cardinality": "1",
-                    "grouping_node_id": "749a361e-5bf1-11ee-943d-080027b7463b",
-                    "legacygroupid": null,
-                    "nodegroupid": "749a361e-5bf1-11ee-943d-080027b7463b",
-                    "parentnodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3"
+                    "nodegroupid": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "parentnodegroup_id": null
                 },
                 {
                     "cardinality": "1",
@@ -813,330 +436,29 @@
                 },
                 {
                     "cardinality": "n",
-                    "grouping_node_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
+                    "grouping_node_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
                     "legacygroupid": null,
-                    "nodegroupid": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "parentnodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3"
+                    "nodegroupid": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
+                    "parentnodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4"
                 },
                 {
                     "cardinality": "1",
-                    "grouping_node_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
+                    "grouping_node_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
                     "legacygroupid": null,
-                    "nodegroupid": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "parentnodegroup_id": null
-                },
-                {
-                    "cardinality": "1",
-                    "grouping_node_id": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
-                    "legacygroupid": null,
-                    "nodegroupid": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
+                    "nodegroupid": "fef35233-7afc-441f-87a5-985d387b4dc4",
                     "parentnodegroup_id": null
                 }
             ],
             "nodes": [
                 {
-                    "alias": "submission_details_n1",
-                    "config": { "en": "" },
-                    "datatype": "semantic",
-                    "description": "",
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Site Submission Details",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "02c5723e-a985-11ed-9f00-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P10i_contains",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "requested_operation",
+                    "alias": "email_attachment",
                     "config": {
-                        "controlledList": "56c3460e-e1b5-5afc-93ff-3625b652302b",
-                        "multiValue": false
+                        "imagesOnly": false,
+                        "maxFileSize": null,
+                        "maxFiles": 1
                     },
-                    "datatype": "reference",
-                    "description": "Addition, Removal or Update.\nShould this be assigned at the Site level? Eg - do you want to allow ",
-                    "exportable": true,
-                    "fieldname": "RQSTD_OP",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Requested Operation",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "02c57cd4-a985-11ed-9f00-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E89_Propositional_Object",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "operation_details",
-                    "config": { "en": "" },
-                    "datatype": "string",
-                    "description": "Rationale for Removal or type of Update.",
-                    "exportable": true,
-                    "fieldname": "OP_DTLS",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Operation Details",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "02c57ef0-a985-11ed-9f00-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "submission_type",
-                    "config": {
-                        "controlledList": "56fc77f7-edf5-54d6-8a0b-ad17c220c390",
-                        "multiValue": true
-                    },
-                    "datatype": "reference",
+                    "datatype": "file-list",
                     "description": null,
-                    "exportable": true,
-                    "fieldname": "SUB_TYP",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Submission Type",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "02c580a8-a985-11ed-9f00-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "alternate_bcap_asignee",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "412444dd-b13f-4289-9f04-5c7f1878ad4e",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "Government Person",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
-                            }
-                        ],
-                        "searchDsl": {
-                            "bool": {
-                                "filter": [
-                                    {
-                                        "terms": {
-                                            "graph_id": [
-                                                "412444dd-b13f-4289-9f04-5c7f1878ad4e"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must": [
-                                    {
-                                        "bool": {
-                                            "filter": [],
-                                            "minimum_should_match": 1,
-                                            "must": [],
-                                            "must_not": [],
-                                            "should": [
-                                                {
-                                                    "bool": {
-                                                        "filter": [],
-                                                        "must": [
-                                                            {
-                                                                "nested": {
-                                                                    "path": "tiles",
-                                                                    "query": {
-                                                                        "bool": {
-                                                                            "filter": [],
-                                                                            "must": [
-                                                                                {
-                                                                                    "terms": {
-                                                                                        "tiles.data.3892c576-a983-11ed-b7d3-5254004d77d3.resourceId.keyword": [
-                                                                                            "d9b5cf00-f6e2-46a4-817e-9c2e372d0678"
-                                                                                        ]
-                                                                                    }
-                                                                                }
-                                                                            ],
-                                                                            "must_not": [],
-                                                                            "should": []
-                                                                        }
-                                                                    }
-                                                                }
-                                                            },
-                                                            {
-                                                                "bool": {
-                                                                    "filter": [],
-                                                                    "must": [],
-                                                                    "must_not": [],
-                                                                    "should": []
-                                                                }
-                                                            }
-                                                        ],
-                                                        "must_not": [],
-                                                        "should": []
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must_not": [],
-                                "should": []
-                            }
-                        },
-                        "searchString": "/bcap/search?paging-filter=1&tiles=true&format=tilecsv&reportlink=false&precision=6&resource-type-filter=%5B%7B%22graphid%22%3A%22412444dd-b13f-4289-9f04-5c7f1878ad4e%22%2C%22name%22%3A%22Government%2BPerson%22%2C%22inverted%22%3Afalse%7D%5D&sort-results=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%229e00e99c-a983-11ed-8958-5254004d77d3%22%3A%7B%22op%22%3A%22~%22%2C%22lang%22%3A%22en%22%2C%22val%22%3A%22%22%7D%2C%223892c576-a983-11ed-b7d3-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%22d9b5cf00-f6e2-46a4-817e-9c2e372d0678%22%7D%7D%5D&total=3"
-                    },
-                    "datatype": "resource-instance",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "ALT_ASNG",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Alternate BCAP Asignee",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "02c58238-a985-11ed-9f00-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E21_Person",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P141_assigned",
-                    "sortorder": 3,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "assigned_to",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "412444dd-b13f-4289-9f04-5c7f1878ad4e",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "Government Person",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
-                            }
-                        ],
-                        "searchDsl": {
-                            "bool": {
-                                "filter": [
-                                    {
-                                        "terms": {
-                                            "graph_id": [
-                                                "412444dd-b13f-4289-9f04-5c7f1878ad4e"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must": [
-                                    {
-                                        "bool": {
-                                            "filter": [],
-                                            "minimum_should_match": 1,
-                                            "must": [],
-                                            "must_not": [],
-                                            "should": [
-                                                {
-                                                    "bool": {
-                                                        "filter": [],
-                                                        "must": [
-                                                            {
-                                                                "nested": {
-                                                                    "path": "tiles",
-                                                                    "query": {
-                                                                        "bool": {
-                                                                            "filter": [],
-                                                                            "must": [
-                                                                                {
-                                                                                    "terms": {
-                                                                                        "tiles.data.3892c576-a983-11ed-b7d3-5254004d77d3.resourceId.keyword": [
-                                                                                            "d9b5cf00-f6e2-46a4-817e-9c2e372d0678"
-                                                                                        ]
-                                                                                    }
-                                                                                }
-                                                                            ],
-                                                                            "must_not": [],
-                                                                            "should": []
-                                                                        }
-                                                                    }
-                                                                }
-                                                            },
-                                                            {
-                                                                "bool": {
-                                                                    "filter": [],
-                                                                    "must": [],
-                                                                    "must_not": [],
-                                                                    "should": []
-                                                                }
-                                                            }
-                                                        ],
-                                                        "must_not": [],
-                                                        "should": []
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must_not": [],
-                                "should": []
-                            }
-                        },
-                        "searchString": "/bcap/search?paging-filter=1&tiles=true&format=tilecsv&reportlink=false&precision=6&resource-type-filter=%5B%7B%22graphid%22%3A%22412444dd-b13f-4289-9f04-5c7f1878ad4e%22%2C%22name%22%3A%22Government%2BPerson%22%2C%22inverted%22%3Afalse%7D%5D&sort-results=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%229e00e99c-a983-11ed-8958-5254004d77d3%22%3A%7B%22op%22%3A%22~%22%2C%22lang%22%3A%22en%22%2C%22val%22%3A%22%22%7D%2C%223892c576-a983-11ed-b7d3-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%22d9b5cf00-f6e2-46a4-817e-9c2e372d0678%22%7D%7D%5D&total=3"
-                    },
-                    "datatype": "resource-instance",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "ASSNGD_TO",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Assigned To",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "119a788a-a986-11ed-b0c4-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E21_Person",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P141_assigned",
-                    "sortorder": 3,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "submitted_sites",
-                    "config": { "en": "" },
-                    "datatype": "semantic",
-                    "description": "List of sites submitted to BCAP",
                     "exportable": false,
                     "fieldname": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
@@ -1146,22 +468,22 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Submitted Sites",
-                    "nodegroup_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "nodeid": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E27_Site",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P10i_contains",
-                    "sortorder": 1,
+                    "name": "Email Attachment",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "submission_date",
-                    "config": { "dateFormat": "YYYY-MM-DD" },
-                    "datatype": "date",
-                    "description": "Date the submission was received by Archaeology Branch",
-                    "exportable": true,
-                    "fieldname": "SUB_DT",
+                    "alias": "email_sender",
+                    "config": {},
+                    "datatype": "non-localized-string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "hascustomalias": false,
                     "is_collector": false,
@@ -1169,18 +491,76 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Submission Date",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "29e141e0-a327-11ed-8ef6-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E63_Beginning_of_Existence",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P116_starts",
-                    "sortorder": 2,
+                    "name": "Email Sender",
+                    "nodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "nodeid": "2213ad74-522b-4035-988f-6285a8d4aba2",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E21_Person",
+                    "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L33_has_maker",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "is_site_update_form",
+                    "config": {
+                        "falseLabel": {
+                            "en": "No"
+                        },
+                        "i18n_properties": ["trueLabel", "falseLabel"],
+                        "trueLabel": {
+                            "en": "Yes"
+                        }
+                    },
+                    "datatype": "boolean",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Is Site Update Form",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "3a171dfa-10c3-4787-9674-6b46272ed8d8",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "email_date",
+                    "config": {
+                        "dateFormat": "YYYY-MM-DD HH:mm:ssZ"
+                    },
+                    "datatype": "date",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Email Date",
+                    "nodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "nodeid": "4203c2b7-1ffe-4c1c-9486-e569e3629de4",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E50_Date",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
                     "alias": "archaeological_site_submission",
-                    "config": { "en": "" },
+                    "config": {
+                        "en": ""
+                    },
                     "datatype": "semantic",
                     "description": "",
                     "exportable": false,
@@ -1202,86 +582,44 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "archaeological_site",
+                    "alias": "associated_site_visit_n1",
                     "config": {
                         "graphs": [
                             {
-                                "graphid": "cef9c510-e3e6-4057-ac08-89ad926180b4",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "Archaeological Site",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
+                                "graphid": "2da1c15f-1ab6-4122-9dbc-d10da693ac79",
+                                "name": "Site Visit"
                             }
                         ],
-                        "searchDsl": {
-                            "bool": {
-                                "filter": [
-                                    {
-                                        "terms": {
-                                            "graph_id": [
-                                                "cef9c510-e3e6-4057-ac08-89ad926180b4"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must": [],
-                                "must_not": [],
-                                "should": []
-                            }
-                        },
-                        "searchString": "/bcap/search?paging-filter=1&tiles=true&format=tilecsv&reportlink=false&precision=6&total=7049&resource-type-filter=%5B%7B%22graphid%22%3A%22cef9c510-e3e6-4057-ac08-89ad926180b4%22%2C%22name%22%3A%22Archaeological+Site%22%2C%22inverted%22%3Afalse%7D%5D&sort-results=asc"
+                        "searchDsl": "",
+                        "searchString": ""
                     },
                     "datatype": "resource-instance",
                     "description": null,
-                    "exportable": true,
-                    "fieldname": "HRTG_ST",
+                    "exportable": false,
+                    "fieldname": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "hascustomalias": false,
-                    "is_collector": true,
+                    "is_collector": false,
                     "is_immutable": false,
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Archaeological Site",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E27_Site",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of",
+                    "name": "Associated Site Visit",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "6978a9f1-b648-4490-b7bb-6ca51163291b",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E5_Event",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "site_submission_internal_notes",
-                    "config": { "en": "" },
-                    "datatype": "string",
-                    "description": "Internal Archaeology Branch notes related to the site submitted",
-                    "exportable": true,
-                    "fieldname": "ST_SUB_NTS",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Site Submission Internal Notes",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "55129e2c-a32c-11ed-a0e3-5254004d77d3",
-                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D29_Annotation_Object",
-                    "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L43i_is_annotated_by",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "information_provided",
+                    "alias": "extracted_data",
                     "config": {},
-                    "datatype": "concept",
+                    "datatype": "non-localized-string",
                     "description": null,
-                    "exportable": true,
-                    "fieldname": "INF_PRVD",
+                    "exportable": false,
+                    "fieldname": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "hascustomalias": false,
                     "is_collector": false,
@@ -1289,69 +627,20 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Information Provided",
-                    "nodegroup_id": "4506b49e-a324-11ed-bbb0-5254004d77d3",
-                    "nodeid": "59066780-5c0d-11ee-b28c-080027b7463b",
-                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D29_Annotation_Object",
-                    "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L43i_is_annotated_by",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "submission_documents",
-                    "config": {
-                        "activateMax": false,
-                        "imagesOnly": false,
-                        "maxFileSize": null,
-                        "maxFiles": 20
-                    },
-                    "datatype": "file-list",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "SUB_DOCS",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": true,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Submission Documents",
-                    "nodegroup_id": "749a361e-5bf1-11ee-943d-080027b7463b",
-                    "nodeid": "749a361e-5bf1-11ee-943d-080027b7463b",
-                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "delivery_date",
-                    "config": { "dateFormat": "YYYY-MM-DD" },
-                    "datatype": "date",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "DLVR_DT",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Delivery Date",
-                    "nodegroup_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "nodeid": "75f702a2-a32e-11ed-ab8e-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E63_Beginning_of_Existence",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P116_starts",
-                    "sortorder": 1,
+                    "name": "Extracted Data",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "76e3cd1c-8fe6-4a78-ac9e-fe2412a65756",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
                     "alias": "submission_internal_notes",
-                    "config": { "en": "" },
+                    "config": {
+                        "en": ""
+                    },
                     "datatype": "string",
                     "description": "BCAP Internal notes about the submission",
                     "exportable": true,
@@ -1373,230 +662,9 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "completion_date",
-                    "config": { "dateFormat": "YYYY-MM-DD" },
-                    "datatype": "date",
-                    "description": "Date the submission was completed.",
-                    "exportable": true,
-                    "fieldname": "CMPLTN_DT",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Completion Date",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "964aed72-a327-11ed-a0e3-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E64_End_of_Existence",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P115_finishes",
-                    "sortorder": 4,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "comments_to_lg",
-                    "config": { "en": "" },
-                    "datatype": "string",
-                    "description": "Notes sent to the Local Government regarding the site submission",
-                    "exportable": true,
-                    "fieldname": "CMNTS_LG",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": true,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Comments to LG",
-                    "nodegroup_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "nodeid": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D9_Data_Object",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "recipients",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "412444dd-b13f-4289-9f04-5c7f1878ad4e",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "Government Person",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
-                            }
-                        ],
-                        "searchDsl": {
-                            "bool": {
-                                "filter": [
-                                    {
-                                        "terms": {
-                                            "graph_id": [
-                                                "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                                                "1722187a-7bb2-11eb-8b09-5254008afee6",
-                                                "debd5adc-7bb4-11eb-9b0e-5254008afee6",
-                                                "412444dd-b13f-4289-9f04-5c7f1878ad4e",
-                                                "4d6dafbc-7c47-11eb-a180-5254008afee6",
-                                                "cef9c510-e3e6-4057-ac08-89ad926180b4",
-                                                "e53d0716-9335-11eb-adb6-5254008afee6",
-                                                "aacf8bb6-3f6e-46d9-a551-b0749d7efffc",
-                                                "ff623370-fa12-11e6-b98b-6c4008b05c4c",
-                                                "e8ce03a0-7c40-11eb-a2e5-5254008afee6",
-                                                "52dd40f2-1dee-45d2-b72c-234c8cbb5418"
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must": [
-                                    {
-                                        "bool": {
-                                            "filter": [],
-                                            "minimum_should_match": 1,
-                                            "must": [],
-                                            "must_not": [],
-                                            "should": [
-                                                {
-                                                    "bool": {
-                                                        "filter": [],
-                                                        "must": [
-                                                            {
-                                                                "nested": {
-                                                                    "path": "tiles",
-                                                                    "query": {
-                                                                        "bool": {
-                                                                            "filter": [
-                                                                                {
-                                                                                    "exists": {
-                                                                                        "field": "tiles.data.3892c576-a983-11ed-b7d3-5254004d77d3"
-                                                                                    }
-                                                                                }
-                                                                            ],
-                                                                            "must": [],
-                                                                            "must_not": [
-                                                                                {
-                                                                                    "terms": {
-                                                                                        "tiles.data.3892c576-a983-11ed-b7d3-5254004d77d3.resourceId.keyword": [
-                                                                                            "d9b5cf00-f6e2-46a4-817e-9c2e372d0678"
-                                                                                        ]
-                                                                                    }
-                                                                                }
-                                                                            ],
-                                                                            "should": []
-                                                                        }
-                                                                    }
-                                                                }
-                                                            },
-                                                            {
-                                                                "bool": {
-                                                                    "filter": [],
-                                                                    "must": [],
-                                                                    "must_not": [],
-                                                                    "should": []
-                                                                }
-                                                            }
-                                                        ],
-                                                        "must_not": [],
-                                                        "should": []
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "must_not": [],
-                                "should": []
-                            }
-                        },
-                        "searchString": "/bcap/search?paging-filter=1&tiles=true&format=tilecsv&reportlink=false&precision=6&total=1&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%223892c576-a983-11ed-b7d3-5254004d77d3%22%3A%7B%22op%22%3A%22!%22%2C%22val%22%3A%22d9b5cf00-f6e2-46a4-817e-9c2e372d0678%22%7D%2C%229e00e99c-a983-11ed-8958-5254004d77d3%22%3A%7B%22op%22%3A%22~%22%2C%22lang%22%3A%22en%22%2C%22val%22%3A%22%22%7D%7D%5D&sort-results=asc"
-                    },
-                    "datatype": "resource-instance-list",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "RCPNTS",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Recipients",
-                    "nodegroup_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "nodeid": "9d1f461e-a32e-11ed-8f5c-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P11_had_participant",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "total_number_submitted",
-                    "config": { "en": "" },
-                    "datatype": "number",
-                    "description": null,
-                    "exportable": true,
-                    "fieldname": "TL_NMBR_ST",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Total Number Submitted",
-                    "nodegroup_id": "12b4bf14-a323-11ed-8e85-5254004d77d3",
-                    "nodeid": "a4c726e4-a323-11ed-8c5a-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "sortorder": 1,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "submitting_government",
-                    "config": {
-                        "graphs": [
-                            {
-                                "graphid": "aacf8bb6-3f6e-46d9-a551-b0749d7efffc",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "BC Local Government",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
-                            }
-                        ],
-                        "searchDsl": "",
-                        "searchString": ""
-                    },
-                    "datatype": "resource-instance",
-                    "description": "",
-                    "exportable": true,
-                    "fieldname": "govname",
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Submitting Government",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "e0ec1df6-a985-11ed-b137-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E40_Legal_Body",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "submission_details",
-                    "config": { "en": "" },
-                    "datatype": "semantic",
+                    "alias": "new_node",
+                    "config": {},
+                    "datatype": "non-localized-string",
                     "description": null,
                     "exportable": false,
                     "fieldname": null,
@@ -1607,41 +675,18 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Submission Details",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "sortorder": 2,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "comment_delivery",
-                    "config": { "en": "" },
-                    "datatype": "semantic",
-                    "description": null,
-                    "exportable": false,
-                    "fieldname": null,
-                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Comment Delivery",
-                    "nodegroup_id": "98a21d7a-a32c-11ed-8143-5254004d77d3",
-                    "nodeid": "e8794174-a32d-11ed-8e85-5254004d77d3",
-                    "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D12_Data_Transfer_Event",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P19i_was_made_for",
+                    "name": "Email Recipients",
+                    "nodegroup_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
+                    "nodeid": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "extraction_data",
-                    "config": { "en": "" },
+                    "alias": "email_subject",
+                    "config": {},
                     "datatype": "non-localized-string",
                     "description": null,
                     "exportable": false,
@@ -1651,28 +696,24 @@
                     "is_collector": false,
                     "is_immutable": false,
                     "isrequired": false,
-                    "issearchable": false,
+                    "issearchable": true,
                     "istopnode": false,
-                    "name": "Extraction Data",
-                    "nodegroup_id": "e750627a-a326-11ed-a0e3-5254004d77d3",
-                    "nodeid": "07f28306-3261-426a-af2e-5424ab1225d3",
+                    "name": "Email Subject",
+                    "nodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "nodeid": "959a005a-7eb7-429f-83c5-33b8d9594b65",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 5,
+                    "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L53_is_not_uniquely_identified_by",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "associated_site_visit",
+                    "alias": "associated_arch_site",
                     "config": {
                         "graphs": [
                             {
-                                "graphid": "2da1c15f-1ab6-4122-9dbc-d10da693ac79",
-                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "name": "Site Visit",
-                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
-                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
-                                "useOntologyRelationship": false
+                                "graphid": "cef9c510-e3e6-4057-ac08-89ad926180b4",
+                                "name": "Archaeological Site"
                             }
                         ],
                         "searchDsl": "",
@@ -1684,17 +725,72 @@
                     "fieldname": null,
                     "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                     "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Associated Arch Site",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "bc06f9f0-7b37-4ff7-ba8e-9b7ea2e0ee11",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E53_Place",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "associated_permit",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "f4b391f1-79d1-4886-ab2d-d72a197a9f21",
+                                "name": "HCA Permit"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Associated Permit",
+                    "nodegroup_id": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
+                    "nodeid": "f122e27d-7778-4735-ae76-f7779dc6d35e",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "email_metadata",
+                    "config": {},
+                    "datatype": "semantic",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
+                    "hascustomalias": false,
                     "is_collector": true,
                     "is_immutable": false,
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Associated Site Visit",
-                    "nodegroup_id": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
-                    "nodeid": "3f006cc0-66ee-4ca5-a250-79369b8bbbfa",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E57_Material",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P15_was_influenced_by",
-                    "sortorder": 3,
+                    "name": "Email Metadata",
+                    "nodegroup_id": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "nodeid": "fef35233-7afc-441f-87a5-985d387b4dc4",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 }
@@ -1703,23 +799,29 @@
             "publication": {
                 "graph_id": "4e69d0a9-7af2-473f-929f-71d462ea32d1",
                 "most_recent_edit_id": null,
-                "notes": null,
-                "publicationid": "010b12b4-d92a-478f-a0c2-8f621d104573",
-                "published_time": "2025-07-23T19:21:49.887"
+                "notes": "Updates to support email backlog",
+                "publicationid": "c708025d-e5bf-4722-b820-f2490520f1f1",
+                "published_time": "2026-12-07T13:59:46.688"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],
             "resource_instance_lifecycle": {
                 "id": "7e3cce56-fbfb-4a4b-8e83-59b9f9e7cb75",
-                "name": { "en": "Standard" },
+                "name": {
+                    "en": "Standard"
+                },
                 "resource_instance_lifecycle_states": [
                     {
-                        "action_label": { "en": "Revert to Draft" },
+                        "action_label": {
+                            "en": "Revert to Draft"
+                        },
                         "can_delete_resource_instances": true,
                         "can_edit_resource_instances": true,
                         "id": "9375c9a7-dad2-4f14-a5c1-d7e329fdde4f",
                         "is_initial_state": true,
-                        "name": { "en": "Draft" },
+                        "name": {
+                            "en": "Draft"
+                        },
                         "next_resource_instance_lifecycle_states": [
                             "f75bb034-36e3-4ab4-8167-f520cf0b4c58"
                         ],
@@ -1727,12 +829,16 @@
                         "resource_instance_lifecycle_id": "7e3cce56-fbfb-4a4b-8e83-59b9f9e7cb75"
                     },
                     {
-                        "action_label": { "en": "Make Active" },
+                        "action_label": {
+                            "en": "Make Active"
+                        },
                         "can_delete_resource_instances": false,
                         "can_edit_resource_instances": true,
                         "id": "f75bb034-36e3-4ab4-8167-f520cf0b4c58",
                         "is_initial_state": false,
-                        "name": { "en": "Active" },
+                        "name": {
+                            "en": "Active"
+                        },
                         "next_resource_instance_lifecycle_states": [
                             "d95d9c0e-0e2c-4450-93a3-d788b91abcc8"
                         ],
@@ -1742,12 +848,16 @@
                         "resource_instance_lifecycle_id": "7e3cce56-fbfb-4a4b-8e83-59b9f9e7cb75"
                     },
                     {
-                        "action_label": { "en": "Retire" },
+                        "action_label": {
+                            "en": "Retire"
+                        },
                         "can_delete_resource_instances": false,
                         "can_edit_resource_instances": false,
                         "id": "d95d9c0e-0e2c-4450-93a3-d788b91abcc8",
                         "is_initial_state": false,
-                        "name": { "en": "Retired" },
+                        "name": {
+                            "en": "Retired"
+                        },
                         "next_resource_instance_lifecycle_states": [],
                         "previous_resource_instance_lifecycle_states": [
                             "f75bb034-36e3-4ab4-8167-f520cf0b4c58"
@@ -1758,7 +868,9 @@
             },
             "root": {
                 "alias": "archaeological_site_submission",
-                "config": { "en": "" },
+                "config": {
+                    "en": ""
+                },
                 "datatype": "semantic",
                 "description": "",
                 "exportable": false,
@@ -1781,16 +893,18 @@
             "slug": "site_submission",
             "source_identifier_id": null,
             "spatial_views": [],
-            "subtitle": { "en": "" },
+            "subtitle": {
+                "en": ""
+            },
             "template_id": "50000000-0000-0000-0000-000000000001",
             "user_permissions": {},
             "version": ""
         }
     ],
     "metadata": {
-        "db": "PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit",
-        "git hash": "fatal: not a git repository (or any of the parent directories): .git",
+        "db": "PostgreSQL 16.3 (Debian 16.3-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit",
+        "git hash": "6b53222f86 2026-11-12 20:52:44 -0700",
         "os": "Linux",
-        "os version": "6.6.87.2-microsoft-standard-WSL2"
+        "os version": "7.0.14-linuxkit"
     }
 }
