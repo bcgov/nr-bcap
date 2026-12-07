@@ -1,6 +1,6 @@
 from bcap.util.bcap_aliases import GraphSlugs
-from bcap.util.aliases.archaeological_site_submission import (
-    BCAPSiteSubmissionAliases as aliases,
+from bcap.util.aliases.site_submission import (
+    SiteSubmissionAliases as aliases,
 )
 from bcgov_arches_common.util.bc_primary_descriptors_function import (
     BCPrimaryDescriptorsFunction,
@@ -34,7 +34,7 @@ class BCAPSiteSubmissionDescriptors(BCPrimaryDescriptorsFunction):
 
     _name_nodes = [aliases.SUBMISSION_DATE, aliases.SUBMITTING_GOVERNMENT]
     _card_nodes = [
-        aliases.SUBMITTED_SITE_COUNT,
+        aliases.TOTAL_NUMBER_SUBMITTED,
         aliases.ASSIGNED_TO,
         aliases.COMPLETION_DATE,
     ]

@@ -18085,6 +18085,62 @@ components:
               reviewtimestamp:
                 type: string
                 nullable: true
+    Site_Submission_Associated_Site_Visit_Aliased_Data:
+      type: object
+      properties:
+        associated_site_visit:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+          description: Select the site visit
+    Site_Submission_Associated_Site_Visit_Tile:
+      type: object
+      properties:
+        tileid:
+          type: string
+          format: uuid
+          nullable: true
+        resourceinstance:
+          type: string
+          format: uuid
+          nullable: true
+        nodegroup:
+          type: string
+          format: uuid
+          nullable: true
+        parenttile:
+          type: string
+          format: uuid
+          nullable: true
+        aliased_data:
+          $ref: '#/components/schemas/Site_Submission_Associated_Site_Visit_Aliased_Data'
+        sortorder:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        provisionaledits:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: object
+            properties:
+              value:
+                type: object
+                additionalProperties: true
+              status:
+                type: string
+              action:
+                type: string
+              reviewer:
+                type: integer
+                nullable: true
+              timestamp:
+                type: string
+                nullable: true
+              reviewtimestamp:
+                type: string
+                nullable: true
     Site_Submission_Comments_To_Lg_Aliased_Data:
       type: object
       properties:
@@ -18168,6 +18224,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/Site_Submission_Submission_Internal_Notes_Tile'
           nullable: true
+        associated_site_visit:
+          allOf:
+          - $ref: '#/components/schemas/Site_Submission_Associated_Site_Visit_Tile'
+          nullable: true
     Site_Submission_Submission_Details_Aliased_Data:
       type: object
       properties:
@@ -18194,6 +18254,10 @@ components:
           - $ref: '#/components/schemas/DateAliasedNodeData'
           nullable: true
           description: Enter date
+        extraction_data:
+          allOf:
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
+          nullable: true
       required:
       - submission_date
       - submitting_government
