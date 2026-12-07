@@ -28,7 +28,7 @@ def update_prefixes(apps, schema_editor):
 
 reset_layer_sql = """
     update map_layers a set addtomap = addtomap_updated
-        from (select maplayerid, name, case when name ~ '^Parks' or name = 'British Columbia Roads' then true else false end addtomap_updated, addtomap
+        from (select maplayerid, name, case when name ~ '^Parks' or name = 'BC Basemap' then true else false end addtomap_updated, addtomap
         from map_layers) b
         where a.maplayerid = b.maplayerid;
         """
