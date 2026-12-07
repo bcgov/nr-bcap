@@ -32,11 +32,10 @@ class BCAPSiteSubmissionDescriptors(BCPrimaryDescriptorsFunction):
     _graph_slug = GraphSlugs.SITE_SUBMISSION
     _graph_lookup = None
 
-    _name_nodes = [aliases.SUBMISSION_DATE, aliases.SUBMITTING_GOVERNMENT]
+    _name_nodes = [aliases.EMAIL_SENDER, aliases.EMAIL_DATE]
     _card_nodes = [
-        aliases.TOTAL_NUMBER_SUBMITTED,
-        aliases.ASSIGNED_TO,
-        aliases.COMPLETION_DATE,
+        aliases.EMAIL_SUBJECT,
+        aliases.SUBMISSION_INTERNAL_NOTES,
     ]
 
     # Initializes the static nodes and datatypes data
@@ -74,16 +73,16 @@ class BCAPSiteSubmissionDescriptors(BCPrimaryDescriptorsFunction):
             print(e, "invalid nodegroupid participating in descriptor function.")
 
     def _get_site_submission_name(self, resource):
-        submitted_date = self.get_value_from_node(
+        email_sender = self.get_value_from_node(
             self._graph_lookup.get_node(self._name_nodes[0]),
             self._graph_lookup.get_datatype(self._name_nodes[0]),
             resource,
         )
 
-        submitting_government = self.get_value_from_node(
+        email_date = self.get_value_from_node(
             self._graph_lookup.get_node(self._name_nodes[1]),
             self._graph_lookup.get_datatype(self._name_nodes[1]),
             resource,
         )
 
-        return "%s > %s" % (submitted_date, submitting_government)
+        return "%s > %s" % (email_sender, email_date)

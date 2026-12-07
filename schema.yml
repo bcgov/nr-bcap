@@ -17991,177 +17991,105 @@ components:
       - name
       - principaluser
       - resource_instance_lifecycle_state
-    Site_Submission_Archaeological_Site_Aliased_Data:
+    Site_Submission_Email_Attachment_Aliased_Data:
       type: object
       properties:
-        archaeological_site:
+        email_attachment:
+          allOf:
+          - $ref: '#/components/schemas/FileListAliasedNodeData'
+          nullable: true
+        is_site_update_form:
+          allOf:
+          - $ref: '#/components/schemas/BooleanAliasedNodeData'
+          nullable: true
+        extracted_data:
+          allOf:
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
+          nullable: true
+          description: Enter text
+        associated_arch_site:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
-          description: Select or create the site
-        comments_to_lg:
+        associated_site_visit_n1:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+          title: Associated Site Visit
+        associated_permit:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+    Site_Submission_Email_Attachment_Tile:
+      type: object
+      properties:
+        tileid:
+          type: string
+          format: uuid
+          nullable: true
+        resourceinstance:
+          type: string
+          format: uuid
+          nullable: true
+        nodegroup:
+          type: string
+          format: uuid
+          nullable: true
+        parenttile:
+          type: string
+          format: uuid
+          nullable: true
+        aliased_data:
+          $ref: '#/components/schemas/Site_Submission_Email_Attachment_Aliased_Data'
+        sortorder:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        provisionaledits:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: object
+            properties:
+              value:
+                type: object
+                additionalProperties: true
+              status:
+                type: string
+              action:
+                type: string
+              reviewer:
+                type: integer
+                nullable: true
+              timestamp:
+                type: string
+                nullable: true
+              reviewtimestamp:
+                type: string
+                nullable: true
+    Site_Submission_Email_Metadata_Aliased_Data:
+      type: object
+      properties:
+        email_recipient:
           type: array
           items:
-            $ref: '#/components/schemas/Site_Submission_Comments_To_Lg_Tile'
+            $ref: '#/components/schemas/Site_Submission_Email_Recipient_Tile'
           nullable: true
-        requested_operation:
+        email_sender:
           allOf:
-          - $ref: '#/components/schemas/ReferenceAliasedNodeDataRequired'
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
           nullable: true
-          description: Select an option
-        operation_details:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Details about the requested opertion (Eg Update SOS)
-        submission_type:
-          allOf:
-          - $ref: '#/components/schemas/ReferenceAliasedNodeData'
-          nullable: true
-          description: Select an option
-        information_provided:
-          allOf:
-          - $ref: '#/components/schemas/ConceptAliasedNodeData'
-          nullable: true
-          description: Select an option
-        alternate_bcap_asignee:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-          description: Select BCAP Assignee if different from Submission Assignee
-        site_submission_internal_notes:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          title: Site Internal Notes
-          description: Enter text
-      required:
-      - requested_operation
-    Site_Submission_Archaeological_Site_Tile:
-      type: object
-      properties:
-        tileid:
-          type: string
-          format: uuid
-          nullable: true
-        resourceinstance:
-          type: string
-          format: uuid
-          nullable: true
-        nodegroup:
-          type: string
-          format: uuid
-          nullable: true
-        parenttile:
-          type: string
-          format: uuid
-          nullable: true
-        aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Archaeological_Site_Aliased_Data'
-        sortorder:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-        provisionaledits:
-          type: object
-          nullable: true
-          additionalProperties:
-            type: object
-            properties:
-              value:
-                type: object
-                additionalProperties: true
-              status:
-                type: string
-              action:
-                type: string
-              reviewer:
-                type: integer
-                nullable: true
-              timestamp:
-                type: string
-                nullable: true
-              reviewtimestamp:
-                type: string
-                nullable: true
-    Site_Submission_Associated_Site_Visit_Aliased_Data:
-      type: object
-      properties:
-        associated_site_visit:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-          description: Select the site visit
-    Site_Submission_Associated_Site_Visit_Tile:
-      type: object
-      properties:
-        tileid:
-          type: string
-          format: uuid
-          nullable: true
-        resourceinstance:
-          type: string
-          format: uuid
-          nullable: true
-        nodegroup:
-          type: string
-          format: uuid
-          nullable: true
-        parenttile:
-          type: string
-          format: uuid
-          nullable: true
-        aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Associated_Site_Visit_Aliased_Data'
-        sortorder:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-        provisionaledits:
-          type: object
-          nullable: true
-          additionalProperties:
-            type: object
-            properties:
-              value:
-                type: object
-                additionalProperties: true
-              status:
-                type: string
-              action:
-                type: string
-              reviewer:
-                type: integer
-                nullable: true
-              timestamp:
-                type: string
-                nullable: true
-              reviewtimestamp:
-                type: string
-                nullable: true
-    Site_Submission_Comments_To_Lg_Aliased_Data:
-      type: object
-      properties:
-        comments_to_lg:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          title: Comments to Submitting Government
-          description: Enter text
-        recipients:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceListAliasedNodeData'
-          nullable: true
-          description: Select recipients of this comment
-        delivery_date:
+        email_date:
           allOf:
           - $ref: '#/components/schemas/DateAliasedNodeData'
           nullable: true
-          title: Date
           description: Enter date
-    Site_Submission_Comments_To_Lg_Tile:
+        email_subject:
+          allOf:
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
+          nullable: true
+    Site_Submission_Email_Metadata_Tile:
       type: object
       properties:
         tileid:
@@ -18181,7 +18109,62 @@ components:
           format: uuid
           nullable: true
         aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Comments_To_Lg_Aliased_Data'
+          $ref: '#/components/schemas/Site_Submission_Email_Metadata_Aliased_Data'
+        sortorder:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        provisionaledits:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: object
+            properties:
+              value:
+                type: object
+                additionalProperties: true
+              status:
+                type: string
+              action:
+                type: string
+              reviewer:
+                type: integer
+                nullable: true
+              timestamp:
+                type: string
+                nullable: true
+              reviewtimestamp:
+                type: string
+                nullable: true
+    Site_Submission_Email_Recipient_Aliased_Data:
+      type: object
+      properties:
+        email_recipient:
+          allOf:
+          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
+          nullable: true
+    Site_Submission_Email_Recipient_Tile:
+      type: object
+      properties:
+        tileid:
+          type: string
+          format: uuid
+          nullable: true
+        resourceinstance:
+          type: string
+          format: uuid
+          nullable: true
+        nodegroup:
+          type: string
+          format: uuid
+          nullable: true
+        parenttile:
+          type: string
+          format: uuid
+          nullable: true
+        aliased_data:
+          $ref: '#/components/schemas/Site_Submission_Email_Recipient_Aliased_Data'
         sortorder:
           type: integer
           maximum: 2147483647
@@ -18212,158 +18195,19 @@ components:
     Site_Submission_Resource_Aliased_Data:
       type: object
       properties:
-        submission_details:
+        email_metadata:
           allOf:
-          - $ref: '#/components/schemas/Site_Submission_Submission_Details_Tile'
+          - $ref: '#/components/schemas/Site_Submission_Email_Metadata_Tile'
           nullable: true
-        submitted_sites:
-          allOf:
-          - $ref: '#/components/schemas/Site_Submission_Submitted_Sites_Tile'
+        email_attachment:
+          type: array
+          items:
+            $ref: '#/components/schemas/Site_Submission_Email_Attachment_Tile'
           nullable: true
         submission_internal_notes:
           allOf:
           - $ref: '#/components/schemas/Site_Submission_Submission_Internal_Notes_Tile'
           nullable: true
-        associated_site_visit:
-          allOf:
-          - $ref: '#/components/schemas/Site_Submission_Associated_Site_Visit_Tile'
-          nullable: true
-    Site_Submission_Submission_Details_Aliased_Data:
-      type: object
-      properties:
-        submission_documents:
-          allOf:
-          - $ref: '#/components/schemas/Site_Submission_Submission_Documents_Tile'
-          nullable: true
-        submitting_government:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-          description: Select government responsible for the submitted site(s)
-        submission_date:
-          allOf:
-          - $ref: '#/components/schemas/DateAliasedNodeData'
-          nullable: true
-          description: Enter date
-        assigned_to:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-        completion_date:
-          allOf:
-          - $ref: '#/components/schemas/DateAliasedNodeData'
-          nullable: true
-          description: Enter date
-        extraction_data:
-          allOf:
-          - $ref: '#/components/schemas/NonLocalizedStringAliasedNodeData'
-          nullable: true
-      required:
-      - submission_date
-      - submitting_government
-    Site_Submission_Submission_Details_Tile:
-      type: object
-      properties:
-        tileid:
-          type: string
-          format: uuid
-          nullable: true
-        resourceinstance:
-          type: string
-          format: uuid
-          nullable: true
-        nodegroup:
-          type: string
-          format: uuid
-          nullable: true
-        parenttile:
-          type: string
-          format: uuid
-          nullable: true
-        aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Submission_Details_Aliased_Data'
-        sortorder:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-        provisionaledits:
-          type: object
-          nullable: true
-          additionalProperties:
-            type: object
-            properties:
-              value:
-                type: object
-                additionalProperties: true
-              status:
-                type: string
-              action:
-                type: string
-              reviewer:
-                type: integer
-                nullable: true
-              timestamp:
-                type: string
-                nullable: true
-              reviewtimestamp:
-                type: string
-                nullable: true
-    Site_Submission_Submission_Documents_Aliased_Data:
-      type: object
-      properties:
-        submission_documents:
-          allOf:
-          - $ref: '#/components/schemas/FileListAliasedNodeData'
-          nullable: true
-    Site_Submission_Submission_Documents_Tile:
-      type: object
-      properties:
-        tileid:
-          type: string
-          format: uuid
-          nullable: true
-        resourceinstance:
-          type: string
-          format: uuid
-          nullable: true
-        nodegroup:
-          type: string
-          format: uuid
-          nullable: true
-        parenttile:
-          type: string
-          format: uuid
-          nullable: true
-        aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Submission_Documents_Aliased_Data'
-        sortorder:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-        provisionaledits:
-          type: object
-          nullable: true
-          additionalProperties:
-            type: object
-            properties:
-              value:
-                type: object
-                additionalProperties: true
-              status:
-                type: string
-              action:
-                type: string
-              reviewer:
-                type: integer
-                nullable: true
-              timestamp:
-                type: string
-                nullable: true
-              reviewtimestamp:
-                type: string
-                nullable: true
     Site_Submission_Submission_Internal_Notes_Aliased_Data:
       type: object
       properties:
@@ -18395,69 +18239,6 @@ components:
           nullable: true
         aliased_data:
           $ref: '#/components/schemas/Site_Submission_Submission_Internal_Notes_Aliased_Data'
-        sortorder:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-        provisionaledits:
-          type: object
-          nullable: true
-          additionalProperties:
-            type: object
-            properties:
-              value:
-                type: object
-                additionalProperties: true
-              status:
-                type: string
-              action:
-                type: string
-              reviewer:
-                type: integer
-                nullable: true
-              timestamp:
-                type: string
-                nullable: true
-              reviewtimestamp:
-                type: string
-                nullable: true
-    Site_Submission_Submitted_Sites_Aliased_Data:
-      type: object
-      properties:
-        archaeological_site:
-          type: array
-          items:
-            $ref: '#/components/schemas/Site_Submission_Archaeological_Site_Tile'
-          nullable: true
-        total_number_submitted:
-          allOf:
-          - $ref: '#/components/schemas/NumberAliasedNodeDataMin0'
-          nullable: true
-          description: Enter number
-      required:
-      - total_number_submitted
-    Site_Submission_Submitted_Sites_Tile:
-      type: object
-      properties:
-        tileid:
-          type: string
-          format: uuid
-          nullable: true
-        resourceinstance:
-          type: string
-          format: uuid
-          nullable: true
-        nodegroup:
-          type: string
-          format: uuid
-          nullable: true
-        parenttile:
-          type: string
-          format: uuid
-          nullable: true
-        aliased_data:
-          $ref: '#/components/schemas/Site_Submission_Submitted_Sites_Aliased_Data'
         sortorder:
           type: integer
           maximum: 2147483647

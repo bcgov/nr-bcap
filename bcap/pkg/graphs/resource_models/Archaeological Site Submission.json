@@ -26,9 +26,10 @@
                         "en": "Email Recipients"
                     },
                     "nodegroup_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
-                    "sortorder": null,
+                    "sortorder": 0,
                     "source_identifier_id": null,
-                    "visible": true
+                    "visible": true,
+                    "parentcard": "b300a930-7da5-4eba-bf11-bfb79dd9e103"
                 },
                 {
                     "active": true,
@@ -260,6 +261,91 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
+                },
+                {
+                    "id": "070f0c15-cb5b-4963-bd09-e0e2f210b386",
+                    "card_id": "b300a930-7da5-4eba-bf11-bfb79dd9e103",
+                    "node_id": "2213ad74-522b-4035-988f-6285a8d4aba2",
+                    "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b",
+                    "config": {
+                        "defaultValue": "",
+                        "i18n_properties": ["placeholder"],
+                        "label": "Email Sender",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "label": {
+                        "en": "Email Sender"
+                    },
+                    "visible": true,
+                    "sortorder": 0,
+                    "source_identifier_id": null
+                },
+                {
+                    "id": "e4fbf448-2e9a-422f-9159-577e55b81bde",
+                    "card_id": "b300a930-7da5-4eba-bf11-bfb79dd9e103",
+                    "node_id": "4203c2b7-1ffe-4c1c-9486-e569e3629de4",
+                    "widget_id": "10000000-0000-0000-0000-000000000004",
+                    "config": {
+                        "defaultValue": "",
+                        "label": "Email Date"
+                    },
+                    "label": {
+                        "en": "Email Date"
+                    },
+                    "visible": true,
+                    "sortorder": 1,
+                    "source_identifier_id": null
+                },
+                {
+                    "id": "ac162aa9-ede3-45ff-a23b-57a4cbe395c1",
+                    "card_id": "b300a930-7da5-4eba-bf11-bfb79dd9e103",
+                    "node_id": "959a005a-7eb7-429f-83c5-33b8d9594b65",
+                    "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b",
+                    "config": {
+                        "defaultValue": "",
+                        "i18n_properties": ["placeholder"],
+                        "label": "Email Subject",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "label": {
+                        "en": "Email Subject"
+                    },
+                    "visible": true,
+                    "sortorder": 2,
+                    "source_identifier_id": null
+                },
+                {
+                    "id": "d2219f20-a7b6-434f-8836-a51034fa081e",
+                    "card_id": "54007994-7b43-49b5-8f0e-56d3e78e24b3",
+                    "node_id": "873761dd-5a20-4828-a7e1-ca2dd0005b1d",
+                    "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b",
+                    "config": {
+                        "defaultValue": "",
+                        "i18n_properties": ["placeholder"],
+                        "label": "Email Recipient",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": ""
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "label": {
+                        "en": "Email Recipient"
+                    },
+                    "visible": true,
+                    "sortorder": 0,
+                    "source_identifier_id": null
                 }
             ],
             "color": null,
@@ -473,7 +559,7 @@
                     "nodeid": "219bcd81-5608-44e4-9c00-d3b2e6ad9716",
                     "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "sortorder": 0,
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -496,7 +582,7 @@
                     "nodeid": "2213ad74-522b-4035-988f-6285a8d4aba2",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E21_Person",
                     "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L33_has_maker",
-                    "sortorder": 0,
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -527,14 +613,14 @@
                     "nodeid": "3a171dfa-10c3-4787-9674-6b46272ed8d8",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 0,
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
                     "alias": "email_date",
                     "config": {
-                        "dateFormat": "YYYY-MM-DD HH:mm:ssZ"
+                        "dateFormat": "YYYY-MM-DD"
                     },
                     "datatype": "date",
                     "description": null,
@@ -552,7 +638,7 @@
                     "nodeid": "4203c2b7-1ffe-4c1c-9486-e569e3629de4",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E50_Date",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
-                    "sortorder": 0,
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -609,7 +695,7 @@
                     "nodeid": "6978a9f1-b648-4490-b7bb-6ca51163291b",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E5_Event",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
-                    "sortorder": 0,
+                    "sortorder": 5,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -632,7 +718,7 @@
                     "nodeid": "76e3cd1c-8fe6-4a78-ac9e-fe2412a65756",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 0,
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -657,12 +743,12 @@
                     "nodeid": "84d8005c-a322-11ed-94a9-5254004d77d3",
                     "ontologyclass": "http://www.ics.forth.gr/isl/CRMdig/D29_Annotation_Object",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of",
-                    "sortorder": 0,
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "new_node",
+                    "alias": "email_recipient",
                     "config": {},
                     "datatype": "non-localized-string",
                     "description": null,
@@ -703,7 +789,7 @@
                     "nodeid": "959a005a-7eb7-429f-83c5-33b8d9594b65",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L53_is_not_uniquely_identified_by",
-                    "sortorder": 0,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -735,7 +821,7 @@
                     "nodeid": "bc06f9f0-7b37-4ff7-ba8e-9b7ea2e0ee11",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E53_Place",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
-                    "sortorder": 0,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -767,7 +853,7 @@
                     "nodeid": "f122e27d-7778-4735-ae76-f7779dc6d35e",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P129_is_about",
-                    "sortorder": 0,
+                    "sortorder": 4,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },

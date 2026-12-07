@@ -4,23 +4,27 @@ Scans S3 under ``test_ai_json/<run>/<email>/`` and creates one
 Archaeological Site Submission resource per email folder. For each folder:
 
   - ``extraction.json``  — parsed to populate the resource fields
-  - ``*.eml`` + attachments — attached to the ``submission_documents`` node
+  - ``*.eml`` + attachments — each becomes one ``email_attachment`` tile
 
 For each extraction the service:
 
   1. Creates a new Archaeological Site Submission resource.
-  2. Links to an Archaeological Site by borden_number if the site exists.
-  3. Links to an HCA Permit if the permit_number exists in the DB.
-  4. Links to the matching Site Visit if one references the found permit.
-  5. Attaches every non-extraction file in the folder to submission_documents.
-  6. Stores the full raw extraction JSON in the extraction_data node.
+  2. Populates ``email_metadata`` (sender, date, subject, recipients).
+  3. Creates one ``email_attachment`` tile per file (including the ``.eml``).
+  4. For site-update-form attachments: stores the extracted JSON and links
+     to an Archaeological Site (borden_number), HCA Permit (permit_number),
+     and Site Visit (via permit) when found.
+  5. Attaches each file to its tile post-save to bypass the arches
+     file-upload pipeline.
 """
 
 import json
 import logging
 import mimetypes
+import time
 import uuid
 from pathlib import PurePosixPath
+from urllib.parse import unquote, urlparse
 
 import boto3
 from django.conf import settings
@@ -43,6 +47,9 @@ _HCA_PERMIT_NUMBER_NODE = "673aa382-df62-11ef-9ad0-0242ac170009"
 _HCA_PERMIT_NUMBER_NG = "588c9c3c-df62-11ef-9ad0-0242ac170009"
 _SITE_VISIT_PERMIT_NODE = "b03790fe-df58-11ef-8fa3-0242ac170009"
 _SITE_VISIT_PERMIT_NG = "887edb3a-df58-11ef-8fa3-0242ac170009"
+
+# email_attachment nodeid == nodegroup_id (file-list collector, maxFiles=1)
+_EMAIL_ATTACHMENT_NODE = "219bcd81-5608-44e4-9c00-d3b2e6ad9716"
 
 
 class AIExtractionImportService:
@@ -127,73 +134,161 @@ class AIExtractionImportService:
             logger.warning("No extraction.json in %s — skipping", folder_prefix)
             return None
 
+        email_meta = extraction.get("emailMetadata", {})
         forms = extraction.get("forms", [])
-        if not forms:
-            logger.warning(
-                "No forms in extraction.json at %s — skipping", folder_prefix
-            )
-            return None
+        attachment_file_names = extraction.get("attachmentFileNames", [])
 
-        form_data = forms[0].get("data", {})
-        raw_json = json.dumps(extraction, indent=2)
-        s3_files = [
-            (key, size)
-            for key, size in self._list_objects(s3, bucket, folder_prefix)
-            if not key.endswith("extraction.json")
-        ]
-        return self._create_submission(form_data, raw_json, s3_files)
+        # Build a size lookup from the S3 listing; also collect .eml files.
+        s3_size_by_key = {}
+        eml_keys = []
+        for key, size in self._list_objects(s3, bucket, folder_prefix):
+            if key.endswith("extraction.json"):
+                continue
+            fname = PurePosixPath(key).name
+            if fname.lower().endswith(".eml"):
+                eml_keys.append((key, size))
+            else:
+                s3_size_by_key[key] = size
+
+        return self._create_submission(
+            email_meta, forms, attachment_file_names, s3_size_by_key, eml_keys, bucket
+        )
 
     # ------------------------------------------------------------------
     # Resource construction
     # ------------------------------------------------------------------
 
-    def _create_submission(self, form_data, raw_json, s3_files):
+    def _create_submission(
+        self, email_meta, forms, attachment_file_names, s3_size_by_key, eml_keys, bucket
+    ):
         """Build, save, and return the PK of one new site submission resource."""
         builder = self._builder
         resource = builder.new_resource(GraphSlugs.SITE_SUBMISSION)
+
+        # email_metadata tile (cardinality=1): sender, date, subject
+        meta_tile = builder.append_blank_tile_for_group(
+            resource,
+            groups.EMAIL_METADATA,
+            {
+                aliases.EMAIL_SENDER: email_meta.get("from") or None,
+                aliases.EMAIL_DATE: _parse_date(email_meta.get("date", "")),
+                aliases.EMAIL_SUBJECT: email_meta.get("subject") or None,
+            },
+        )
+
+        # email_recipient tiles (cardinality=n, children of email_metadata)
+        for recipient in email_meta.get("to", []):
+            if recipient:
+                builder.append_blank_tile_for_group(
+                    meta_tile,
+                    aliases.EMAIL_RECIPIENT,
+                    {aliases.EMAIL_RECIPIENT: recipient},
+                )
+
+        # forms[] uses original filenames (may contain spaces).
+        form_by_filename = {f["fileName"]: f for f in forms if f.get("fileName")}
+
+        attachment_infos = []  # list of (tile_pk, s3_key, file_size)
+
+        if attachment_file_names:
+            # New extraction format: attachmentFileNames drives iteration.
+            # s3Url gives the authoritative S3 key (URL-decoded, underscores
+            # instead of spaces). isSiteUpdateForm lives on each entry.
+            for attachment in attachment_file_names:
+                filename = attachment["fileName"]
+                is_update_form = attachment.get("isSiteUpdateForm", False)
+                s3_url = attachment.get("s3Url", "")
+
+                key = _s3_key_from_url(s3_url, bucket) if s3_url else None
+                if not key:
+                    logger.warning("No S3 key for attachment %r — skipping", filename)
+                    continue
+                size = s3_size_by_key.get(key, 0)
+
+                tile_data = {aliases.IS_SITE_UPDATE_FORM: is_update_form}
+
+                if is_update_form:
+                    form = form_by_filename.get(filename)
+                    if form:
+                        self._populate_form_tile_data(tile_data, form)
+                    else:
+                        logger.warning(
+                            "No form data found for site update attachment %r", filename
+                        )
+
+                at = builder.append_blank_tile_for_group(
+                    resource, aliases.EMAIL_ATTACHMENT, tile_data
+                )
+                attachment_infos.append((at.pk, key, size))
+
+        else:
+            # Old extraction format: no attachmentFileNames; forms have no
+            # fileName so assign them to non-.eml S3 files in order.
+            unmatched_forms = list(forms)
+            for key, size in s3_size_by_key.items():
+                form = unmatched_forms.pop(0) if unmatched_forms else None
+                is_update_form = form is not None
+                tile_data = {aliases.IS_SITE_UPDATE_FORM: is_update_form}
+                if is_update_form:
+                    self._populate_form_tile_data(tile_data, form)
+                at = builder.append_blank_tile_for_group(
+                    resource, aliases.EMAIL_ATTACHMENT, tile_data
+                )
+                attachment_infos.append((at.pk, key, size))
+
+        # .eml file always gets its own attachment tile (not a site update form)
+        for key, size in eml_keys:
+            at = builder.append_blank_tile_for_group(
+                resource,
+                aliases.EMAIL_ATTACHMENT,
+                {aliases.IS_SITE_UPDATE_FORM: False},
+            )
+            attachment_infos.append((at.pk, key, size))
+
+        resource.save(**builder.save_kwargs)
+        builder.claim(resource)
+
+        # Attach files post-save to bypass the arches file-upload pipeline.
+        # transform_value_for_tile deletes FileModel records for new tiles (they
+        # are normally re-created by post_tile_save from uploaded content), so
+        # files that already exist in S3 must be linked after save by patching
+        # each tile directly.
+        for tile_pk, key, size in attachment_infos:
+            self._attach_file_to_tile(tile_pk, key, size)
+
+        logger.info("Created Archaeological Site Submission %s", resource.pk)
+        return resource.pk
+
+    # ------------------------------------------------------------------
+    # Form data helpers
+    # ------------------------------------------------------------------
+
+    def _populate_form_tile_data(self, tile_data, form):
+        """Populate extracted_data and cross-graph resource links from a form entry."""
+        form_data = form.get("data", {})
+        tile_data[aliases.EXTRACTED_DATA] = json.dumps(form_data, indent=2)
 
         site_id = form_data.get("site_identification", {})
         visit_info = form_data.get("site_visit_information", {})
         borden_number = site_id.get("borden_number", "").strip()
         permit_number = visit_info.get("permit_number", "").strip()
 
-        # submission_details nodegroup: extraction_data lives here
-        details_tile = builder.append_blank_tile_for_group(
-            resource,
-            groups.SUBMISSION_DETAILS,
-            {aliases.EXTRACTION_DATA: raw_json},
-        )
-
-        # submission_documents is populated post-save (see _attach_files).
-
-        # Link to Archaeological Site by borden_number
         if borden_number:
             site_pk = self._find_archaeological_site(borden_number)
             if site_pk:
-                sites_tile = builder.append_blank_tile_for_group(
-                    resource, groups.SUBMITTED_SITES, {}
-                )
-                builder.append_blank_tile_for_group(
-                    sites_tile,
-                    aliases.ARCHAEOLOGICAL_SITE,
-                    {aliases.ARCHAEOLOGICAL_SITE: _resource_ref(site_pk)},
-                )
+                tile_data[aliases.ASSOCIATED_ARCH_SITE] = _resource_ref(site_pk)
             else:
                 logger.warning(
                     "Archaeological Site not found for borden_number %r", borden_number
                 )
 
-        # Link to HCA Permit by permit_number, then Site Visit by permit
         if permit_number:
             permit_pk = self._find_hca_permit(permit_number)
             if permit_pk:
+                tile_data[aliases.ASSOCIATED_PERMIT] = _resource_ref(permit_pk)
                 sv_pk = self._find_site_visit_for_permit(permit_pk)
                 if sv_pk:
-                    builder.append_blank_tile_for_group(
-                        resource,
-                        aliases.ASSOCIATED_SITE_VISIT,
-                        {aliases.ASSOCIATED_SITE_VISIT: _resource_ref(sv_pk)},
-                    )
+                    tile_data[aliases.ASSOCIATED_SITE_VISIT_N1] = _resource_ref(sv_pk)
                 else:
                     logger.info("No Site Visit found referencing permit %s", permit_pk)
             else:
@@ -201,59 +296,41 @@ class AIExtractionImportService:
                     "HCA Permit not found for permit_number %r", permit_number
                 )
 
-        resource.save(**builder.save_kwargs)
-        builder.claim(resource)
-
-        # Attach S3 files post-save to bypass the arches file-upload pipeline.
-        # transform_value_for_tile deletes FileModel records for new tiles (they
-        # are normally re-created by post_tile_save from uploaded content), so
-        # files that already exist in S3 must be linked after the resource is
-        # saved by patching the tile directly.
-        if s3_files:
-            self._attach_files(resource.pk, s3_files)
-
-        logger.info("Created Archaeological Site Submission %s", resource.pk)
-        return resource.pk
-
     # ------------------------------------------------------------------
     # File attachment helpers
     # ------------------------------------------------------------------
 
-    # submission_documents nodeid == nodegroup_id (collector node)
-    _SUBMISSION_DOCUMENTS_NODE = "749a361e-5bf1-11ee-943d-080027b7463b"
-
-    def _attach_files(self, resource_pk, s3_files):
-        """Create FileModel records for each S3 file and patch the
-        submission_documents tile directly, bypassing the arches file-upload
-        pipeline (which would delete pre-created FileModel records for new tiles
-        and attempt to reach S3 on save)."""
-        file_list = []
-        for key, size in s3_files:
-            filename = PurePosixPath(key).name
-            mime_type, _ = mimetypes.guess_type(filename)
-            file_pk = uuid.uuid4()
-            file_record = FileModel(pk=file_pk)
-            file_record.path.name = key
-            file_record.save()
-            file_list.append(
-                {
-                    "file_id": str(file_pk),
-                    "name": filename,
-                    "url": f"/files/uploadedfiles/{key}",
-                    "status": "uploaded",
-                    "type": mime_type or "application/octet-stream",
-                    "size": size,
-                    "content": None,
-                    "renderer": None,
-                    "thumbnail": "",
-                }
-            )
-        tile = TileModel.objects.get(
-            resourceinstance_id=resource_pk,
-            nodegroup_id=self._SUBMISSION_DOCUMENTS_NODE,
-        )
-        TileModel.objects.filter(pk=tile.pk).update(
-            data={**tile.data, self._SUBMISSION_DOCUMENTS_NODE: file_list}
+    def _attach_file_to_tile(self, tile_pk, key, size):
+        """Create a FileModel record for one S3 file and patch the
+        email_attachment tile directly, bypassing the arches file-upload
+        pipeline (which would delete pre-created FileModel records for new
+        tiles and attempt to reach S3 on save)."""
+        filename = PurePosixPath(key).name
+        mime_type, _ = mimetypes.guess_type(filename)
+        file_pk = uuid.uuid4()
+        file_record = FileModel(pk=file_pk, tile_id=tile_pk)
+        file_record.path.name = key
+        file_record.save()
+        _empty_i18n = {"en": {"value": "", "direction": "ltr"}}
+        file_entry = {
+            "file_id": str(file_pk),
+            "name": filename,
+            "url": f"/files/{file_pk}",
+            "status": "uploaded",
+            "type": mime_type or "application/octet-stream",
+            "size": size,
+            "index": 0,
+            "content": None,
+            "accepted": True,
+            "title": _empty_i18n,
+            "altText": _empty_i18n,
+            "attribution": _empty_i18n,
+            "description": _empty_i18n,
+            "lastModified": int(time.time() * 1000),
+        }
+        tile = TileModel.objects.get(pk=tile_pk)
+        TileModel.objects.filter(pk=tile_pk).update(
+            data={**tile.data, _EMAIL_ATTACHMENT_NODE: [file_entry]}
         )
 
     # ------------------------------------------------------------------
@@ -295,3 +372,27 @@ def _resource_ref(pk):
             "resourceXresourceId": "",
         }
     ]
+
+
+def _parse_date(date_str):
+    """Extract the YYYY-MM-DD portion from an ISO-8601 date/datetime string."""
+    if not date_str:
+        return None
+    try:
+        return date_str[:10]
+    except (TypeError, IndexError):
+        return None
+
+
+def _s3_key_from_url(s3_url, bucket):
+    """Derive an S3 object key from a full S3 URL.
+
+    Strips the scheme, host, and ``/<bucket>/`` prefix so the remaining path
+    is the bare key suitable for ``s3.get_object`` / ``s3.head_object``.
+    """
+    parsed = urlparse(s3_url)
+    path = unquote(parsed.path)  # e.g. "/bcapdev/test_ai_json/run/.../file.pdf"
+    prefix = f"/{bucket}/"
+    if path.startswith(prefix):
+        return path[len(prefix) :]
+    return path.lstrip("/")

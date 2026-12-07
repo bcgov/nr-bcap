@@ -2,25 +2,17 @@ from bcap.util.bcap_aliases import AbstractAliases
 
 
 class SiteSubmissionAliases(AbstractAliases):
-    ALTERNATE_BCAP_ASIGNEE = "alternate_bcap_asignee"
-    ARCHAEOLOGICAL_SITE = "archaeological_site"
-    ASSIGNED_TO = "assigned_to"
-    ASSOCIATED_SITE_VISIT = "associated_site_visit"
-    COMMENTS_TO_LG = "comments_to_lg"
-    COMPLETION_DATE = "completion_date"
-    DELIVERY_DATE = "delivery_date"
-    EXTRACTION_DATA = "extraction_data"
-    INFORMATION_PROVIDED = "information_provided"
-    OPERATION_DETAILS = "operation_details"
-    RECIPIENTS = "recipients"
-    REQUESTED_OPERATION = "requested_operation"
-    SITE_SUBMISSION_INTERNAL_NOTES = "site_submission_internal_notes"
-    SUBMISSION_DATE = "submission_date"
-    SUBMISSION_DOCUMENTS = "submission_documents"
+    ASSOCIATED_ARCH_SITE = "associated_arch_site"
+    ASSOCIATED_PERMIT = "associated_permit"
+    ASSOCIATED_SITE_VISIT_N1 = "associated_site_visit_n1"
+    EMAIL_ATTACHMENT = "email_attachment"
+    EMAIL_DATE = "email_date"
+    EMAIL_RECIPIENT = "email_recipient"
+    EMAIL_SENDER = "email_sender"
+    EMAIL_SUBJECT = "email_subject"
+    EXTRACTED_DATA = "extracted_data"
+    IS_SITE_UPDATE_FORM = "is_site_update_form"
     SUBMISSION_INTERNAL_NOTES = "submission_internal_notes"
-    SUBMISSION_TYPE = "submission_type"
-    SUBMITTING_GOVERNMENT = "submitting_government"
-    TOTAL_NUMBER_SUBMITTED = "total_number_submitted"
 
     @staticmethod
     def get_aliases():
@@ -28,8 +20,7 @@ class SiteSubmissionAliases(AbstractAliases):
 
 
 class SiteSubmissionGroupAliases(AbstractAliases):
-    SUBMISSION_DETAILS = "submission_details"
-    SUBMITTED_SITES = "submitted_sites"
+    EMAIL_METADATA = "email_metadata"
 
     @staticmethod
     def get_aliases():

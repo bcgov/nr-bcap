@@ -1166,16 +1166,21 @@ export const zDocumentAuthorsTile = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionAssociatedSiteVisitAliasedData = z.object({
-    associated_site_visit: zResourceInstanceAliasedNodeData.nullish()
+export const zSiteSubmissionEmailAttachmentAliasedData = z.object({
+    email_attachment: zFileListAliasedNodeData.nullish(),
+    is_site_update_form: zBooleanAliasedNodeData.nullish(),
+    extracted_data: zNonLocalizedStringAliasedNodeData.nullish(),
+    associated_arch_site: zResourceInstanceAliasedNodeData.nullish(),
+    associated_site_visit_n1: zResourceInstanceAliasedNodeData.nullish(),
+    associated_permit: zResourceInstanceAliasedNodeData.nullish()
 });
 
-export const zSiteSubmissionAssociatedSiteVisitTile = z.object({
+export const zSiteSubmissionEmailAttachmentTile = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionAssociatedSiteVisitAliasedData.optional(),
+    aliased_data: zSiteSubmissionEmailAttachmentAliasedData.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -1187,16 +1192,16 @@ export const zSiteSubmissionAssociatedSiteVisitTile = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsAliasedData = z.object({
-    submission_documents: zFileListAliasedNodeData.nullish()
+export const zSiteSubmissionEmailRecipientAliasedData = z.object({
+    email_recipient: zNonLocalizedStringAliasedNodeData.nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsTile = z.object({
+export const zSiteSubmissionEmailRecipientTile = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDocumentsAliasedData.optional(),
+    aliased_data: zSiteSubmissionEmailRecipientAliasedData.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -1208,21 +1213,19 @@ export const zSiteSubmissionSubmissionDocumentsTile = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDetailsAliasedData = z.object({
-    submission_documents: zSiteSubmissionSubmissionDocumentsTile.nullish(),
-    submitting_government: zResourceInstanceAliasedNodeData.nullable(),
-    submission_date: zDateAliasedNodeData.nullable(),
-    assigned_to: zResourceInstanceAliasedNodeData.nullish(),
-    completion_date: zDateAliasedNodeData.nullish(),
-    extraction_data: zNonLocalizedStringAliasedNodeData.nullish()
+export const zSiteSubmissionEmailMetadataAliasedData = z.object({
+    email_recipient: z.array(zSiteSubmissionEmailRecipientTile).nullish(),
+    email_sender: zNonLocalizedStringAliasedNodeData.nullish(),
+    email_date: zDateAliasedNodeData.nullish(),
+    email_subject: zNonLocalizedStringAliasedNodeData.nullish()
 });
 
-export const zSiteSubmissionSubmissionDetailsTile = z.object({
+export const zSiteSubmissionEmailMetadataTile = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDetailsAliasedData.optional(),
+    aliased_data: zSiteSubmissionEmailMetadataAliasedData.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -4479,57 +4482,6 @@ export const zPaginatedRepositoryList = z.object({
     results: z.array(zRepository)
 });
 
-export const zSiteSubmissionCommentsToLgAliasedData = z.object({
-    comments_to_lg: zStringAliasedNodeData.nullish(),
-    recipients: zResourceInstanceListAliasedNodeData.nullish(),
-    delivery_date: zDateAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionCommentsToLgTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionCommentsToLgAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteAliasedData = z.object({
-    archaeological_site: zResourceInstanceAliasedNodeData.nullish(),
-    comments_to_lg: z.array(zSiteSubmissionCommentsToLgTile).nullish(),
-    requested_operation: zReferenceAliasedNodeDataRequired.nullable(),
-    operation_details: zStringAliasedNodeData.nullish(),
-    submission_type: zReferenceAliasedNodeData.nullish(),
-    information_provided: zConceptAliasedNodeData.nullish(),
-    alternate_bcap_asignee: zResourceInstanceAliasedNodeData.nullish(),
-    site_submission_internal_notes: zStringAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionArchaeologicalSiteAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteSubmissionSubmissionInternalNotesAliasedData = z.object({
     submission_internal_notes: zStringAliasedNodeData.nullish()
 });
@@ -4551,33 +4503,10 @@ export const zSiteSubmissionSubmissionInternalNotesTile = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmittedSitesAliasedData = z.object({
-    archaeological_site: z.array(zSiteSubmissionArchaeologicalSiteTile).nullish(),
-    total_number_submitted: zNumberAliasedNodeDataMin0.nullable()
-});
-
-export const zSiteSubmissionSubmittedSitesTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmittedSitesAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteSubmissionResourceAliasedData = z.object({
-    submission_details: zSiteSubmissionSubmissionDetailsTile.nullish(),
-    submitted_sites: zSiteSubmissionSubmittedSitesTile.nullish(),
-    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTile.nullish(),
-    associated_site_visit: zSiteSubmissionAssociatedSiteVisitTile.nullish()
+    email_metadata: zSiteSubmissionEmailMetadataTile.nullish(),
+    email_attachment: z.array(zSiteSubmissionEmailAttachmentTile).nullish(),
+    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTile.nullish()
 });
 
 export const zSiteSubmission = z.object({
@@ -7120,16 +7049,21 @@ export const zDocumentAuthorsTileWritable = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionAssociatedSiteVisitAliasedDataWritable = z.object({
-    associated_site_visit: zResourceInstanceAliasedNodeDataWritable.nullish()
+export const zSiteSubmissionEmailAttachmentAliasedDataWritable = z.object({
+    email_attachment: zFileListAliasedNodeDataWritable.nullish(),
+    is_site_update_form: zBooleanAliasedNodeDataWritable.nullish(),
+    extracted_data: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    associated_arch_site: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    associated_site_visit_n1: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    associated_permit: zResourceInstanceAliasedNodeDataWritable.nullish()
 });
 
-export const zSiteSubmissionAssociatedSiteVisitTileWritable = z.object({
+export const zSiteSubmissionEmailAttachmentTileWritable = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionAssociatedSiteVisitAliasedDataWritable.optional(),
+    aliased_data: zSiteSubmissionEmailAttachmentAliasedDataWritable.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -7141,16 +7075,16 @@ export const zSiteSubmissionAssociatedSiteVisitTileWritable = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsAliasedDataWritable = z.object({
-    submission_documents: zFileListAliasedNodeDataWritable.nullish()
+export const zSiteSubmissionEmailRecipientAliasedDataWritable = z.object({
+    email_recipient: zNonLocalizedStringAliasedNodeDataWritable.nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsTileWritable = z.object({
+export const zSiteSubmissionEmailRecipientTileWritable = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDocumentsAliasedDataWritable.optional(),
+    aliased_data: zSiteSubmissionEmailRecipientAliasedDataWritable.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -7162,21 +7096,19 @@ export const zSiteSubmissionSubmissionDocumentsTileWritable = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDetailsAliasedDataWritable = z.object({
-    submission_documents: zSiteSubmissionSubmissionDocumentsTileWritable.nullish(),
-    submitting_government: zResourceInstanceAliasedNodeDataWritable.nullable(),
-    submission_date: zDateAliasedNodeDataWritable.nullable(),
-    assigned_to: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    completion_date: zDateAliasedNodeDataWritable.nullish(),
-    extraction_data: zNonLocalizedStringAliasedNodeDataWritable.nullish()
+export const zSiteSubmissionEmailMetadataAliasedDataWritable = z.object({
+    email_recipient: z.array(zSiteSubmissionEmailRecipientTileWritable).nullish(),
+    email_sender: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    email_date: zDateAliasedNodeDataWritable.nullish(),
+    email_subject: zNonLocalizedStringAliasedNodeDataWritable.nullish()
 });
 
-export const zSiteSubmissionSubmissionDetailsTileWritable = z.object({
+export const zSiteSubmissionEmailMetadataTileWritable = z.object({
     tileid: z.uuid().nullish(),
     resourceinstance: z.uuid().nullish(),
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDetailsAliasedDataWritable.optional(),
+    aliased_data: zSiteSubmissionEmailMetadataAliasedDataWritable.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -10221,57 +10153,6 @@ export const zPaginatedRepositoryListWritable = z.object({
     results: z.array(zRepositoryWritable)
 });
 
-export const zSiteSubmissionCommentsToLgAliasedDataWritable = z.object({
-    comments_to_lg: zStringAliasedNodeDataWritable.nullish(),
-    recipients: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    delivery_date: zDateAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionCommentsToLgTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionCommentsToLgAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteAliasedDataWritable = z.object({
-    archaeological_site: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    comments_to_lg: z.array(zSiteSubmissionCommentsToLgTileWritable).nullish(),
-    requested_operation: zReferenceAliasedNodeDataRequiredWritable.nullable(),
-    operation_details: zStringAliasedNodeDataWritable.nullish(),
-    submission_type: zReferenceAliasedNodeDataWritable.nullish(),
-    information_provided: zConceptAliasedNodeDataWritable.nullish(),
-    alternate_bcap_asignee: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    site_submission_internal_notes: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionArchaeologicalSiteAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteSubmissionSubmissionInternalNotesAliasedDataWritable = z.object({
     submission_internal_notes: zStringAliasedNodeDataWritable.nullish()
 });
@@ -10293,33 +10174,10 @@ export const zSiteSubmissionSubmissionInternalNotesTileWritable = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmittedSitesAliasedDataWritable = z.object({
-    archaeological_site: z.array(zSiteSubmissionArchaeologicalSiteTileWritable).nullish(),
-    total_number_submitted: zNumberAliasedNodeDataMin0Writable.nullable()
-});
-
-export const zSiteSubmissionSubmittedSitesTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmittedSitesAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteSubmissionResourceAliasedDataWritable = z.object({
-    submission_details: zSiteSubmissionSubmissionDetailsTileWritable.nullish(),
-    submitted_sites: zSiteSubmissionSubmittedSitesTileWritable.nullish(),
-    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTileWritable.nullish(),
-    associated_site_visit: zSiteSubmissionAssociatedSiteVisitTileWritable.nullish()
+    email_metadata: zSiteSubmissionEmailMetadataTileWritable.nullish(),
+    email_attachment: z.array(zSiteSubmissionEmailAttachmentTileWritable).nullish(),
+    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTileWritable.nullish()
 });
 
 export const zSiteSubmissionWritable = z.object({

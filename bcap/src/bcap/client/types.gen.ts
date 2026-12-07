@@ -7408,44 +7408,24 @@ export type SiteVisit = {
     readonly principaluser: number | null;
 };
 
-export type SiteSubmissionArchaeologicalSiteAliasedData = {
-    /**
-     * Select or create the site
-     */
-    archaeological_site?: ResourceInstanceAliasedNodeData | null;
-    comments_to_lg?: Array<SiteSubmissionCommentsToLgTile> | null;
-    /**
-     * Select an option
-     */
-    requested_operation: ReferenceAliasedNodeDataRequired | null;
-    /**
-     * Details about the requested opertion (Eg Update SOS)
-     */
-    operation_details?: StringAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    submission_type?: ReferenceAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    information_provided?: ConceptAliasedNodeData | null;
-    /**
-     * Select BCAP Assignee if different from Submission Assignee
-     */
-    alternate_bcap_asignee?: ResourceInstanceAliasedNodeData | null;
+export type SiteSubmissionEmailAttachmentAliasedData = {
+    email_attachment?: FileListAliasedNodeData | null;
+    is_site_update_form?: BooleanAliasedNodeData | null;
     /**
      * Enter text
      */
-    site_submission_internal_notes?: StringAliasedNodeData | null;
+    extracted_data?: NonLocalizedStringAliasedNodeData | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeData | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeData | null;
+    associated_permit?: ResourceInstanceAliasedNodeData | null;
 };
 
-export type SiteSubmissionArchaeologicalSiteTile = {
+export type SiteSubmissionEmailAttachmentTile = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: SiteSubmissionArchaeologicalSiteAliasedData;
+    aliased_data?: SiteSubmissionEmailAttachmentAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -7461,55 +7441,47 @@ export type SiteSubmissionArchaeologicalSiteTile = {
     } | null;
 };
 
-export type SiteSubmissionAssociatedSiteVisitAliasedData = {
-    /**
-     * Select the site visit
-     */
-    associated_site_visit?: ResourceInstanceAliasedNodeData | null;
-};
-
-export type SiteSubmissionAssociatedSiteVisitTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionAssociatedSiteVisitAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionCommentsToLgAliasedData = {
-    /**
-     * Enter text
-     */
-    comments_to_lg?: StringAliasedNodeData | null;
-    /**
-     * Select recipients of this comment
-     */
-    recipients?: ResourceInstanceListAliasedNodeData | null;
+export type SiteSubmissionEmailMetadataAliasedData = {
+    email_recipient?: Array<SiteSubmissionEmailRecipientTile> | null;
+    email_sender?: NonLocalizedStringAliasedNodeData | null;
     /**
      * Enter date
      */
-    delivery_date?: DateAliasedNodeData | null;
+    email_date?: DateAliasedNodeData | null;
+    email_subject?: NonLocalizedStringAliasedNodeData | null;
 };
 
-export type SiteSubmissionCommentsToLgTile = {
+export type SiteSubmissionEmailMetadataTile = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: SiteSubmissionCommentsToLgAliasedData;
+    aliased_data?: SiteSubmissionEmailMetadataAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type SiteSubmissionEmailRecipientAliasedData = {
+    email_recipient?: NonLocalizedStringAliasedNodeData | null;
+};
+
+export type SiteSubmissionEmailRecipientTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: SiteSubmissionEmailRecipientAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -7526,74 +7498,9 @@ export type SiteSubmissionCommentsToLgTile = {
 };
 
 export type SiteSubmissionResourceAliasedData = {
-    submission_details?: SiteSubmissionSubmissionDetailsTile | null;
-    submitted_sites?: SiteSubmissionSubmittedSitesTile | null;
+    email_metadata?: SiteSubmissionEmailMetadataTile | null;
+    email_attachment?: Array<SiteSubmissionEmailAttachmentTile> | null;
     submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTile | null;
-    associated_site_visit?: SiteSubmissionAssociatedSiteVisitTile | null;
-};
-
-export type SiteSubmissionSubmissionDetailsAliasedData = {
-    submission_documents?: SiteSubmissionSubmissionDocumentsTile | null;
-    /**
-     * Select government responsible for the submitted site(s)
-     */
-    submitting_government: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    submission_date: DateAliasedNodeData | null;
-    assigned_to?: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    completion_date?: DateAliasedNodeData | null;
-    extraction_data?: NonLocalizedStringAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionDetailsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDetailsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsAliasedData = {
-    submission_documents?: FileListAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDocumentsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteSubmissionSubmissionInternalNotesAliasedData = {
@@ -7609,35 +7516,6 @@ export type SiteSubmissionSubmissionInternalNotesTile = {
     nodegroup?: string | null;
     parenttile?: string | null;
     aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmittedSitesAliasedData = {
-    archaeological_site?: Array<SiteSubmissionArchaeologicalSiteTile> | null;
-    /**
-     * Enter number
-     */
-    total_number_submitted: NumberAliasedNodeDataMin0 | null;
-};
-
-export type SiteSubmissionSubmittedSitesTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmittedSitesAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -15444,44 +15322,24 @@ export type SiteVisitWritable = {
     graph?: string | null;
 };
 
-export type SiteSubmissionArchaeologicalSiteAliasedDataWritable = {
-    /**
-     * Select or create the site
-     */
-    archaeological_site?: ResourceInstanceAliasedNodeDataWritable | null;
-    comments_to_lg?: Array<SiteSubmissionCommentsToLgTileWritable> | null;
-    /**
-     * Select an option
-     */
-    requested_operation: ReferenceAliasedNodeDataRequiredWritable | null;
-    /**
-     * Details about the requested opertion (Eg Update SOS)
-     */
-    operation_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    submission_type?: ReferenceAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    information_provided?: ConceptAliasedNodeDataWritable | null;
-    /**
-     * Select BCAP Assignee if different from Submission Assignee
-     */
-    alternate_bcap_asignee?: ResourceInstanceAliasedNodeDataWritable | null;
+export type SiteSubmissionEmailAttachmentAliasedDataWritable = {
+    email_attachment?: FileListAliasedNodeDataWritable | null;
+    is_site_update_form?: BooleanAliasedNodeDataWritable | null;
     /**
      * Enter text
      */
-    site_submission_internal_notes?: StringAliasedNodeDataWritable | null;
+    extracted_data?: NonLocalizedStringAliasedNodeDataWritable | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_permit?: ResourceInstanceAliasedNodeDataWritable | null;
 };
 
-export type SiteSubmissionArchaeologicalSiteTileWritable = {
+export type SiteSubmissionEmailAttachmentTileWritable = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: SiteSubmissionArchaeologicalSiteAliasedDataWritable;
+    aliased_data?: SiteSubmissionEmailAttachmentAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -15497,55 +15355,47 @@ export type SiteSubmissionArchaeologicalSiteTileWritable = {
     } | null;
 };
 
-export type SiteSubmissionAssociatedSiteVisitAliasedDataWritable = {
-    /**
-     * Select the site visit
-     */
-    associated_site_visit?: ResourceInstanceAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionAssociatedSiteVisitTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionAssociatedSiteVisitAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionCommentsToLgAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    comments_to_lg?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select recipients of this comment
-     */
-    recipients?: ResourceInstanceListAliasedNodeDataWritable | null;
+export type SiteSubmissionEmailMetadataAliasedDataWritable = {
+    email_recipient?: Array<SiteSubmissionEmailRecipientTileWritable> | null;
+    email_sender?: NonLocalizedStringAliasedNodeDataWritable | null;
     /**
      * Enter date
      */
-    delivery_date?: DateAliasedNodeDataWritable | null;
+    email_date?: DateAliasedNodeDataWritable | null;
+    email_subject?: NonLocalizedStringAliasedNodeDataWritable | null;
 };
 
-export type SiteSubmissionCommentsToLgTileWritable = {
+export type SiteSubmissionEmailMetadataTileWritable = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: SiteSubmissionCommentsToLgAliasedDataWritable;
+    aliased_data?: SiteSubmissionEmailMetadataAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type SiteSubmissionEmailRecipientAliasedDataWritable = {
+    email_recipient?: NonLocalizedStringAliasedNodeDataWritable | null;
+};
+
+export type SiteSubmissionEmailRecipientTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: SiteSubmissionEmailRecipientAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -15562,74 +15412,9 @@ export type SiteSubmissionCommentsToLgTileWritable = {
 };
 
 export type SiteSubmissionResourceAliasedDataWritable = {
-    submission_details?: SiteSubmissionSubmissionDetailsTileWritable | null;
-    submitted_sites?: SiteSubmissionSubmittedSitesTileWritable | null;
+    email_metadata?: SiteSubmissionEmailMetadataTileWritable | null;
+    email_attachment?: Array<SiteSubmissionEmailAttachmentTileWritable> | null;
     submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTileWritable | null;
-    associated_site_visit?: SiteSubmissionAssociatedSiteVisitTileWritable | null;
-};
-
-export type SiteSubmissionSubmissionDetailsAliasedDataWritable = {
-    submission_documents?: SiteSubmissionSubmissionDocumentsTileWritable | null;
-    /**
-     * Select government responsible for the submitted site(s)
-     */
-    submitting_government: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    submission_date: DateAliasedNodeDataWritable | null;
-    assigned_to?: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    completion_date?: DateAliasedNodeDataWritable | null;
-    extraction_data?: NonLocalizedStringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionDetailsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDetailsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsAliasedDataWritable = {
-    submission_documents?: FileListAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDocumentsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteSubmissionSubmissionInternalNotesAliasedDataWritable = {
@@ -15645,35 +15430,6 @@ export type SiteSubmissionSubmissionInternalNotesTileWritable = {
     nodegroup?: string | null;
     parenttile?: string | null;
     aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmittedSitesAliasedDataWritable = {
-    archaeological_site?: Array<SiteSubmissionArchaeologicalSiteTileWritable> | null;
-    /**
-     * Enter number
-     */
-    total_number_submitted: NumberAliasedNodeDataMin0Writable | null;
-};
-
-export type SiteSubmissionSubmittedSitesTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmittedSitesAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
