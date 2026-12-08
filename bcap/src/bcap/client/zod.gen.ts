@@ -2056,7 +2056,8 @@ export const zBcapServiceRequestServiceRequestContactsAliasedData = z.object({
     responsible_organization: zResourceInstanceAliasedNodeData.nullish(),
     has_retained_archaeologist: zBooleanAliasedNodeData.nullish(),
     application_archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    rationale_for_no_archaeologist: zStringAliasedNodeData.nullish()
+    rationale_for_no_archaeologist: zStringAliasedNodeData.nullish(),
+    additional_resources: zResourceInstanceListAliasedNodeData.nullish()
 });
 
 export const zBcapServiceRequestServiceRequestContactsTile = z.object({
@@ -7909,7 +7910,8 @@ export const zBcapServiceRequestServiceRequestContactsAliasedDataWritable = z.ob
     responsible_organization: zResourceInstanceAliasedNodeDataWritable.nullish(),
     has_retained_archaeologist: zBooleanAliasedNodeDataWritable.nullish(),
     application_archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    rationale_for_no_archaeologist: zStringAliasedNodeDataWritable.nullish()
+    rationale_for_no_archaeologist: zStringAliasedNodeDataWritable.nullish(),
+    additional_resources: zResourceInstanceListAliasedNodeDataWritable.nullish()
 });
 
 export const zBcapServiceRequestServiceRequestContactsTileWritable = z.object({

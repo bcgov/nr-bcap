@@ -2060,6 +2060,7 @@ export type BcapServiceRequestServiceRequestContactsAliasedData = {
      * Enter text
      */
     rationale_for_no_archaeologist?: StringAliasedNodeData | null;
+    additional_resources?: ResourceInstanceListAliasedNodeData | null;
 };
 
 export type BcapServiceRequestServiceRequestContactsTile = {
@@ -10704,6 +10705,7 @@ export type BcapServiceRequestServiceRequestContactsAliasedDataWritable = {
      * Enter text
      */
     rationale_for_no_archaeologist?: StringAliasedNodeDataWritable | null;
+    additional_resources?: ResourceInstanceListAliasedNodeDataWritable | null;
 };
 
 export type BcapServiceRequestServiceRequestContactsTileWritable = {
