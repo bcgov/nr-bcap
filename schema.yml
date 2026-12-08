@@ -1759,7 +1759,8 @@ paths:
       description: |-
         PATCH: mark a process requirement satisfied/unsatisfied on its assessment
         tile. For non-checklist requirements, whose status is set directly rather
-        than derived from subrequirements.
+        than derived from subrequirements. External applicants may mark a requirement
+        on a permit or service request they can reach.
       parameters:
       - in: path
         name: requirement_id
@@ -1768,7 +1769,7 @@ paths:
           format: uuid
         required: true
       tags:
-      - 'Internal: process_requirement'
+      - 'External: process_requirement'
       requestBody:
         content:
           application/json:
@@ -6603,6 +6604,10 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           description: Enter text
+        additional_resources:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceListAliasedNodeData'
+          nullable: true
     Bcap_Service_Request_Service_Request_Contacts_Tile:
       type: object
       properties:
