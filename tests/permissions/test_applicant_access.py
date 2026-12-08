@@ -8,7 +8,7 @@ from rest_framework.exceptions import PermissionDenied
 
 from arches.app.models.models import ResourceInstance
 
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.util.bcap_aliases import GraphSlugs
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
@@ -72,7 +72,7 @@ class ResourceAccessTests(TestCase):
             ("internal staff reach anything", self.staff, self.other_permit),
         ):
             with self.subTest(name):
-                self.assertTrue(PermitAccess.can_view(user, resource.pk))
+                self.assertTrue(ApplicantAccess.can_view(user, resource.pk))
 
     def test_does_not_reach(self):
         for name, user, resource in (
@@ -90,9 +90,11 @@ class ResourceAccessTests(TestCase):
             ("no resource at all", self.applicant, None),
         ):
             with self.subTest(name):
-                self.assertFalse(PermitAccess.can_view(user, resource and resource.pk))
+                self.assertFalse(
+                    ApplicantAccess.can_view(user, resource and resource.pk)
+                )
 
     def test_require_raises_for_an_outsider(self):
         with self.assertRaises(PermissionDenied):
-            PermitAccess.require_view(self.outsider, self.requirement.pk)
-        PermitAccess.require_view(self.applicant, self.requirement.pk)
+            ApplicantAccess.require_view(self.outsider, self.requirement.pk)
+        ApplicantAccess.require_view(self.applicant, self.requirement.pk)

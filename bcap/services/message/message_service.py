@@ -3,7 +3,7 @@
 from rest_framework.exceptions import PermissionDenied
 
 from bcap.permissions.groups import is_internal_user
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.services.contributor.contributor_service import ContributorService
 from bcap.services.message.message_context import (
     AUTHOR,
@@ -32,7 +32,7 @@ class MessageService:
     def detail_query(cls, message_id, user):
         """One visible message, gated on its parent resource first so a denied
         read returns 403 rather than an empty result."""
-        PermitAccess.require_view(user, G.context_id(message_id))
+        ApplicantAccess.require_view(user, G.context_id(message_id))
         return ThreadService.base_query(
             MessageViewer.for_user(user), resource_ids=[str(message_id)]
         )
@@ -40,7 +40,7 @@ class MessageService:
     def recipient_options(self, resource_id, user):
         """Contributors the user may address on a readable resource. Staff also
         get the proponent. The user's own Contributor is always excluded."""
-        PermitAccess.require_view(user, str(resource_id))
+        ApplicantAccess.require_view(user, str(resource_id))
         svc = ContributorService()
         options = svc.contributors_for_resource(
             str(resource_id), for_staff=is_internal_user(user)
@@ -71,7 +71,7 @@ class MessageService:
                 A.IS_INTERNAL,
                 self._is_new_internal_thread(data, viewer),
             )
-        PermitAccess.require_change(
+        ApplicantAccess.require_change(
             user, payload_resource_id(data, A.MESSAGE_CONTENT, A.RESOURCE_CONTEXT)
         )
 

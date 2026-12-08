@@ -1,7 +1,7 @@
 """Object-level access for external applicants: which instances a caller may
 touch, once their route gate has let them in.
 
-An applicant reaches a permit application their company holds, or that they
+An applicant reaches a service request their company holds, or that they
 filed under no company, and whatever hangs off one within two hops. Authorship
 is not enough on its own and is deliberately taken back: arches permits a
 resource's creator before it consults any grant, and the framework narrows that
@@ -32,7 +32,7 @@ from bcap.util.bcap_aliases import GraphSlugs
 logger = logging.getLogger(__name__)
 
 
-class PermitAccess:
+class ApplicantAccess:
     """Whether a user may touch one resource instance, and the matching filters
     for listing what they may touch."""
 

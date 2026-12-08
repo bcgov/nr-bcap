@@ -7,7 +7,7 @@ from itertools import chain
 from arches_querysets.models import ResourceTileTree
 
 from bcap.permissions.groups import is_internal_user
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.services.process_requirement.process_requirement_service import (
     ProcessRequirementService,
 )
@@ -35,7 +35,7 @@ class PermitApplicationService:
         ).select_related("graph", "resource_instance_lifecycle_state")
         if is_internal_user(user):
             return queryset
-        return queryset.filter(PermitAccess.own_or_company_permits(user))
+        return queryset.filter(ApplicantAccess.own_or_company_permits(user))
 
     def __init__(self, request=None, requirement_service=None):
         # The request rides along so requirement saves name the acting user in
@@ -83,7 +83,7 @@ class PermitApplicationService:
         """Attach the requirement working copies on the first update that sets
         the submission date. Edit access to the filing gates the whole update, so
         it is checked here rather than left to each caller."""
-        PermitAccess.require_change(user, str(instance.pk))
+        ApplicantAccess.require_change(user, str(instance.pk))
         if not self._first_submission(instance, data):
             return save()
         return self._attach_requirements_and_save(data, save, permit_id=instance.pk)

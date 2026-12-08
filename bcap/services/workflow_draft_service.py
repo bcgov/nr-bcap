@@ -13,7 +13,7 @@ from arches.app.models.models import ResourceInstance, TileModel
 
 from arches_querysets.models import ResourceTileTree, TileTree
 
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.util.aliased_data import AliasedDataReader
 from bcap.util.aliases.workflow_drafts import (
     WorkflowDraftsAliases,
@@ -66,7 +66,7 @@ class WorkflowDraftService(AliasedDataReader):
         created. Graph, parent, section, and session filter in SQL."""
         qs = ResourceTileTree.get_tiles(
             GraphSlugs.WORKFLOW_DRAFTS, as_representation=True
-        ).filter(PermitAccess.own_or_company_drafts(user))
+        ).filter(ApplicantAccess.own_or_company_drafts(user))
         if own_only:
             qs = qs.filter(principaluser=user)
         if graph_slug is not None:
