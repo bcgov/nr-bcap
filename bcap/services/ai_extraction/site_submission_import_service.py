@@ -23,33 +23,43 @@ import logging
 import mimetypes
 import time
 import uuid
+from functools import lru_cache
 from pathlib import PurePosixPath
 from urllib.parse import unquote, urlparse
 
 import boto3
 from django.conf import settings
 
-from arches.app.models.models import File as FileModel, TileModel
+from arches.app.models.models import File as FileModel, Node, TileModel
 
 from bcap.builders.resource_builder import ResourceBuilder
+from bcap.util.aliases.archaeological_site import (
+    ArchaeologicalSiteAliases as arch_site_aliases,
+)
+from bcap.util.aliases.hca_permit import HCAPermitAliases as permit_aliases
 from bcap.util.aliases.site_submission import (
     SiteSubmissionAliases as aliases,
     SiteSubmissionGroupAliases as groups,
 )
+from bcap.util.aliases.site_visit import SiteVisitAliases as site_visit_aliases
 from bcap.util.bcap_aliases import GraphSlugs
 
 logger = logging.getLogger(__name__)
 
-# Node / nodegroup UUIDs used for cross-graph tile lookups.
-_BORDEN_NUMBER_NODE = "7e15332c-1c54-11f0-b5bf-0242ac170007"
-_BORDEN_NUMBER_NG = "034d1c32-13f2-11f0-9ff8-0242ac170007"
-_HCA_PERMIT_NUMBER_NODE = "673aa382-df62-11ef-9ad0-0242ac170009"
-_HCA_PERMIT_NUMBER_NG = "588c9c3c-df62-11ef-9ad0-0242ac170009"
-_SITE_VISIT_PERMIT_NODE = "b03790fe-df58-11ef-8fa3-0242ac170009"
-_SITE_VISIT_PERMIT_NG = "887edb3a-df58-11ef-8fa3-0242ac170009"
 
-# email_attachment nodeid == nodegroup_id (file-list collector, maxFiles=1)
-_EMAIL_ATTACHMENT_NODE = "219bcd81-5608-44e4-9c00-d3b2e6ad9716"
+@lru_cache(maxsize=None)
+def _node_ids(graph_slug, node_alias):
+    """Return ``(node_id_str, nodegroup_id_str)`` for a node looked up by alias.
+
+    Results are cached for the lifetime of the process — node UUIDs are stable
+    for a given graph version and the management command runs once per process.
+    """
+    node = Node.objects.get(
+        graph__slug=graph_slug,
+        alias=node_alias,
+        graph__source_identifier__isnull=True,
+    )
+    return str(node.nodeid), str(node.nodegroup_id)
 
 
 class AIExtractionImportService:
@@ -150,9 +160,18 @@ class AIExtractionImportService:
             else:
                 s3_size_by_key[key] = size
 
-        return self._create_submission(
-            email_meta, forms, attachment_file_names, s3_size_by_key, eml_keys, bucket
-        )
+        try:
+            return self._create_submission(
+                email_meta,
+                forms,
+                attachment_file_names,
+                s3_size_by_key,
+                eml_keys,
+                bucket,
+            )
+        except Exception:
+            logger.exception("Failed to create submission for folder %r", folder_prefix)
+            raise
 
     # ------------------------------------------------------------------
     # Resource construction
@@ -310,7 +329,14 @@ class AIExtractionImportService:
         file_pk = uuid.uuid4()
         file_record = FileModel(pk=file_pk, tile_id=tile_pk)
         file_record.path.name = key
-        file_record.save()
+        try:
+            file_record.save()
+        except Exception:
+            logger.exception("Failed to save FileModel for S3 key %r", key)
+            raise
+        attachment_node_id, _ = _node_ids(
+            GraphSlugs.SITE_SUBMISSION, aliases.EMAIL_ATTACHMENT
+        )
         _empty_i18n = {"en": {"value": "", "direction": "ltr"}}
         file_entry = {
             "file_id": str(file_pk),
@@ -330,7 +356,7 @@ class AIExtractionImportService:
         }
         tile = TileModel.objects.get(pk=tile_pk)
         TileModel.objects.filter(pk=tile_pk).update(
-            data={**tile.data, _EMAIL_ATTACHMENT_NODE: [file_entry]}
+            data={**tile.data, attachment_node_id: [file_entry]}
         )
 
     # ------------------------------------------------------------------
@@ -339,25 +365,32 @@ class AIExtractionImportService:
 
     @staticmethod
     def _find_archaeological_site(borden_number):
+        node_id, ng_id = _node_ids(
+            GraphSlugs.ARCHAEOLOGICAL_SITE, arch_site_aliases.BORDEN_NUMBER
+        )
         tile = TileModel.objects.filter(
-            nodegroup_id=_BORDEN_NUMBER_NG,
-            data__contains={_BORDEN_NUMBER_NODE: borden_number},
+            nodegroup_id=ng_id,
+            data__contains={node_id: borden_number},
         ).first()
         return tile.resourceinstance_id if tile else None
 
     @staticmethod
     def _find_hca_permit(permit_number):
+        node_id, ng_id = _node_ids(GraphSlugs.HCA_PERMIT, permit_aliases.PERMIT_NUMBER)
         tile = TileModel.objects.filter(
-            nodegroup_id=_HCA_PERMIT_NUMBER_NG,
-            data__contains={_HCA_PERMIT_NUMBER_NODE: permit_number},
+            nodegroup_id=ng_id,
+            data__contains={node_id: permit_number},
         ).first()
         return tile.resourceinstance_id if tile else None
 
     @staticmethod
     def _find_site_visit_for_permit(permit_pk):
+        node_id, ng_id = _node_ids(
+            GraphSlugs.SITE_VISIT, site_visit_aliases.ASSOCIATED_PERMIT
+        )
         tile = TileModel.objects.filter(
-            nodegroup_id=_SITE_VISIT_PERMIT_NG,
-            data__contains={_SITE_VISIT_PERMIT_NODE: [{"resourceId": str(permit_pk)}]},
+            nodegroup_id=ng_id,
+            data__contains={node_id: [{"resourceId": str(permit_pk)}]},
         ).first()
         return tile.resourceinstance_id if tile else None
 
