@@ -111,15 +111,17 @@ class PermitAccess:
 
     @classmethod
     def on_visible_permit_or_draft(cls, user, resource_id):
-        """Whether this resource hangs off a permit application or draft the
-        user can see, by the same own-or-company rule the list filters apply.
-        Asks nothing of the graph policy, so the permission framework can narrow
-        an applicant's graph grant with it without looping back through itself."""
+        """Whether this resource hangs off a permit application, service
+        request, or draft the user can see, by the same own-or-company rule
+        the list filters apply.  Asks nothing of the graph policy, so the
+        permission framework can narrow an applicant's graph grant with it
+        without looping back through itself."""
         if not resource_id:
             return False
-        if cls._own_or_company_permit_exists(
-            user, cls._candidate_permit_ids(resource_id)
-        ):
+        candidate_ids = cls._candidate_permit_ids(resource_id)
+        if cls._own_or_company_permit_exists(user, candidate_ids):
+            return True
+        if cls._own_or_company_service_request_exists(user, candidate_ids):
             return True
         return cls._own_or_company_draft_exists(user, resource_id)
 
@@ -189,3 +191,8 @@ class PermitAccess:
     def _own_or_company_permit_exists(cls, user, resource_ids):
         """Whether any of these ids is a permit application this user may see."""
         return cls._visible_permits(user, list(resource_ids)).exists()
+
+    @classmethod
+    def _own_or_company_service_request_exists(cls, user, resource_ids):
+        """Whether any of these ids is a service request this user may see."""
+        return cls._visible_service_requests(user, list(resource_ids)).exists()
