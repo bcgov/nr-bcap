@@ -6,13 +6,18 @@ from django.test import TestCase
 
 from rest_framework.exceptions import PermissionDenied
 
-from arches.app.models.models import ResourceInstance
+from arches.app.models.models import ResourceInstance, TileModel
 
 from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.util.bcap_aliases import GraphSlugs
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import RequirementRow, build_permit, make_requirement
+from tests.permit_fixtures import (
+    RequirementRow,
+    build_permit,
+    build_service_request,
+    make_requirement,
+)
 from tests.services.contributor_fixtures import make_contributor, make_party, make_user
 
 
@@ -98,3 +103,68 @@ class ResourceAccessTests(TestCase):
         with self.assertRaises(PermissionDenied):
             ApplicantAccess.require_view(self.outsider, self.requirement.pk)
         ApplicantAccess.require_view(self.applicant, self.requirement.pk)
+
+
+class NamedPartyAccessTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        ControlledListFixtures.seed()
+        builder = FixtureBuilder()
+
+        cls.archaeologist_user, cls.archaeologist = make_party(
+            builder, "np_archaeologist", "Arch", "Aeologist"
+        )
+        cls.proponent_user, cls.proponent = make_party(
+            builder, "np_proponent", "Pro", "Ponent"
+        )
+        cls.outsider = make_user("np_outsider")
+
+        cls.requirement = make_requirement(builder, "NP-Referral")
+        cls.sr = build_service_request(
+            builder, "Named Party SR", rows=[RequirementRow(cls.requirement)]
+        )
+        # Named-party tile: archaeologist and proponent listed in
+        # service_request_contacts.  Node IDs are stable values confirmed from
+        # the BCAP Service Request graph JSON.
+        TileModel.objects.create(
+            resourceinstance=cls.sr,
+            nodegroup_id="ec5e9ca4-0921-41b0-ad70-edaf80989db1",
+            data={
+                "46ef9616-098b-437b-999e-44151bd7929e": [
+                    {"resourceId": str(cls.archaeologist.pk)}
+                ],
+                "b5a701dd-3bf0-465a-8a40-b56898e1f29b": [
+                    {"resourceId": str(cls.proponent.pk)}
+                ],
+            },
+            parenttile=None,
+            sortorder=0,
+        )
+
+    def test_archaeologist_can_view_sr(self):
+        self.assertTrue(ApplicantAccess.can_view(self.archaeologist_user, self.sr.pk))
+
+    def test_archaeologist_can_view_sr_requirement(self):
+        self.assertTrue(
+            ApplicantAccess.can_view(self.archaeologist_user, self.requirement.pk)
+        )
+
+    def test_proponent_can_view_sr(self):
+        self.assertTrue(ApplicantAccess.can_view(self.proponent_user, self.sr.pk))
+
+    def test_proponent_can_view_sr_requirement(self):
+        self.assertTrue(
+            ApplicantAccess.can_view(self.proponent_user, self.requirement.pk)
+        )
+
+    def test_outsider_cannot_view_sr(self):
+        self.assertFalse(ApplicantAccess.can_view(self.outsider, self.sr.pk))
+
+    def test_outsider_cannot_view_sr_requirement(self):
+        self.assertFalse(ApplicantAccess.can_view(self.outsider, self.requirement.pk))
+
+    def test_sr_in_resource_ids_for_named_parties(self):
+        for user in (self.archaeologist_user, self.proponent_user):
+            with self.subTest(user=user.username):
+                ids = ApplicantAccess.own_or_company_resource_ids(user)
+                self.assertIn(str(self.sr.pk), ids)

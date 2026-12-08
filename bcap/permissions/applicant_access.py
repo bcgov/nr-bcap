@@ -14,7 +14,7 @@ import logging
 
 from rest_framework.exceptions import PermissionDenied
 
-from arches.app.models.models import ResourceXResource
+from arches.app.models.models import ResourceXResource, TileModel
 from arches.app.utils.permission_backend import (
     user_can_edit_resource,
     user_can_read_resource,
@@ -22,7 +22,8 @@ from arches.app.utils.permission_backend import (
 
 from arches_querysets.models import ResourceTileTree
 
-from bcap.util.graph import nodes_for
+from bcap.util.graph import node_id, nodegroup_id as get_nodegroup_id, nodes_for
+from bcap.util.tiles import references_any
 from bcap.services.contributor.organization_service import OrganizationService
 from bcap.util.aliases.bcap_service_request import BcapServiceRequestAliases
 from bcap.util.aliases.permit_application import PermitApplicationAliases
@@ -72,7 +73,8 @@ class ApplicantAccess:
             str(pk)
             for pk in cls._visible_service_requests(user).values_list("pk", flat=True)
         }
-        top_level = permits | service_requests
+        named_party_srs = cls._service_request_ids_as_named_party(user)
+        top_level = permits | service_requests | named_party_srs
         requirements = cls._referenced_by(top_level)
         return top_level | requirements | cls._referenced_by(requirements)
 
@@ -122,6 +124,8 @@ class ApplicantAccess:
         if cls._own_or_company_permit_exists(user, candidate_ids):
             return True
         if cls._own_or_company_service_request_exists(user, candidate_ids):
+            return True
+        if cls._named_party_service_request_exists(user, candidate_ids):
             return True
         return cls._own_or_company_draft_exists(user, resource_id)
 
@@ -186,6 +190,42 @@ class ApplicantAccess:
                 to_resource_id__in=resource_ids
             ).values_list("from_resource_id", flat=True)
         }
+
+    @classmethod
+    def _contributor_id_for_user(cls, user):
+        """The Contributor resource id for this user, or None."""
+        return OrganizationService().username_contributor_id(user.username)
+
+    @classmethod
+    def _service_request_ids_as_named_party(cls, user):
+        """Service request ids where the user is listed as application_archaeologist
+        or application_proponent."""
+        contributor_id = cls._contributor_id_for_user(user)
+        if not contributor_id:
+            return set()
+        contacts_ng = get_nodegroup_id(
+            GraphSlugs.BCAP_SERVICE_REQUEST,
+            BcapServiceRequestAliases.APPLICATION_ARCHAEOLOGIST,
+        )
+        archaeologist_node = node_id(
+            GraphSlugs.BCAP_SERVICE_REQUEST,
+            BcapServiceRequestAliases.APPLICATION_ARCHAEOLOGIST,
+        )
+        proponent_node = node_id(
+            GraphSlugs.BCAP_SERVICE_REQUEST,
+            BcapServiceRequestAliases.APPLICATION_PROPONENT,
+        )
+        tiles = TileModel.objects.filter(nodegroup_id=contacts_ng).filter(
+            references_any(archaeologist_node, [contributor_id])
+            | references_any(proponent_node, [contributor_id])
+        )
+        return {str(pk) for pk in tiles.values_list("resourceinstance_id", flat=True)}
+
+    @classmethod
+    def _named_party_service_request_exists(cls, user, resource_ids):
+        """Whether any of these ids is an SR the user is a named party on."""
+        named_sr_ids = cls._service_request_ids_as_named_party(user)
+        return bool(named_sr_ids & set(resource_ids))
 
     @classmethod
     def _own_or_company_permit_exists(cls, user, resource_ids):
