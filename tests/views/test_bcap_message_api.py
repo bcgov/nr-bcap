@@ -22,7 +22,11 @@ from bcap.services.workflow_draft_service import WorkflowDraftService
 from bcap.util.controlled_list import reference_value
 from tests.builders import FixtureBuilder, request_as
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import RequirementRow, build_permit, make_requirement
+from tests.permit_fixtures import (
+    RequirementRow,
+    build_service_request,
+    make_requirement,
+)
 from tests.services.message_fixtures import make_message, resolution
 from tests.views.helpers import AuthTestHelper, api_reference_value
 
@@ -65,9 +69,11 @@ class BcapMessageApiTests(AuthTestHelper, TestCase):
         # The applicant's own permit and the requirement attached to it: what an
         # applicant reaches through, since they hold no grant on either graph.
         cls.requirement = make_requirement(builder, "Referral")
-        cls.permit = build_permit(builder, "Mine", [RequirementRow(cls.requirement)])
+        cls.permit = build_service_request(
+            builder, "Mine", [RequirementRow(cls.requirement)]
+        )
         cls.permit_id = str(cls.permit.pk)
-        cls.other_permit = build_permit(builder, "Someone Else's")
+        cls.other_permit = build_service_request(builder, "Someone Else's")
         ResourceInstance.objects.filter(pk=cls.permit.pk).update(principaluser=cls.user)
         ResourceInstance.objects.filter(pk=cls.other_permit.pk).update(
             principaluser=cls.staff
