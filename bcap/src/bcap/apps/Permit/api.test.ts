@@ -348,9 +348,14 @@ describe('Permit API', () => {
         it('skips the draft delete for a staff quick-add (no draft id)', async () => {
             apiFetchJson.mockResolvedValue({ resourceinstanceid: 'inv-1' });
 
-            await submitModule('permit-1', undefined, GraphSlug.DocumentSubmission, {
-                a: 1,
-            } as never);
+            await submitModule(
+                'permit-1',
+                undefined,
+                GraphSlug.DocumentSubmission,
+                {
+                    a: 1,
+                } as never,
+            );
 
             expect(apiFetchJson).toHaveBeenCalledOnce();
             expect(apiFetch).not.toHaveBeenCalled();
