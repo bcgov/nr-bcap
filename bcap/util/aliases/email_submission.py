@@ -1,7 +1,7 @@
 from bcap.util.bcap_aliases import AbstractAliases
 
 
-class SiteSubmissionAliases(AbstractAliases):
+class EmailSubmissionAliases(AbstractAliases):
     ASSOCIATED_ARCH_SITE = "associated_arch_site"
     ASSOCIATED_PERMIT = "associated_permit"
     ASSOCIATED_SITE_VISIT_N1 = "associated_site_visit_n1"
@@ -16,12 +16,12 @@ class SiteSubmissionAliases(AbstractAliases):
 
     @staticmethod
     def get_aliases():
-        return AbstractAliases.get_dict(SiteSubmissionAliases)
+        return AbstractAliases.get_dict(EmailSubmissionAliases)
 
 
-class SiteSubmissionGroupAliases(AbstractAliases):
+class EmailSubmissionGroupAliases(AbstractAliases):
     EMAIL_METADATA = "email_metadata"
 
     @staticmethod
     def get_aliases():
-        return AbstractAliases.get_dict(SiteSubmissionGroupAliases)
+        return AbstractAliases.get_dict(EmailSubmissionGroupAliases)

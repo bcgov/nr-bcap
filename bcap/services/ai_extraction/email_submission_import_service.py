@@ -1,14 +1,14 @@
-"""Import AI-extracted site submission data from S3.
+"""Import email backlog data from S3 and create Email Submission resources.
 
 Scans S3 under ``test_ai_json/<run>/<email>/`` and creates one
-Archaeological Site Submission resource per email folder. For each folder:
+Email Submission resource per email folder. For each folder:
 
   - ``extraction.json``  — parsed to populate the resource fields
   - ``*.eml`` + attachments — each becomes one ``email_attachment`` tile
 
 For each extraction the service:
 
-  1. Creates a new Archaeological Site Submission resource.
+  1. Creates a new Email Submission resource.
   2. Populates ``email_metadata`` (sender, date, subject, recipients).
   3. Creates one ``email_attachment`` tile per file (including the ``.eml``).
   4. For site-update-form attachments: stores the extracted JSON and links
@@ -37,9 +37,9 @@ from bcap.util.aliases.archaeological_site import (
     ArchaeologicalSiteAliases as arch_site_aliases,
 )
 from bcap.util.aliases.hca_permit import HCAPermitAliases as permit_aliases
-from bcap.util.aliases.site_submission import (
-    SiteSubmissionAliases as aliases,
-    SiteSubmissionGroupAliases as groups,
+from bcap.util.aliases.email_submission import (
+    EmailSubmissionAliases as aliases,
+    EmailSubmissionGroupAliases as groups,
 )
 from bcap.util.aliases.site_visit import SiteVisitAliases as site_visit_aliases
 from bcap.util.bcap_aliases import GraphSlugs
@@ -62,7 +62,7 @@ def _node_ids(graph_slug, node_alias):
     return str(node.nodeid), str(node.nodegroup_id)
 
 
-class AIExtractionImportService:
+class EmailBacklogImportService:
     """Read AI extraction JSON from S3 and create Archaeological Site Submission resources."""
 
     S3_FOLDER = "test_ai_json"
@@ -75,25 +75,54 @@ class AIExtractionImportService:
     # Public interface
     # ------------------------------------------------------------------
 
-    def run(self, limit=None):
+    def run(self, limit=None, folder=None):
         """Process extraction runs found in S3. Returns list of created resource PKs.
 
         *limit* caps the total number of email folders processed, across all runs.
         Pass ``None`` (default) to process everything.
+
+        *folder* restricts processing to a specific S3 path.  It may be:
+          - a run folder   (e.g. ``test_ai_json/run_2026-12-09T18-52-45-640Z``)
+          - an email folder (e.g. ``test_ai_json/run_.../2026-11-03_151430_...``)
+        When omitted the full ``test_ai_json/`` tree is scanned.
 
         Raises on the first folder that fails rather than continuing.
         """
         s3 = self._s3_client()
         bucket = settings.AWS_STORAGE_BUCKET_NAME
         created = []
-        for run_prefix in self._list_subfolders(s3, bucket, self.S3_FOLDER + "/"):
-            for email_prefix in self._list_subfolders(s3, bucket, run_prefix):
-                if limit is not None and len(created) >= limit:
-                    return created
-                pk = self._process_email_folder(s3, bucket, email_prefix)
-                if pk:
-                    created.append(pk)
+
+        if folder is not None:
+            email_prefixes = self._resolve_folder(s3, bucket, folder)
+        else:
+            email_prefixes = self._all_email_prefixes(s3, bucket)
+
+        for email_prefix in email_prefixes:
+            if limit is not None and len(created) >= limit:
+                return created
+            pk = self._process_email_folder(s3, bucket, email_prefix)
+            if pk:
+                created.append(pk)
         return created
+
+    def _all_email_prefixes(self, s3, bucket):
+        """Yield every email-folder prefix under the root S3 folder."""
+        for run_prefix in self._list_subfolders(s3, bucket, self.S3_FOLDER + "/"):
+            yield from self._list_subfolders(s3, bucket, run_prefix)
+
+    def _resolve_folder(self, s3, bucket, folder):
+        """Yield email-folder prefix(es) for a caller-supplied path.
+
+        If the path has subfolders it is treated as a run folder and each
+        subfolder is yielded as an email prefix.  If it has no subfolders it
+        is treated as an email folder and yielded directly.
+        """
+        prefix = folder.rstrip("/") + "/"
+        subfolders = list(self._list_subfolders(s3, bucket, prefix))
+        if subfolders:
+            yield from subfolders
+        else:
+            yield prefix
 
     # ------------------------------------------------------------------
     # S3 helpers
