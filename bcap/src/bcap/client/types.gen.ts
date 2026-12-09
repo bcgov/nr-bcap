@@ -2520,6 +2520,149 @@ export type DraftRecord = {
     updated?: string;
 };
 
+export type EmailSubmission = {
+    resourceinstanceid?: string | null;
+    aliased_data?: EmailSubmissionResourceAliasedData;
+    readonly graph_has_different_publication: boolean;
+    readonly name: string | null;
+    readonly descriptors: {
+        en?: {
+            name?: string;
+            description?: string;
+            map_popup?: string;
+        };
+    } | null;
+    readonly legacyid: string | null;
+    readonly createdtime: string;
+    graph?: string | null;
+    readonly graph_publication: string | null;
+    readonly resource_instance_lifecycle_state: string;
+    readonly principaluser: number | null;
+};
+
+export type EmailSubmissionEmailAttachmentAliasedData = {
+    email_attachment?: FileListAliasedNodeData | null;
+    is_site_update_form?: BooleanAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    extracted_data?: NonLocalizedStringAliasedNodeData | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeData | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeData | null;
+    associated_permit?: ResourceInstanceAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailAttachmentTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailAttachmentAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailMetadataAliasedData = {
+    email_recipient?: Array<EmailSubmissionEmailRecipientTile> | null;
+    email_sender?: NonLocalizedStringAliasedNodeData | null;
+    /**
+     * Enter date
+     */
+    email_date?: DateAliasedNodeData | null;
+    email_subject?: NonLocalizedStringAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailMetadataTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailMetadataAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailRecipientAliasedData = {
+    email_recipient?: NonLocalizedStringAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailRecipientTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailRecipientAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionResourceAliasedData = {
+    email_metadata?: EmailSubmissionEmailMetadataTile | null;
+    email_attachment?: Array<EmailSubmissionEmailAttachmentTile> | null;
+    submission_internal_notes?: EmailSubmissionSubmissionInternalNotesTile | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesAliasedData = {
+    /**
+     * Archaeology Branch internal notes relating to the submission as a whole.
+     */
+    submission_internal_notes?: StringAliasedNodeData | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionSubmissionInternalNotesAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
 export type ExternalDashboardCard = {
     /**
      * Permit application resourceinstanceid, or draft id when is_draft; the card's drill-in / resume GUID.
@@ -4585,6 +4728,13 @@ export type PaginatedDocumentSubmissionList = {
     results: Array<DocumentSubmission>;
 };
 
+export type PaginatedEmailSubmissionList = {
+    count: number;
+    next?: string | null;
+    previous?: string | null;
+    results: Array<EmailSubmission>;
+};
+
 export type PaginatedHcaPermitApplicationList = {
     count: number;
     next?: string | null;
@@ -4660,13 +4810,6 @@ export type PaginatedRepositoryList = {
     next?: string | null;
     previous?: string | null;
     results: Array<Repository>;
-};
-
-export type PaginatedSiteSubmissionList = {
-    count: number;
-    next?: string | null;
-    previous?: string | null;
-    results: Array<SiteSubmission>;
 };
 
 export type PaginatedSiteVisitList = {
@@ -6160,26 +6303,6 @@ export type ResourceInstanceListAliasedNodeDataRequired = {
     readonly details?: Array<ResourceInstanceDetail>;
 };
 
-export type SiteSubmission = {
-    resourceinstanceid?: string | null;
-    aliased_data?: SiteSubmissionResourceAliasedData;
-    readonly graph_has_different_publication: boolean;
-    readonly name: string | null;
-    readonly descriptors: {
-        en?: {
-            name?: string;
-            description?: string;
-            map_popup?: string;
-        };
-    } | null;
-    readonly legacyid: string | null;
-    readonly createdtime: string;
-    graph?: string | null;
-    readonly graph_publication: string | null;
-    readonly resource_instance_lifecycle_state: string;
-    readonly principaluser: number | null;
-};
-
 export type SiteVisit = {
     resourceinstanceid?: string | null;
     aliased_data?: SiteVisitResourceAliasedData;
@@ -6198,129 +6321,6 @@ export type SiteVisit = {
     readonly graph_publication: string | null;
     readonly resource_instance_lifecycle_state: string;
     readonly principaluser: number | null;
-};
-
-export type SiteSubmissionEmailAttachmentAliasedData = {
-    email_attachment?: FileListAliasedNodeData | null;
-    is_site_update_form?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    extracted_data?: NonLocalizedStringAliasedNodeData | null;
-    associated_arch_site?: ResourceInstanceAliasedNodeData | null;
-    associated_site_visit_n1?: ResourceInstanceAliasedNodeData | null;
-    associated_permit?: ResourceInstanceAliasedNodeData | null;
-};
-
-export type SiteSubmissionEmailAttachmentTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailAttachmentAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionEmailMetadataAliasedData = {
-    email_recipient?: Array<SiteSubmissionEmailRecipientTile> | null;
-    email_sender?: NonLocalizedStringAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    email_date?: DateAliasedNodeData | null;
-    email_subject?: NonLocalizedStringAliasedNodeData | null;
-};
-
-export type SiteSubmissionEmailMetadataTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailMetadataAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionEmailRecipientAliasedData = {
-    email_recipient?: NonLocalizedStringAliasedNodeData | null;
-};
-
-export type SiteSubmissionEmailRecipientTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailRecipientAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionResourceAliasedData = {
-    email_metadata?: SiteSubmissionEmailMetadataTile | null;
-    email_attachment?: Array<SiteSubmissionEmailAttachmentTile> | null;
-    submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTile | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesAliasedData = {
-    /**
-     * Archaeology Branch internal notes relating to the submission as a whole.
-     */
-    submission_internal_notes?: StringAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteVisitAdditionalSiteTypologyAliasedData = {
@@ -9881,6 +9881,135 @@ export type DraftRecordWritable = {
     updated?: string;
 };
 
+export type EmailSubmissionWritable = {
+    resourceinstanceid?: string | null;
+    aliased_data?: EmailSubmissionResourceAliasedDataWritable;
+    graph?: string | null;
+};
+
+export type EmailSubmissionEmailAttachmentAliasedDataWritable = {
+    email_attachment?: FileListAliasedNodeDataWritable | null;
+    is_site_update_form?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    extracted_data?: NonLocalizedStringAliasedNodeDataWritable | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_permit?: ResourceInstanceAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailAttachmentTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailAttachmentAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailMetadataAliasedDataWritable = {
+    email_recipient?: Array<EmailSubmissionEmailRecipientTileWritable> | null;
+    email_sender?: NonLocalizedStringAliasedNodeDataWritable | null;
+    /**
+     * Enter date
+     */
+    email_date?: DateAliasedNodeDataWritable | null;
+    email_subject?: NonLocalizedStringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailMetadataTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailMetadataAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailRecipientAliasedDataWritable = {
+    email_recipient?: NonLocalizedStringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailRecipientTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailRecipientAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionResourceAliasedDataWritable = {
+    email_metadata?: EmailSubmissionEmailMetadataTileWritable | null;
+    email_attachment?: Array<EmailSubmissionEmailAttachmentTileWritable> | null;
+    submission_internal_notes?: EmailSubmissionSubmissionInternalNotesTileWritable | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesAliasedDataWritable = {
+    /**
+     * Archaeology Branch internal notes relating to the submission as a whole.
+     */
+    submission_internal_notes?: StringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionSubmissionInternalNotesAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
 export type FileListAliasedNodeDataWritable = {
     node_value: Array<{
         name?: string;
@@ -11568,6 +11697,13 @@ export type PaginatedDocumentSubmissionListWritable = {
     results: Array<DocumentSubmissionWritable>;
 };
 
+export type PaginatedEmailSubmissionListWritable = {
+    count: number;
+    next?: string | null;
+    previous?: string | null;
+    results: Array<EmailSubmissionWritable>;
+};
+
 export type PaginatedHcaPermitApplicationListWritable = {
     count: number;
     next?: string | null;
@@ -11643,13 +11779,6 @@ export type PaginatedRepositoryListWritable = {
     next?: string | null;
     previous?: string | null;
     results: Array<RepositoryWritable>;
-};
-
-export type PaginatedSiteSubmissionListWritable = {
-    count: number;
-    next?: string | null;
-    previous?: string | null;
-    results: Array<SiteSubmissionWritable>;
 };
 
 export type PaginatedSiteVisitListWritable = {
@@ -12939,139 +13068,10 @@ export type ResourceInstanceListAliasedNodeDataRequiredWritable = {
     }> | null;
 };
 
-export type SiteSubmissionWritable = {
-    resourceinstanceid?: string | null;
-    aliased_data?: SiteSubmissionResourceAliasedDataWritable;
-    graph?: string | null;
-};
-
 export type SiteVisitWritable = {
     resourceinstanceid?: string | null;
     aliased_data?: SiteVisitResourceAliasedDataWritable;
     graph?: string | null;
-};
-
-export type SiteSubmissionEmailAttachmentAliasedDataWritable = {
-    email_attachment?: FileListAliasedNodeDataWritable | null;
-    is_site_update_form?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    extracted_data?: NonLocalizedStringAliasedNodeDataWritable | null;
-    associated_arch_site?: ResourceInstanceAliasedNodeDataWritable | null;
-    associated_site_visit_n1?: ResourceInstanceAliasedNodeDataWritable | null;
-    associated_permit?: ResourceInstanceAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionEmailAttachmentTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailAttachmentAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionEmailMetadataAliasedDataWritable = {
-    email_recipient?: Array<SiteSubmissionEmailRecipientTileWritable> | null;
-    email_sender?: NonLocalizedStringAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    email_date?: DateAliasedNodeDataWritable | null;
-    email_subject?: NonLocalizedStringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionEmailMetadataTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailMetadataAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionEmailRecipientAliasedDataWritable = {
-    email_recipient?: NonLocalizedStringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionEmailRecipientTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionEmailRecipientAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionResourceAliasedDataWritable = {
-    email_metadata?: SiteSubmissionEmailMetadataTileWritable | null;
-    email_attachment?: Array<SiteSubmissionEmailAttachmentTileWritable> | null;
-    submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTileWritable | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesAliasedDataWritable = {
-    /**
-     * Archaeology Branch internal notes relating to the submission as a whole.
-     */
-    submission_internal_notes?: StringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteVisitAdditionalSiteTypologyAliasedDataWritable = {
@@ -14596,6 +14596,45 @@ export type ApiDocumentSubmissionRetrieveResponses = {
 export type ApiDocumentSubmissionRetrieveResponse =
     ApiDocumentSubmissionRetrieveResponses[keyof ApiDocumentSubmissionRetrieveResponses];
 
+export type ApiEmailSubmissionListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Number of results to return per page.
+         */
+        limit?: number;
+        /**
+         * The initial index from which to return the results.
+         */
+        offset?: number;
+    };
+    url: '/bcap/api/email_submission';
+};
+
+export type ApiEmailSubmissionListResponses = {
+    200: PaginatedEmailSubmissionList;
+};
+
+export type ApiEmailSubmissionListResponse =
+    ApiEmailSubmissionListResponses[keyof ApiEmailSubmissionListResponses];
+
+export type ApiEmailSubmissionRetrieveData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/bcap/api/email_submission/{id}/';
+};
+
+export type ApiEmailSubmissionRetrieveResponses = {
+    200: EmailSubmission;
+};
+
+export type ApiEmailSubmissionRetrieveResponse =
+    ApiEmailSubmissionRetrieveResponses[keyof ApiEmailSubmissionRetrieveResponses];
+
 export type ApiHcaPermitListData = {
     body?: never;
     path?: never;
@@ -15310,45 +15349,6 @@ export type ApiRepositoryRetrieveResponses = {
 
 export type ApiRepositoryRetrieveResponse =
     ApiRepositoryRetrieveResponses[keyof ApiRepositoryRetrieveResponses];
-
-export type ApiSiteSubmissionListData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Number of results to return per page.
-         */
-        limit?: number;
-        /**
-         * The initial index from which to return the results.
-         */
-        offset?: number;
-    };
-    url: '/bcap/api/site_submission';
-};
-
-export type ApiSiteSubmissionListResponses = {
-    200: PaginatedSiteSubmissionList;
-};
-
-export type ApiSiteSubmissionListResponse =
-    ApiSiteSubmissionListResponses[keyof ApiSiteSubmissionListResponses];
-
-export type ApiSiteSubmissionRetrieveData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/bcap/api/site_submission/{id}/';
-};
-
-export type ApiSiteSubmissionRetrieveResponses = {
-    200: SiteSubmission;
-};
-
-export type ApiSiteSubmissionRetrieveResponse =
-    ApiSiteSubmissionRetrieveResponses[keyof ApiSiteSubmissionRetrieveResponses];
 
 export type ApiSiteVisitListData = {
     body?: never;

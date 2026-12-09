@@ -29,7 +29,7 @@ details = {
 
 class BCAPSiteSubmissionDescriptors(BCPrimaryDescriptorsFunction):
     # For Name part of descriptor
-    _graph_slug = GraphSlugs.SITE_SUBMISSION
+    _graph_slug = GraphSlugs.EMAIL_SUBMISSION
     _graph_lookup = None
 
     _name_nodes = [aliases.EMAIL_SENDER, aliases.EMAIL_DATE]

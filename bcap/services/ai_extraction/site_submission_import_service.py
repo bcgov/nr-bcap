@@ -182,7 +182,7 @@ class AIExtractionImportService:
     ):
         """Build, save, and return the PK of one new site submission resource."""
         builder = self._builder
-        resource = builder.new_resource(GraphSlugs.SITE_SUBMISSION)
+        resource = builder.new_resource(GraphSlugs.EMAIL_SUBMISSION)
 
         # email_metadata tile (cardinality=1): sender, date, subject
         meta_tile = builder.append_blank_tile_for_group(
@@ -335,7 +335,7 @@ class AIExtractionImportService:
             logger.exception("Failed to save FileModel for S3 key %r", key)
             raise
         attachment_node_id, _ = _node_ids(
-            GraphSlugs.SITE_SUBMISSION, aliases.EMAIL_ATTACHMENT
+            GraphSlugs.EMAIL_SUBMISSION, aliases.EMAIL_ATTACHMENT
         )
         _empty_i18n = {"en": {"value": "", "direction": "ltr"}}
         file_entry = {

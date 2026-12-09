@@ -46,6 +46,13 @@ from .document_submission import (
     DocumentSubmissionView,
 )
 
+from .email_submission import (
+    EmailSubmissionSerializer,
+    EmailSubmissionViewMixin,
+    EmailSubmissionListView,
+    EmailSubmissionView,
+)
+
 from .hca_permit import (
     HcaPermitSerializer,
     HcaPermitViewMixin,
@@ -123,13 +130,6 @@ from .repository import (
     RepositoryView,
 )
 
-from .site_submission import (
-    SiteSubmissionSerializer,
-    SiteSubmissionViewMixin,
-    SiteSubmissionListView,
-    SiteSubmissionView,
-)
-
 from .site_visit import (
     SiteVisitSerializer,
     SiteVisitViewMixin,
@@ -162,6 +162,10 @@ __all__ = [
     "DocumentSubmissionViewMixin",
     "DocumentView",
     "DocumentViewMixin",
+    "EmailSubmissionListView",
+    "EmailSubmissionSerializer",
+    "EmailSubmissionView",
+    "EmailSubmissionViewMixin",
     "HcaPermitApplicationListView",
     "HcaPermitApplicationSerializer",
     "HcaPermitApplicationView",
@@ -206,10 +210,6 @@ __all__ = [
     "RepositorySerializer",
     "RepositoryView",
     "RepositoryViewMixin",
-    "SiteSubmissionListView",
-    "SiteSubmissionSerializer",
-    "SiteSubmissionView",
-    "SiteSubmissionViewMixin",
     "SiteVisitListView",
     "SiteVisitSerializer",
     "SiteVisitView",

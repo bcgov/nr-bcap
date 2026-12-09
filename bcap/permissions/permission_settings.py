@@ -53,7 +53,7 @@ PERMISSION_DEFAULTS = {
     GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF),
     GraphIds.DOCUMENT: grants(STAFF),
     GraphIds.SITE_VISIT: grants(STAFF),
-    GraphIds.SITE_SUBMISSION: grants(STAFF),
+    GraphIds.EMAIL_SUBMISSION: grants(STAFF),
     GraphIds.LEGISLATIVE_ACT: grants(STAFF),
     GraphIds.LOCAL_GOVERNMENT: grants(STAFF),
     GraphIds.PROJECT_ENGAGEMENT: grants(STAFF),
