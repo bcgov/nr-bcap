@@ -18,7 +18,6 @@ class AbstractAliases:
 
 
 class GraphSlugs:
-    ALTERATION = "alteration"
     ARCHAEOLOGICAL_SITE = "archaeological_site"
     BCAP_MESSAGE = "bcap_message"
     BCAP_SERVICE_REQUEST = "bcap_service_request"
@@ -29,8 +28,6 @@ class GraphSlugs:
     HCA_PERMIT_APPLICATION = "hca_permit_application"
     HRIA_DISCONTINUED_DATA = "hria_discontinued_data"
     INFORMATION_REQUEST = "information_request"
-    INSPECTION = "inspection"
-    INVESTIGATION = "investigation"
     LEGISLATIVE_ACT = "legislative_act"
     LOCAL_GOVERNMENT = "local_government"
     NOTICE_OF_PROJECT_INTENT = "notice_of_project_intent"
@@ -45,7 +42,6 @@ class GraphSlugs:
 
 
 class GraphIds:
-    ALTERATION = "b2901f47-bdfc-47bb-b212-3132b96efb0a"
     ARCHAEOLOGICAL_SITE = "cef9c510-e3e6-4057-ac08-89ad926180b4"
     BCAP_MESSAGE = "fef4e675-e4c8-4bea-9e8a-cb30c3978bef"
     BCAP_SERVICE_REQUEST = "1bdd68a1-feb6-475b-9811-4185f16cb627"
@@ -56,8 +52,6 @@ class GraphIds:
     HCA_PERMIT_APPLICATION = "690c69c7-ccdd-444c-be88-286d72c0fc7b"
     HRIA_DISCONTINUED_DATA = "19806d98-8200-45b4-9f5d-9f07d9a9aaa1"
     INFORMATION_REQUEST = "d4f514eb-bdc6-4f68-9c27-92883e1d4e7d"
-    INSPECTION = "87968032-6faa-481b-a47c-30f9747acd52"
-    INVESTIGATION = "febca6ba-2a51-494f-9809-c54e2dd42fc3"
     LEGISLATIVE_ACT = "52dd40f2-1dee-45d2-b72c-234c8cbb5418"
     LOCAL_GOVERNMENT = "aacf8bb6-3f6e-46d9-a551-b0749d7efffc"
     NOTICE_OF_PROJECT_INTENT = "6ca13de7-f5b3-4e38-a947-64eaf2a04b65"

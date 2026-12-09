@@ -340,7 +340,7 @@ class BcapMessageApiTests(AuthTestHelper, TestCase):
 
     def test_create_against_a_draft_resource_context(self):
         draft = WorkflowDraftService().create(
-            request_as(self.user), "investigation", {}
+            request_as(self.user), "document_submission", {}
         )
         payload = self._message_payload(str(draft.pk))
         self.idir_login_simulate(self.user)

@@ -6,7 +6,6 @@ from itertools import chain
 
 from arches_querysets.models import ResourceTileTree
 
-from bcap.permissions.groups import is_internal_user
 from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.services.process_requirement.process_requirement_service import (
     ProcessRequirementService,
@@ -26,16 +25,12 @@ class PermitApplicationService:
 
     @staticmethod
     def base_query(user, resource_ids=None):
-        """Every filing for branch staff; for everyone else the ones they filed
-        themselves or their company filed."""
-        queryset = ResourceTileTree.get_tiles(
+        """Every permit application filing; permit applications are staff-only."""
+        return ResourceTileTree.get_tiles(
             GraphSlugs.PERMIT_APPLICATION,
             resource_ids=resource_ids,
             as_representation=True,
         ).select_related("graph", "resource_instance_lifecycle_state")
-        if is_internal_user(user):
-            return queryset
-        return queryset.filter(ApplicantAccess.own_or_company_permits(user))
 
     def __init__(self, request=None, requirement_service=None):
         # The request rides along so requirement saves name the acting user in

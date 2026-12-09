@@ -1,6 +1,6 @@
-"""What an external applicant may reach: their own permit application, the
-requirements attached to it, and a requirement's submission host, but nothing
-hanging off someone else's permit. Ministry staff pass on their route gate."""
+"""What an external applicant may reach: a service request their company filed,
+the requirements attached to it, and a requirement's submission host, but nothing
+hanging off someone else's service request. Ministry staff pass on their route gate."""
 
 from django.test import TestCase
 
@@ -14,7 +14,6 @@ from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
 from tests.permit_fixtures import (
     RequirementRow,
-    build_permit,
     build_service_request,
     make_requirement,
 )
@@ -38,60 +37,58 @@ class ResourceAccessTests(TestCase):
         cls.outsider = make_user("outsider")
         cls.staff = make_user("staff", internal=True)
 
-        # permit -> requirement -> submission host, the chain an applicant's
-        # module screen walks.
-        cls.host = builder.make_resource(GraphSlugs.INVESTIGATION)
+        # service request -> requirement -> submission host, the chain an
+        # applicant's module screen walks.
+        cls.host = builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
         cls.requirement = make_requirement(builder, "Referral")
         builder.link(str(cls.requirement.pk), submission=cls.host)
-        cls.permit = build_permit(
-            builder, "Acme App", [RequirementRow(cls.requirement)], organization=acme
+        cls.sr = build_service_request(
+            builder, "Acme SR", [RequirementRow(cls.requirement)], organization=acme
         )
-        cls.own_permit = build_permit(builder, "Unstamped App")
-        # Filed under a company the applicant is not in: creating it does not
-        # keep it, since a stamped filing belongs to whoever paid for it.
-        cls.former_permit = build_permit(
+        cls.own_sr = build_service_request(builder, "Unstamped SR")
+        # Filed under a company the applicant is not in.
+        cls.former_sr = build_service_request(
             builder,
-            "Former Corp App",
+            "Former Corp SR",
             organization=make_contributor(builder, "Former Corp"),
         )
-        cls.other_permit = build_permit(builder, "Someone Else's")
+        cls.other_sr = build_service_request(builder, "Someone Else's")
         # A graph no applicant is granted, on a resource one created anyway.
         cls.own_site = builder.make_resource(GraphSlugs.ARCHAEOLOGICAL_SITE)
-        for permit, owner in (
-            (cls.permit, cls.applicant),
-            (cls.own_permit, cls.applicant),
-            (cls.former_permit, cls.applicant),
-            (cls.other_permit, cls.outsider),
+        for resource, owner in (
+            (cls.sr, cls.applicant),
+            (cls.own_sr, cls.applicant),
+            (cls.former_sr, cls.applicant),
+            (cls.other_sr, cls.outsider),
             (cls.own_site, cls.applicant),
         ):
-            ResourceInstance.objects.filter(pk=permit.pk).update(principaluser=owner)
+            ResourceInstance.objects.filter(pk=resource.pk).update(principaluser=owner)
 
     def test_reaches(self):
         for name, user, resource in (
-            ("their organizations permit", self.applicant, self.permit),
-            ("a requirement on that permit", self.applicant, self.requirement),
+            ("their organizations service request", self.applicant, self.sr),
+            ("a requirement on that sr", self.applicant, self.requirement),
             ("the requirements submission host", self.applicant, self.host),
             ("a colleague in the owning org", self.colleague, self.requirement),
-            ("a permit filed under no org", self.applicant, self.own_permit),
-            ("a contributor on a permit they see", self.applicant, self.acme),
-            ("internal staff reach anything", self.staff, self.other_permit),
+            ("an sr filed under no org", self.applicant, self.own_sr),
+            ("internal staff reach anything", self.staff, self.other_sr),
         ):
             with self.subTest(name):
                 self.assertTrue(ApplicantAccess.can_view(user, resource.pk))
 
     def test_does_not_reach(self):
         for name, user, resource in (
-            ("an outsider on the permit", self.outsider, self.permit),
+            ("an outsider on the sr", self.outsider, self.sr),
             ("an outsider on its requirement", self.outsider, self.requirement),
             ("an outsider on the submission host", self.outsider, self.host),
-            ("a colleague on an unstamped permit", self.colleague, self.own_permit),
-            ("a filing left at a former company", self.applicant, self.former_permit),
+            ("a colleague on an unstamped sr", self.colleague, self.own_sr),
+            ("a filing left at a former company", self.applicant, self.former_sr),
             # The graph grant is applicant-wide, so without narrowing this is
             # every other company's people and organizations.
             ("an unrelated contributor", self.applicant, self.stranger),
             # Arches permits a resource's creator ahead of any grant, so on a
             # graph applicants are never granted, narrowing is all that denies.
-            ("a site they created off any permit", self.applicant, self.own_site),
+            ("a site they created off any sr", self.applicant, self.own_site),
             ("no resource at all", self.applicant, None),
         ):
             with self.subTest(name):

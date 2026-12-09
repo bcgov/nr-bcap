@@ -245,7 +245,7 @@ class ProcessRequirementViewTests(AuthTestHelper, TestCase):
         response = self.client.get(
             reverse(
                 "seed_process_requirements",
-                kwargs={"pk": self.permit_id, "permit_type": "inspection"},
+                kwargs={"pk": self.permit_id, "permit_type": "document_submission"},
             )
         )
         self.assertEqual(response.status_code, 403)
@@ -259,7 +259,7 @@ class ProcessRequirementViewTests(AuthTestHelper, TestCase):
         response = self.client.post(
             reverse(
                 "seed_process_requirements",
-                kwargs={"pk": self.permit_id, "permit_type": "inspection"},
+                kwargs={"pk": self.permit_id, "permit_type": "document_submission"},
             ),
             data=json.dumps({ALIASED_DATA: {}}),
             content_type="application/json",

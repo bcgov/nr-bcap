@@ -8,8 +8,6 @@ same graph would collide as duplicate schema components.
 
 from drf_spectacular.utils import PolymorphicProxySerializer
 
-from arches_zod_validation.views.mixins import AppResourceSerializer
-
 from bcap.schema import resource_aliased_data_component
 from bcap.util.bcap_aliases import GraphSlugs
 from bcap.views.generated.document_submission import DocumentSubmissionSerializer
@@ -21,30 +19,9 @@ from bcap.views.generated.permit_application import PermitApplicationSerializer
 from bcap.views.generated.site_visit import SiteVisitSerializer
 
 
-# Graphs whose verbs are [] in generate.json have no generated route, so no
-# generated serializer either; declare theirs here. The rest reuse the
-# generated one.
-class InvestigationSerializer(AppResourceSerializer):
-    class Meta(AppResourceSerializer.Meta):
-        graph_slug = GraphSlugs.INVESTIGATION
-
-
-class AlterationSerializer(AppResourceSerializer):
-    class Meta(AppResourceSerializer.Meta):
-        graph_slug = GraphSlugs.ALTERATION
-
-
-class InspectionSerializer(AppResourceSerializer):
-    class Meta(AppResourceSerializer.Meta):
-        graph_slug = GraphSlugs.INSPECTION
-
-
 GRAPH_SERIALIZERS = {
-    GraphSlugs.ALTERATION: AlterationSerializer,
     GraphSlugs.DOCUMENT_SUBMISSION: DocumentSubmissionSerializer,
     GraphSlugs.INFORMATION_REQUEST: InformationRequestSerializer,
-    GraphSlugs.INSPECTION: InspectionSerializer,
-    GraphSlugs.INVESTIGATION: InvestigationSerializer,
     GraphSlugs.NOTICE_OF_PROJECT_INTENT: NoticeOfProjectIntentSerializer,
     GraphSlugs.PERMIT_APPLICATION: PermitApplicationSerializer,
     GraphSlugs.SITE_VISIT: SiteVisitSerializer,

@@ -63,7 +63,10 @@ describe('Permit API', () => {
         it('fetches every graph in one call', async () => {
             const drafts = [
                 { id: 'permit-1', graph_slug: GraphSlug.PermitApplication },
-                { id: 'investigation-1', graph_slug: GraphSlug.Investigation },
+                {
+                    id: 'document-1',
+                    graph_slug: GraphSlug.DocumentSubmission,
+                },
             ];
             apiFetchJson.mockResolvedValue(drafts);
 
@@ -97,10 +100,10 @@ describe('Permit API', () => {
             const draft = { id: 'draft-1', data: {} };
             apiFetchJson.mockResolvedValue(draft);
 
-            const result = await fetchDraft('investigation', 'draft-1');
+            const result = await fetchDraft('document_submission', 'draft-1');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-1',
+                '/bcap/api/workflow_draft/document_submission/draft-1',
             );
             expect(result).toEqual(draft);
         });
@@ -111,10 +114,10 @@ describe('Permit API', () => {
             const draft = { id: 'draft-new', data: {} };
             apiFetchJson.mockResolvedValue(draft);
 
-            const result = await createDraft('investigation');
+            const result = await createDraft('document_submission');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation',
+                '/bcap/api/workflow_draft/document_submission',
                 {
                     method: 'POST',
                     body: { data: {} },
@@ -126,10 +129,10 @@ describe('Permit API', () => {
         it('sends the parent resource id alongside the blob when given', async () => {
             apiFetchJson.mockResolvedValue({ id: 'draft-new', data: {} });
 
-            await createDraft('investigation', 'permit-1');
+            await createDraft('document_submission', 'permit-1');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation',
+                '/bcap/api/workflow_draft/document_submission',
                 {
                     method: 'POST',
                     body: { data: {}, parent_resource_id: 'permit-1' },
@@ -306,10 +309,10 @@ describe('Permit API', () => {
         it('DELETEs the draft for its graph', async () => {
             apiFetch.mockResolvedValue(okResponse(undefined));
 
-            await deleteDraft('investigation', 'draft-9');
+            await deleteDraft('document_submission', 'draft-9');
 
             expect(apiFetch).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-9',
+                '/bcap/api/workflow_draft/document_submission/draft-9',
                 { method: 'DELETE' },
             );
         });
@@ -324,19 +327,19 @@ describe('Permit API', () => {
             const result = await submitModule(
                 'permit-1',
                 'draft-7',
-                GraphSlug.Investigation,
+                GraphSlug.DocumentSubmission,
                 { a: 1 } as never,
             );
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/permit_application/permit-1/process_requirement/investigation',
+                '/bcap/api/permit_application/permit-1/process_requirement/document_submission',
                 {
                     method: 'POST',
                     body: { aliased_data: { a: 1 } },
                 },
             );
             expect(apiFetch).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-7',
+                '/bcap/api/workflow_draft/document_submission/draft-7',
                 { method: 'DELETE' },
             );
             expect(result).toEqual(finalResource);
@@ -345,7 +348,7 @@ describe('Permit API', () => {
         it('skips the draft delete for a staff quick-add (no draft id)', async () => {
             apiFetchJson.mockResolvedValue({ resourceinstanceid: 'inv-1' });
 
-            await submitModule('permit-1', undefined, GraphSlug.Investigation, {
+            await submitModule('permit-1', undefined, GraphSlug.DocumentSubmission, {
                 a: 1,
             } as never);
 
@@ -354,17 +357,17 @@ describe('Permit API', () => {
         });
 
         it('re-throws when the POST fails, for the page to report inline', async () => {
-            const failure = new Error('POST investigation failed');
+            const failure = new Error('POST document_submission failed');
             apiFetchJson.mockRejectedValue(failure);
 
             await expect(
                 submitModule(
                     'permit-1',
                     'draft-7',
-                    GraphSlug.Investigation,
+                    GraphSlug.DocumentSubmission,
                     {} as never,
                 ),
-            ).rejects.toThrow('POST investigation failed');
+            ).rejects.toThrow('POST document_submission failed');
             // The draft is only deleted once the module has landed.
             expect(apiFetch).not.toHaveBeenCalled();
         });

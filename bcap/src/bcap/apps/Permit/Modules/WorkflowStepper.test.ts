@@ -43,8 +43,8 @@ const steps = [
 const mountStepper = () =>
     shallowMount(WorkflowStepper, {
         props: {
-            graphSlug: GraphSlug.Investigation,
-            title: 'Submit Investigation',
+            graphSlug: GraphSlug.DocumentSubmission,
+            title: 'Submit Document Submission',
             steps,
         },
     });
@@ -78,7 +78,7 @@ describe('WorkflowStepper.vue', () => {
         await flushPromises();
 
         expect(fetchDraft).toHaveBeenCalledWith(
-            GraphSlug.Investigation,
+            GraphSlug.DocumentSubmission,
             'draft-7',
         );
         expect(useDraftStore().draftId).toBe('draft-7');
@@ -117,7 +117,7 @@ describe('WorkflowStepper.vue', () => {
         expect(submitModule).toHaveBeenCalledWith(
             'permit-1',
             'draft-7',
-            GraphSlug.Investigation,
+            GraphSlug.DocumentSubmission,
             { x: 1 },
         );
         expect(vm.state.finalizedResourceData).toEqual({

@@ -98,15 +98,15 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
 
     @classmethod
     def _build_permit_with_investigation(cls):
-        """A permit with an investigation module attached, the way the
+        """A permit with a document_submission module attached, the way the
         module-host submission does. Never submitted, so it doubles as the
         draft for tests that just need an unsubmitted permit to read."""
         pk = cls._create_permit(cls._logged_in_client())
-        host = ProcessRequirementBuilder().make_resource(GraphSlugs.INVESTIGATION)
+        host = ProcessRequirementBuilder().make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
         service = ProcessRequirementService(
             request_as(get_user_model().objects.get(username="admin"))
         )
-        return pk, host, service.attach_requirements(pk, "investigation", host)
+        return pk, host, service.attach_requirements(pk, "document_submission", host)
 
     @classmethod
     def _logged_in_client(cls):
@@ -575,7 +575,7 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
 
         admin_user = get_user_model().objects.get(username="admin")
         service = ProcessRequirementService(request_as(admin_user))
-        hosts = service.permit_module_tiles(pk, "investigation", admin_user)
+        hosts = service.permit_module_tiles(pk, "document_submission", admin_user)
         self.assertIn(str(self.investigation_host.pk), [str(h.pk) for h in hosts])
 
         resp = self.client.get(
@@ -605,7 +605,7 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
         self.assertEqual(
             list(
                 service.permit_module_tiles(
-                    self.submitted_pk, "investigation", admin_user
+                    self.submitted_pk, "document_submission", admin_user
                 )
             ),
             [],
