@@ -18,7 +18,6 @@ from bcap.views.generated.notice_of_project_intent import (
 from bcap.views.generated.permit_application import PermitApplicationSerializer
 from bcap.views.generated.site_visit import SiteVisitSerializer
 
-
 GRAPH_SERIALIZERS = {
     GraphSlugs.DOCUMENT_SUBMISSION: DocumentSubmissionSerializer,
     GraphSlugs.INFORMATION_REQUEST: InformationRequestSerializer,
