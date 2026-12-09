@@ -143,10 +143,10 @@ describe('PermitDetails.vue', () => {
         const addBtn = wrapper.find('.add-module-btn');
         await addBtn.trigger('click');
 
-        // menuItems[2] is the Investigation module (an enabled module); Add
-        // navigates to its route with the current permit as the query param.
+        // menuItems[2] is the Document Submission module (an enabled module);
+        // Add navigates to its route with the current permit as the query param.
         expect(mockPush).toHaveBeenCalledWith({
-            name: 'investigationModule',
+            name: 'documentSubmission',
             query: { permitId: 'mock-permit-123' },
         });
     });
