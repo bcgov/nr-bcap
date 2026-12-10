@@ -12,6 +12,7 @@ import {
     editChecklistHref,
     hasSubmission,
     isChecklist,
+    isComplete,
     isDirectEntry,
     withPermitContext,
     type RequirementItem,
@@ -28,6 +29,10 @@ const props = defineProps<{
     assignees?: ContributorSummary[];
     position?: number;
     completeDisabled?: boolean;
+    /** Hide the Edit link on completed workflow steps (prior steps locked by R&C). */
+    editLocked?: boolean;
+    /** Show "Edit Application" action button (R&C row) instead of the Edit link. */
+    editIsApplication?: boolean;
 }>();
 
 const STATUS_MAP: Record<string, { label: string; tone: string }> = {
@@ -45,10 +50,10 @@ const status = computed(() => {
     return STATUS_MAP[s] ?? { label: s || 'Unknown', tone: 'is-unknown' };
 });
 
-const isComplete = (s: string | null) => s === 'Completed' || s === 'Submitted';
-
 const emit = defineEmits<{
     (event: 'toggle'): void;
+    (event: 'edit-application'): void;
+    (event: 'edit'): void;
     (event: 'remove'): void;
     (event: 'view-submission'): void;
     (event: 'assign', contributorId: string | null): void;
@@ -290,16 +295,24 @@ const moreItems = computed(() => [
                         <i class="fa-solid fa-eye"></i>
                         View Section
                     </a>
-                    <a
-                        v-if="!props.isStaff"
+                    <Button
+                        v-if="!props.isStaff && editIsApplication"
+                        type="button"
+                        class="req-action req-primary"
+                        @click="$emit('edit-application')"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Application
+                    </Button>
+                    <Button
+                        v-else-if="!props.isStaff && !editLocked"
+                        type="button"
                         class="req-action req-primary req-enter-submission"
-                        :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                        target="_blank"
-                        rel="noopener"
+                        @click="$emit('edit')"
                     >
                         <i class="fa-solid fa-pen"></i>
                         Edit
-                    </a>
+                    </Button>
                 </template>
                 <a
                     v-else-if="showEnterSubmission"

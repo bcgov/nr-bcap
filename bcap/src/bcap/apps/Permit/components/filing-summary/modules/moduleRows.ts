@@ -54,6 +54,9 @@ export const isChecklist = (type: string): boolean =>
 export const isDirectEntry = (type: string): boolean =>
     type.toLowerCase() === 'direct resource entry';
 
+export const isComplete = (s: string | null): boolean =>
+    s === 'Completed' || s === 'Submitted';
+
 export const checklistHref = (id: string): string =>
     `${arches.urls.plugin('internal-permit-dashboard')}/checklist?id=${id}`;
 

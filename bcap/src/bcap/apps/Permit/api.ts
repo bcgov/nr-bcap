@@ -519,6 +519,49 @@ export const patchProcessRequirement = async (
 // Save a requirement's checklist: its name and the full ordered step list. The
 // backend reconciles creates, edits, deletes, and reorders, so just send the
 // current steps.
+const RC_CERTIFICATION_FIELDS = [
+    'archaeologist_certification_name',
+    'archaeologist_certification_date',
+    'proponent_certification_name',
+    'proponent_certification_date',
+    'proponent_certification_affiliation',
+] as const;
+
+// Clear the name/date/organisation certification fields from the R&C section
+// draft so the applicant must re-certify after editing. The draft session is
+// keyed by the permit id. Silently does nothing when no session exists yet.
+export const clearReferencesCertificationDraft = async (
+    sessionId: string,
+): Promise<void> => {
+    let session;
+    try {
+        session = await fetchWorkflowSession(
+            GraphSlug.HcaPermitApplication,
+            sessionId,
+        );
+    } catch {
+        return;
+    }
+    const draft = session.drafts.find(
+        (d) => d.section === 'references_certification',
+    );
+    if (!draft) return;
+
+    const data = (draft.data || {}) as ArchesDraftData;
+    const rc = data.references_certification as
+        { aliased_data?: Record<string, unknown> } | undefined;
+    if (rc?.aliased_data) {
+        for (const field of RC_CERTIFICATION_FIELDS) {
+            rc.aliased_data[field] = null;
+        }
+    }
+    await saveDraftFieldToBackend(
+        draft.id,
+        GraphSlug.HcaPermitApplication,
+        data,
+    );
+};
+
 export const saveChecklist = async (
     requirementId: string,
     name: string,
