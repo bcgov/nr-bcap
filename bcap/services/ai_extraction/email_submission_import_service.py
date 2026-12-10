@@ -13,8 +13,13 @@ For each extraction the service:
   3. Creates one ``email_attachment`` tile per file (including the ``.eml``).
   4. For site-update-form attachments: stores the extracted JSON and links
      to an Archaeological Site (borden_number), HCA Permit (permit_number),
-     and Site Visit (via permit) when found.
-  5. Attaches each file to its tile post-save to bypass the arches
+     and Site Visit (via permit) when found.  Values from extracted_data take
+     precedence; the attachment-level bordenNumber/permitNumber are used as
+     fallbacks when the extracted fields are absent.
+  5. For non-site-update-form attachments: links to an Archaeological Site and
+     HCA Permit using the attachment-level bordenNumber/permitNumber when
+     present.
+  6. Attaches each file to its tile post-save to bypass the arches
      file-upload pipeline.
 """
 
@@ -253,16 +258,26 @@ class EmailBacklogImportService:
                     continue
                 size = s3_size_by_key.get(key, 0)
 
+                borden_fallback = attachment.get("bordenNumber", "").strip()
+                permit_fallback = attachment.get("permitNumber", "").strip()
+
                 tile_data = {aliases.IS_SITE_UPDATE_FORM: is_update_form}
 
                 if is_update_form:
                     form = form_by_filename.get(filename)
                     if form:
-                        self._populate_form_tile_data(tile_data, form)
+                        self._populate_form_tile_data(
+                            tile_data, form, borden_fallback, permit_fallback
+                        )
                     else:
                         logger.warning(
                             "No form data found for site update attachment %r", filename
                         )
+                        self._populate_links(
+                            tile_data, borden_fallback, permit_fallback
+                        )
+                else:
+                    self._populate_links(tile_data, borden_fallback, permit_fallback)
 
                 at = builder.append_blank_tile_for_group(
                     resource, aliases.EMAIL_ATTACHMENT, tile_data
@@ -311,16 +326,27 @@ class EmailBacklogImportService:
     # Form data helpers
     # ------------------------------------------------------------------
 
-    def _populate_form_tile_data(self, tile_data, form):
-        """Populate extracted_data and cross-graph resource links from a form entry."""
+    def _populate_form_tile_data(
+        self, tile_data, form, borden_fallback="", permit_fallback=""
+    ):
+        """Populate extracted_data and cross-graph resource links from a form entry.
+
+        Values extracted from the form JSON take precedence.  When a value is
+        absent from the extracted data the caller-supplied fallbacks
+        (bordenNumber/permitNumber from the attachmentFileNames entry) are used.
+        """
         form_data = form.get("data", {})
         tile_data[aliases.EXTRACTED_DATA] = json.dumps(form_data, indent=2)
 
         site_id = form_data.get("site_identification", {})
         visit_info = form_data.get("site_visit_information", {})
-        borden_number = site_id.get("borden_number", "").strip()
-        permit_number = visit_info.get("permit_number", "").strip()
+        borden_number = site_id.get("borden_number", "").strip() or borden_fallback
+        permit_number = visit_info.get("permit_number", "").strip() or permit_fallback
 
+        self._populate_links(tile_data, borden_number, permit_number)
+
+    def _populate_links(self, tile_data, borden_number, permit_number):
+        """Populate archaeological site, permit, and site visit links."""
         if borden_number:
             site_pk = self._find_archaeological_site(borden_number)
             if site_pk:
