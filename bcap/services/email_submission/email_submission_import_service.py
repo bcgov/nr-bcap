@@ -12,10 +12,10 @@ For each extraction the service:
   2. Populates ``email_metadata`` (sender, date, subject, recipients).
   3. Creates one ``email_attachment`` tile per file (including the ``.eml``).
   4. For site-update-form attachments: stores the extracted JSON and links
-     to an Archaeological Site (borden_number), HCA Permit (permit_number),
-     and Site Visit (via permit) when found.  Values from extracted_data take
-     precedence; the attachment-level bordenNumber/permitNumber are used as
-     fallbacks when the extracted fields are absent.
+     to an Archaeological Site (borden_number) and HCA Permit (permit_number)
+     when found.  Values from extracted_data take precedence; the
+     attachment-level bordenNumber/permitNumber are used as fallbacks when
+     the extracted fields are absent.
   5. For non-site-update-form attachments: links to an Archaeological Site and
      HCA Permit using the attachment-level bordenNumber/permitNumber when
      present.
@@ -46,7 +46,6 @@ from bcap.util.aliases.email_submission import (
     EmailSubmissionAliases as aliases,
     EmailSubmissionGroupAliases as groups,
 )
-from bcap.util.aliases.site_visit import SiteVisitAliases as site_visit_aliases
 from bcap.util.bcap_aliases import GraphSlugs
 
 logger = logging.getLogger(__name__)
@@ -346,7 +345,7 @@ class EmailBacklogImportService:
         self._populate_links(tile_data, borden_number, permit_number)
 
     def _populate_links(self, tile_data, borden_number, permit_number):
-        """Populate archaeological site, permit, and site visit links."""
+        """Populate archaeological site and permit links."""
         if borden_number:
             site_pk = self._find_archaeological_site(borden_number)
             if site_pk:
@@ -360,11 +359,6 @@ class EmailBacklogImportService:
             permit_pk = self._find_hca_permit(permit_number)
             if permit_pk:
                 tile_data[aliases.ASSOCIATED_PERMIT] = _resource_ref(permit_pk)
-                sv_pk = self._find_site_visit_for_permit(permit_pk)
-                if sv_pk:
-                    tile_data[aliases.ASSOCIATED_SITE_VISIT_N1] = _resource_ref(sv_pk)
-                else:
-                    logger.info("No Site Visit found referencing permit %s", permit_pk)
             else:
                 logger.warning(
                     "HCA Permit not found for permit_number %r", permit_number
@@ -435,17 +429,6 @@ class EmailBacklogImportService:
         tile = TileModel.objects.filter(
             nodegroup_id=ng_id,
             data__contains={node_id: permit_number},
-        ).first()
-        return tile.resourceinstance_id if tile else None
-
-    @staticmethod
-    def _find_site_visit_for_permit(permit_pk):
-        node_id, ng_id = _node_ids(
-            GraphSlugs.SITE_VISIT, site_visit_aliases.ASSOCIATED_PERMIT
-        )
-        tile = TileModel.objects.filter(
-            nodegroup_id=ng_id,
-            data__contains={node_id: [{"resourceId": str(permit_pk)}]},
         ).first()
         return tile.resourceinstance_id if tile else None
 

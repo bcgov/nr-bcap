@@ -124,12 +124,11 @@ class PopulateLinksTests(SimpleTestCase):
     def setUp(self):
         self.svc = _make_service()
 
-    def _run(self, borden="", permit="", site_pk=None, permit_pk=None, sv_pk=None):
+    def _run(self, borden="", permit="", site_pk=None, permit_pk=None):
         tile_data = {}
         with (
             patch.object(self.svc, "_find_archaeological_site", return_value=site_pk),
             patch.object(self.svc, "_find_hca_permit", return_value=permit_pk),
-            patch.object(self.svc, "_find_site_visit_for_permit", return_value=sv_pk),
         ):
             self.svc._populate_links(tile_data, borden, permit)
         return tile_data
@@ -148,13 +147,6 @@ class PopulateLinksTests(SimpleTestCase):
             tile_data[aliases.ASSOCIATED_PERMIT][0]["resourceId"], "permit-pk"
         )
 
-    def test_permit_number_also_sets_site_visit_link(self):
-        tile_data = self._run(permit="2021-0269", permit_pk="permit-pk", sv_pk="sv-pk")
-        self.assertIn(aliases.ASSOCIATED_SITE_VISIT_N1, tile_data)
-        self.assertEqual(
-            tile_data[aliases.ASSOCIATED_SITE_VISIT_N1][0]["resourceId"], "sv-pk"
-        )
-
     def test_arch_site_not_found_does_not_set_link(self):
         tile_data = self._run(borden="HfRn-99", site_pk=None)
         self.assertNotIn(aliases.ASSOCIATED_ARCH_SITE, tile_data)
@@ -168,7 +160,6 @@ class PopulateLinksTests(SimpleTestCase):
         with (
             patch.object(self.svc, "_find_archaeological_site") as mock_site,
             patch.object(self.svc, "_find_hca_permit", return_value=None),
-            patch.object(self.svc, "_find_site_visit_for_permit", return_value=None),
         ):
             self.svc._populate_links(tile_data, "", "")
         mock_site.assert_not_called()
@@ -178,14 +169,9 @@ class PopulateLinksTests(SimpleTestCase):
         with (
             patch.object(self.svc, "_find_archaeological_site", return_value=None),
             patch.object(self.svc, "_find_hca_permit") as mock_permit,
-            patch.object(self.svc, "_find_site_visit_for_permit", return_value=None),
         ):
             self.svc._populate_links(tile_data, "", "")
         mock_permit.assert_not_called()
-
-    def test_no_site_visit_found_does_not_set_sv_link(self):
-        tile_data = self._run(permit="2021-0269", permit_pk="permit-pk", sv_pk=None)
-        self.assertNotIn(aliases.ASSOCIATED_SITE_VISIT_N1, tile_data)
 
 
 # ---------------------------------------------------------------------------

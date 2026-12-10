@@ -1,4 +1,4 @@
-"""Unit tests for the import_email_backlog management command.
+"""Unit tests for the email_backlog management command.
 
 All database, search-engine, and S3 access is mocked, so these tests
 run without a real database or AWS credentials.
@@ -10,17 +10,17 @@ from unittest.mock import MagicMock, patch
 from django.core.management import call_command
 from django.test import SimpleTestCase
 
-_MODULE = "bcap.management.commands.import_email_backlog"
+_MODULE = "bcap.management.commands.email_backlog"
 
 
 # ---------------------------------------------------------------------------
-# --delete flag
+# delete operation
 # ---------------------------------------------------------------------------
 
 
 class DeleteCommandTests(SimpleTestCase):
     def _run_delete(self, resource_pks=()):
-        """Run the command with --delete and return (stdout, qs_mock, se_mock)."""
+        """Run the command with the 'delete' operation and return (stdout, qs_mock, se_mock)."""
         out = StringIO()
         qs = MagicMock()
         qs.values_list.return_value = list(resource_pks)
@@ -31,7 +31,7 @@ class DeleteCommandTests(SimpleTestCase):
             mock_ri.objects.filter.return_value = qs
             mock_se = MagicMock()
             mock_sef.return_value.create.return_value = mock_se
-            call_command("import_email_backlog", "--delete", stdout=out, no_color=True)
+            call_command("email_backlog", "delete", stdout=out, no_color=True)
         return out.getvalue(), qs, mock_se
 
     def test_no_resources_prints_nothing_found_message(self):
@@ -56,7 +56,7 @@ class DeleteCommandTests(SimpleTestCase):
         self.assertIn("2", out)
 
     def test_delete_does_not_start_import(self):
-        """The --delete flag must exit before the import service is invoked."""
+        """The 'delete' operation must exit before the import service is invoked."""
         with (
             patch(f"{_MODULE}.ResourceInstance") as mock_ri,
             patch(f"{_MODULE}.SearchEngineFactory"),
@@ -65,18 +65,18 @@ class DeleteCommandTests(SimpleTestCase):
             qs = MagicMock()
             qs.values_list.return_value = []
             mock_ri.objects.filter.return_value = qs
-            call_command("import_email_backlog", "--delete", stdout=StringIO())
+            call_command("email_backlog", "delete", stdout=StringIO())
         mock_svc_cls.assert_not_called()
 
 
 # ---------------------------------------------------------------------------
-# Normal import path
+# import operation
 # ---------------------------------------------------------------------------
 
 
 class ImportCommandTests(SimpleTestCase):
     def _run_import(self, created=(), folder=None, limit=None):
-        """Run the import command and return (stdout, service_mock, inner_call_command_mock)."""
+        """Run the import operation and return (stdout, service_mock, inner_call_command_mock)."""
         out = StringIO()
         with (
             patch(f"{_MODULE}.EmailBacklogImportService") as mock_svc_cls,
@@ -91,7 +91,7 @@ class ImportCommandTests(SimpleTestCase):
                 kwargs["folder"] = folder
             if limit is not None:
                 kwargs["limit"] = limit
-            call_command("import_email_backlog", **kwargs)
+            call_command("email_backlog", "import", **kwargs)
         return out.getvalue(), mock_svc, mock_cc
 
     def test_no_created_resources_prints_no_new_submissions(self):
@@ -133,3 +133,16 @@ class ImportCommandTests(SimpleTestCase):
         _, mock_svc, _ = self._run_import(created=[])
         _, run_kwargs = mock_svc.run.call_args
         self.assertIsNone(run_kwargs.get("folder"))
+
+    def test_default_operation_runs_import(self):
+        """Calling the command with no operation defaults to 'import'."""
+        out = StringIO()
+        with (
+            patch(f"{_MODULE}.EmailBacklogImportService") as mock_svc_cls,
+            patch(f"{_MODULE}.call_command"),
+        ):
+            mock_svc = MagicMock()
+            mock_svc.run.return_value = []
+            mock_svc_cls.return_value = mock_svc
+            call_command("email_backlog", stdout=out, no_color=True)
+        mock_svc_cls.assert_called_once()

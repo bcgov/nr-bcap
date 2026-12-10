@@ -1,27 +1,24 @@
-"""Management command: import_email_backlog
+"""Management command: email_backlog
 
-Scans the configured S3 bucket under ``test_ai_json/`` for AI-extracted site
-submission data and creates one Email Submission resource per email folder found.
+Manages the email backlog import pipeline — importing AI-extracted site
+submission data from S3, or deleting existing imports for a clean re-run.
 
 Usage::
 
     # Import everything
-    python3 manage.py import_email_backlog
+    python3 manage.py email_backlog import
 
     # Import a single run
-    python3 manage.py import_email_backlog --folder test_ai_json/run_2026-12-09T18-52-45-640Z
+    python3 manage.py email_backlog import --folder test_ai_json/run_2026-12-09T18-52-45-640Z
 
     # Import a single email folder
-    python3 manage.py import_email_backlog --folder test_ai_json/run_2026-12-09T18-52-45-640Z/2026-11-03_151430_katie@landsong.com_...
+    python3 manage.py email_backlog import --folder test_ai_json/run_2026-12-09T18-52-45-640Z/2026-11-03_151430_katie@landsong.com_...
 
-Each run subfolder (``run_<timestamp>/``) may contain one or more email
-subfolders.  Each email folder must contain ``extraction.json`` plus the
-source ``.eml`` and any attachments.  Files other than ``extraction.json``
-are attached to the submission's ``submission_documents`` node.
+    # Limit the number of folders processed (useful for testing)
+    python3 manage.py email_backlog import --limit 5
 
-Pass ``--delete`` to remove all existing Email Submission resources from the
-database without touching any S3 objects, so the import can be re-run from
-scratch during testing.
+    # Delete all existing Email Submission resources (S3 objects are left untouched)
+    python3 manage.py email_backlog delete
 """
 
 from arches.app.models.models import ResourceInstance
@@ -39,18 +36,24 @@ from bcap.util.bcap_aliases import GraphIds, GraphSlugs
 
 class Command(BaseCommand):
     help = (
-        "Import AI-extracted site submission data from S3 and create "
-        "Archaeological Site Submission resources. "
-        "Pass --delete to wipe existing imports without touching S3."
+        "Manage the email backlog import pipeline. "
+        "Use 'import' to create Email Submission resources from S3 data, "
+        "or 'delete' to wipe existing imports without touching S3."
     )
 
     def add_arguments(self, parser):
+        parser.add_argument(
+            "operation",
+            nargs="?",
+            choices=["import", "delete"],
+            help="Operation to perform: 'import' (default) or 'delete'.",
+        )
         parser.add_argument(
             "--limit",
             type=int,
             default=None,
             metavar="N",
-            help="Stop after processing N email folders (useful for testing).",
+            help="Stop after processing N email folders (useful for testing). import only.",
         )
         parser.add_argument(
             "--folder",
@@ -60,24 +63,18 @@ class Command(BaseCommand):
                 "Restrict import to a specific S3 path. "
                 "May be a run folder (e.g. test_ai_json/run_2026-12-09T18-52-45-640Z) "
                 "or a single email folder within a run. "
-                "Omit to scan the full test_ai_json/ tree."
-            ),
-        )
-        parser.add_argument(
-            "--delete",
-            action="store_true",
-            help=(
-                "Delete all existing Archaeological Site Submission resources "
-                "from the database. S3 objects are left untouched. "
-                "Does not run the import."
+                "Omit to scan the full test_ai_json/ tree. import only."
             ),
         )
 
     def handle(self, *args, **options):
-        if options["delete"]:
-            self._delete_all_submissions()
-            return
+        operation = options.get("operation") or "import"
+        if operation == "delete":
+            self.handle_delete(**options)
+        else:
+            self.handle_import(**options)
 
+    def handle_import(self, **options):
         service = EmailBacklogImportService()
         created = service.run(limit=options["limit"], folder=options["folder"])
         if created:
@@ -98,9 +95,9 @@ class Command(BaseCommand):
         else:
             self.stdout.write("No new submissions created.")
 
-    def _delete_all_submissions(self):
-        """Remove every Archaeological Site Submission resource from the
-        database and search index without deleting any S3 objects.
+    def handle_delete(self, **options):
+        """Remove every Email Submission resource from the database and search
+        index without deleting any S3 objects.
 
         Uses a direct QuerySet delete rather than Resource.delete() so that
         Arches's post-delete signal (which would remove the attached S3 files)
@@ -111,7 +108,7 @@ class Command(BaseCommand):
         )
         ids = [str(pk) for pk in submissions.values_list("pk", flat=True)]
         if not ids:
-            self.stdout.write("No Archaeological Site Submission resources found.")
+            self.stdout.write("No Email Submission resources found.")
             return
 
         se = SearchEngineFactory().create()
