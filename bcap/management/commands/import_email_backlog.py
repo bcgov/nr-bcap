@@ -31,7 +31,7 @@ from arches.app.search.search_engine_factory import SearchEngineFactory
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
-from bcap.services.ai_extraction.email_submission_import_service import (
+from bcap.services.email_submission.email_submission_import_service import (
     EmailBacklogImportService,
 )
 from bcap.util.bcap_aliases import GraphIds, GraphSlugs

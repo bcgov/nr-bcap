@@ -454,6 +454,7 @@ dd {
 }
 
 .extracted-data {
+    font-size: 1.2 rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -461,7 +462,6 @@ dd {
 }
 
 .extracted-section-title {
-    font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
