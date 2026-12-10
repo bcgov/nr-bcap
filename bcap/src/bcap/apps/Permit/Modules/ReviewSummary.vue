@@ -97,31 +97,33 @@ const isRow = (field: ReviewField): boolean =>
                     v-else-if="field.type === 'table'"
                     class="full-span"
                 >
-                    <table class="review-table">
-                        <thead>
-                            <tr>
-                                <th
-                                    v-for="col in field.columns"
-                                    :key="col.field"
+                    <div class="table-scroll">
+                        <table class="review-table">
+                            <thead>
+                                <tr>
+                                    <th
+                                        v-for="col in field.columns"
+                                        :key="col.field"
+                                    >
+                                        {{ col.header }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    v-for="(row, ri) in field.rows"
+                                    :key="ri"
                                 >
-                                    {{ col.header }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                v-for="(row, ri) in field.rows"
-                                :key="ri"
-                            >
-                                <td
-                                    v-for="col in field.columns"
-                                    :key="col.field"
-                                >
-                                    {{ row[col.field] }}
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                    <td
+                                        v-for="col in field.columns"
+                                        :key="col.field"
+                                    >
+                                        {{ row[col.field] }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </dd>
                 <dd
                     v-else-if="field.type === 'html'"
@@ -192,6 +194,18 @@ const isRow = (field: ReviewField): boolean =>
 
 .div-grid-cols dt.full-span {
     padding-bottom: 0;
+}
+
+.table-scroll {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+@media print {
+    .table-scroll {
+        max-height: none;
+        overflow: visible;
+    }
 }
 
 .review-table {
