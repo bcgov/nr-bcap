@@ -47,8 +47,12 @@ class InternalDashboardService(BaseDashboardService):
 
     CARD_NODES = [
         SR.PROJECT_NAME,
+        SR.PROJECT_DESCRIPTION,
+        SR.STREET_NUMBER,
+        SR.STREET_NAME,
         SR.SERVICE_REQUEST_ID,
         SR.SERVICE_REQUEST_TYPE,
+        SR.APPLICATION_SUBMISSION_DATE,
         SR.MODULE_ID,
         SR.MODULE_NAME,
         SR.MODULE_ORDER,
@@ -339,8 +343,18 @@ class InternalDashboardService(BaseDashboardService):
         def display(alias):
             return self.node_value(aliased, alias).get("display_value", "") or ""
 
+        street_address = " ".join(
+            part
+            for part in (
+                display(self.SR.STREET_NUMBER),
+                display(self.SR.STREET_NAME),
+            )
+            if part
+        )
+
         return ApplicationCore(
-            project_name=display(self.SR.PROJECT_NAME),
+            project_name=display(self.SR.PROJECT_NAME) or street_address,
+            project_description=display(self.SR.PROJECT_DESCRIPTION),
             application_number=display(self.SR.SERVICE_REQUEST_ID),
             submission_type=display(self.SR.SERVICE_REQUEST_TYPE),
             industrial_sector="",
@@ -412,6 +426,9 @@ class InternalDashboardService(BaseDashboardService):
         tile = requirement.tile
         core = self._application_core(aliased)
 
+        submission_date = self.display_text(
+            self.node_value(aliased, self.SR.APPLICATION_SUBMISSION_DATE)
+        )
         assignee_id = self._resource_id(tile.aliased_data.requirement_ministry_assignee)
         ministry_assignee_name = data.contributor_names.get(assignee_id, "")
         ministry_assignee_change_date = data.assignee_dates.get(str(tile.pk), "")
@@ -420,7 +437,9 @@ class InternalDashboardService(BaseDashboardService):
         return InternalDashboardCard(
             id=str(service_request.pk),
             requirement_name=requirement.name,
+            project_description=core.project_description,
             requirement_due_date=requirement.due_date,
+            submission_date=submission_date,
             project_name=core.project_name,
             application_number=core.application_number,
             submission_type=core.submission_type,

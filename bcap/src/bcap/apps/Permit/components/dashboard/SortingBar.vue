@@ -404,9 +404,8 @@ const activeSortLabel = computed(() => {
     border: 1.5px solid #d1d5db;
     border-radius: 4px;
     padding: 0.35rem 1rem;
-    flex: 1 1 220px;
+    flex: 0 1 280px;
     min-width: 0;
-    max-width: 350px;
     box-sizing: border-box;
 }
 
@@ -421,6 +420,7 @@ const activeSortLabel = computed(() => {
 
 .search-input {
     flex-grow: 1;
+    min-width: 0;
     border: none;
     background: transparent;
     padding: 0.5rem 0;

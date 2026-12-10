@@ -92,7 +92,14 @@ class InternalDashboardCard:
     requirement_due_date: str = described(
         "Process due date of the chosen requirement.", ""
     )
+    submission_date: str = field(
+        default="",
+        metadata={"help_text": "Service request's application submission date."},
+    )
     project_name: str = described("Permit application's project name.", "")
+    project_description: str = described(
+        "Service request's project description.", ""
+    )
     application_number: str = described(
         'Permit application\'s human-readable application reference (e.g. "APP-1"); '
         "not a GUID. The application's GUID is the card's `id`.",
@@ -206,6 +213,9 @@ class ExternalDashboardCard:
         "ISO timestamp of the last save; only drafts carry one.", ""
     )
     project_name: str = described("Permit application's project name.", "")
+    project_description: str = described(
+        "Service request's project description.", ""
+    )
     application_number: str = described(
         "Permit application's human-readable application reference; not a GUID.", ""
     )
@@ -275,6 +285,7 @@ class ApplicationCore:
     off the loaded resource tree."""
 
     project_name: str = ""
+    project_description: str = ""
     application_number: str = ""
     submission_type: str = ""
     industrial_sector: str = ""
