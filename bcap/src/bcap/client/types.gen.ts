@@ -2705,9 +2705,12 @@ export type ExternalDashboardCard = {
      */
     project_name?: string;
     /**
-     * Permit application's human-readable application reference; not a GUID.
+     * Service request's project description.
      */
     project_description?: string;
+    /**
+     * Permit application's human-readable application reference; not a GUID.
+     */
     application_number?: string;
     /**
      * Permit application's filing type (reference label).
@@ -4026,14 +4029,14 @@ export type InternalDashboardCard = {
      * Process due date of the chosen requirement.
      */
     requirement_due_date?: string;
-    /**
-     * Service request's application submission date.
-     */
     submission_date?: string;
     /**
      * Permit application's project name.
      */
     project_name?: string;
+    /**
+     * Service request's project description.
+     */
     project_description?: string;
     /**
      * Permit application's human-readable application reference (e.g. "APP-1"); not a GUID. The application's GUID is the card's `id`.
