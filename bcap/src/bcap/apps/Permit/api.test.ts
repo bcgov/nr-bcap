@@ -19,6 +19,7 @@ import {
     patchThread,
     createBcapMessage,
     getSubmissionModulesUnresolvedCounts,
+    clearReferencesCertificationDraft,
 } from './api';
 import { GraphSlug } from './graphSlug.ts';
 import { ThreadSide } from '@/bcap/types.ts';
@@ -725,6 +726,87 @@ describe('Permit API', () => {
         expect(apiFetch).toHaveBeenCalledWith('/bcap/api/bcap_message/m1', {
             method: 'PATCH',
             body: { resolved: false },
+        });
+    });
+
+    describe('clearReferencesCertificationDraft', () => {
+        const rcDraft = (aliasedData?: Record<string, unknown>) => ({
+            id: 'draft-rc-1',
+            section: 'references_certification',
+            data: {
+                references_certification: {
+                    aliased_data: aliasedData ?? {
+                        archaeologist_certification_name: 'Alice',
+                        archaeologist_certification_date: '2026-01-01',
+                        proponent_certification_name: 'Bob',
+                        proponent_certification_date: '2026-01-02',
+                        proponent_certification_affiliation: 'Acme',
+                    },
+                },
+            },
+        });
+
+        const session = (drafts: object[]) => ({ drafts });
+
+        it('silently returns when the session fetch fails', async () => {
+            apiFetchJson.mockRejectedValue(new Error('403'));
+            await expect(
+                clearReferencesCertificationDraft('session-1'),
+            ).resolves.toBeUndefined();
+            expect(apiFetch).not.toHaveBeenCalled();
+        });
+
+        it('does nothing when no references_certification draft exists', async () => {
+            apiFetchJson.mockResolvedValue(
+                session([
+                    { id: 'draft-other', section: 'site_recording', data: {} },
+                ]),
+            );
+            await clearReferencesCertificationDraft('session-1');
+            expect(apiFetch).not.toHaveBeenCalled();
+        });
+
+        it('nulls out the five certification fields and PATCHes the draft', async () => {
+            apiFetchJson.mockResolvedValue(session([rcDraft()]));
+            apiFetch.mockResolvedValue(okResponse(undefined));
+
+            await clearReferencesCertificationDraft('session-1');
+
+            expect(apiFetchJson).toHaveBeenCalledWith(
+                '/bcap/api/workflow_session/hca_permit_application/session-1',
+            );
+            expect(apiFetch).toHaveBeenCalledOnce();
+            const [url, opts] = apiFetch.mock.calls[0];
+            expect(url).toBe(
+                '/bcap/api/workflow_draft/hca_permit_application/draft-rc-1',
+            );
+            expect(opts.method).toBe('PATCH');
+            const patchedData =
+                opts.body.data.references_certification.aliased_data;
+            expect(patchedData.archaeologist_certification_name).toBeNull();
+            expect(patchedData.archaeologist_certification_date).toBeNull();
+            expect(patchedData.proponent_certification_name).toBeNull();
+            expect(patchedData.proponent_certification_date).toBeNull();
+            expect(patchedData.proponent_certification_affiliation).toBeNull();
+        });
+
+        it('does nothing when the draft has no aliased_data to clear', async () => {
+            apiFetchJson.mockResolvedValue(
+                session([
+                    {
+                        id: 'draft-rc-1',
+                        section: 'references_certification',
+                        data: { references_certification: {} },
+                    },
+                ]),
+            );
+            apiFetch.mockResolvedValue(okResponse(undefined));
+
+            await clearReferencesCertificationDraft('session-1');
+
+            // saveDraftFieldToBackend is still called — there is a draft to PATCH,
+            // the fields just happen to already be absent.
+            expect(apiFetch).toHaveBeenCalledOnce();
         });
     });
 });

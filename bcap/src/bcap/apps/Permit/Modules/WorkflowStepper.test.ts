@@ -6,15 +6,19 @@ import { ApiError } from '@/bcap/api.ts';
 
 // Own the api mocks so assertions read them without a top-level import (which
 // Vite resolves before the mock applies).
-const { submitModule, fetchDraft } = vi.hoisted(() => ({
-    submitModule: vi.fn(),
-    fetchDraft: vi.fn(),
-}));
+const { submitModule, fetchDraft, fetchRequirementDetails } = vi.hoisted(
+    () => ({
+        submitModule: vi.fn(),
+        fetchDraft: vi.fn(),
+        fetchRequirementDetails: vi.fn(),
+    }),
+);
 
 vi.mock('@/bcap/apps/Permit/api.ts', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/bcap/apps/Permit/api.ts')>()),
     submitModule,
     fetchDraft,
+    fetchRequirementDetails,
 }));
 
 // Stub the shared review and nav so the test doesn't transform the real
@@ -29,9 +33,10 @@ vi.mock(
 // The component reads route.query; let each test set it.
 const routeQuery = vi.hoisted(() => ({ value: {} as Record<string, string> }));
 const routerPush = vi.fn();
+const routerReplace = vi.fn();
 vi.mock('vue-router', () => ({
     useRoute: () => ({ query: routeQuery.value }),
-    useRouter: () => ({ push: routerPush }),
+    useRouter: () => ({ push: routerPush, replace: routerReplace }),
 }));
 
 const StubStep = { template: '<div />' };
@@ -63,6 +68,7 @@ describe('WorkflowStepper.vue', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         routeQuery.value = {};
+        sessionStorage.clear();
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
@@ -241,5 +247,101 @@ describe('WorkflowStepper.vue', () => {
         expect(ok).toBe(false);
         expect(submitModule).not.toHaveBeenCalled();
         expect(vm.state.submissionError).toBe('No active draft found.');
+    });
+
+    describe('URL gate (R&C lock)', () => {
+        const rcDetail = (status: string) => ({
+            aliased_data: {
+                sub_requirement_assessment_n1: {
+                    aliased_data: {
+                        process_status: { display_value: status },
+                    },
+                },
+            },
+        });
+
+        it('redirects to view-only when the R&C requirement is Completed', async () => {
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = { permitId: 'permit-1' };
+            fetchRequirementDetails.mockResolvedValue([rcDetail('Completed')]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).toHaveBeenCalledWith(['rc-req-1']);
+            expect(routerReplace).toHaveBeenCalledWith({
+                query: { permitId: 'permit-1', view: '1' },
+            });
+        });
+
+        it('redirects to view-only when the R&C requirement is Submitted', async () => {
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = { permitId: 'permit-1' };
+            fetchRequirementDetails.mockResolvedValue([rcDetail('Submitted')]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).toHaveBeenCalled();
+        });
+
+        it('does not redirect when the R&C requirement is not complete', async () => {
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = { permitId: 'permit-1' };
+            fetchRequirementDetails.mockResolvedValue([rcDetail('Required')]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect when ?view is already present', async () => {
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = { permitId: 'permit-1', view: '1' };
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect when this workflow IS the R&C requirement', async () => {
+            // The R&C workflow itself must not lock itself out.
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+            fetchRequirementDetails.mockResolvedValue([rcDetail('Completed')]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect (fail open) when the server check throws', async () => {
+            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            routeQuery.value = { permitId: 'permit-1' };
+            fetchRequirementDetails.mockRejectedValue(new Error('403'));
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not check when no R&C key exists in sessionStorage', async () => {
+            routeQuery.value = { permitId: 'permit-1' };
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
     });
 });

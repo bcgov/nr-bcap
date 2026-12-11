@@ -527,7 +527,7 @@ const RC_CERTIFICATION_FIELDS = [
     'proponent_certification_affiliation',
 ] as const;
 
-// Clear the name/date/organisation certification fields from the R&C section
+// Clear the name/date/organization certification fields from the R&C section
 // draft so the applicant must re-certify after editing. The draft session is
 // keyed by the permit id. Silently does nothing when no session exists yet.
 export const clearReferencesCertificationDraft = async (
