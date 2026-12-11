@@ -48,7 +48,7 @@ function makeCard(overrides: Record<string, unknown> = {}) {
         requirement_id: 'req-1',
         priority_level: 'High',
         requirement_name: 'Site Visit',
-        requirement_due_date: '2026-07-01',
+        submission_date: '2026-07-01',
         project_name: 'My Project',
         application_number: 'APP-123',
         industrial_sector: 'Mining',
@@ -142,7 +142,7 @@ describe('field mapping (data shows up right)', () => {
         expect(card.props('bodySubtitle1')).toBe('APP-123');
         expect(card.props('bodySubtitle2')).toBe('Mining');
         expect(card.props('capLabel')).toBe('Site Visit');
-        expect(card.props('capDate')).toBe('2026-07-01');
+        expect(card.props('capDate')).toBe('7/1/2026');
         expect(card.props('capPriority')).toBe(true);
         expect(card.props('footerName')).toBe('John Doe');
     });
@@ -421,12 +421,12 @@ describe('sorting', () => {
             makeCard({
                 id: 'late',
                 project_name: 'Late',
-                requirement_due_date: '2026-12-01',
+                submission_date: '2026-12-01',
             }),
             makeCard({
                 id: 'early',
                 project_name: 'Early',
-                requirement_due_date: '2026-01-01',
+                submission_date: '2026-01-01',
             }),
         ]);
         const wrapper = mountDashboard();
@@ -442,12 +442,12 @@ describe('sorting', () => {
             makeCard({
                 id: 'none',
                 project_name: 'NoDate',
-                requirement_due_date: undefined,
+                submission_date: undefined,
             }),
             makeCard({
                 id: 'has',
                 project_name: 'HasDate',
-                requirement_due_date: '2026-01-01',
+                submission_date: '2026-01-01',
             }),
         ]);
         const wrapper = mountDashboard();
@@ -463,12 +463,12 @@ describe('sorting', () => {
             makeCard({
                 id: 'a',
                 project_name: 'First',
-                requirement_due_date: undefined,
+                submission_date: undefined,
             }),
             makeCard({
                 id: 'b',
                 project_name: 'Second',
-                requirement_due_date: undefined,
+                submission_date: undefined,
             }),
         ]);
         const wrapper = mountDashboard();
