@@ -97,9 +97,7 @@ class InternalDashboardCard:
         metadata={"help_text": "Service request's application submission date."},
     )
     project_name: str = described("Permit application's project name.", "")
-    project_description: str = described(
-        "Service request's project description.", ""
-    )
+    project_description: str = described("Service request's project description.", "")
     application_number: str = described(
         'Permit application\'s human-readable application reference (e.g. "APP-1"); '
         "not a GUID. The application's GUID is the card's `id`.",
@@ -213,9 +211,7 @@ class ExternalDashboardCard:
         "ISO timestamp of the last save; only drafts carry one.", ""
     )
     project_name: str = described("Permit application's project name.", "")
-    project_description: str = described(
-        "Service request's project description.", ""
-    )
+    project_description: str = described("Service request's project description.", "")
     application_number: str = described(
         "Permit application's human-readable application reference; not a GUID.", ""
     )
