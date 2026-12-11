@@ -2,6 +2,7 @@ from bcap.util.bcap_aliases import AbstractAliases
 
 
 class BcapServiceRequestAliases(AbstractAliases):
+    ADDITIONAL_RESOURCES = "additional_resources"
     ADDRESS_REMARKS = "address_remarks"
     APPLICATION_ARCHAEOLOGIST = "application_archaeologist"
     APPLICATION_PROPONENT = "application_proponent"

@@ -82,3 +82,42 @@ describe('notifyError', () => {
         );
     });
 });
+
+describe('notifyWarn', () => {
+    let notify: typeof import('./notify');
+
+    beforeEach(async () => {
+        vi.resetModules();
+        notify = await import('./notify');
+    });
+
+    it('does nothing when no toast host has been installed', () => {
+        // Should not throw and should silently no-op.
+        expect(() => notify.notifyWarn('Heads up')).not.toThrow();
+    });
+
+    it('shows with severity warn once a host is installed', () => {
+        const add = vi.fn();
+        notify.installErrorHandling(fakeApp(add));
+        notify.notifyWarn('R&C is complete', 'You cannot edit this section.');
+        expect(add).toHaveBeenCalledWith(
+            expect.objectContaining({
+                severity: 'warn',
+                summary: 'R&C is complete',
+                detail: 'You cannot edit this section.',
+            }),
+        );
+    });
+
+    it('shows without a detail when none is supplied', () => {
+        const add = vi.fn();
+        notify.installErrorHandling(fakeApp(add));
+        notify.notifyWarn('Section locked');
+        expect(add).toHaveBeenCalledWith(
+            expect.objectContaining({
+                severity: 'warn',
+                summary: 'Section locked',
+            }),
+        );
+    });
+});

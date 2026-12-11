@@ -23,7 +23,11 @@ import type {
     DraftPayloadWritable,
     PermitApplication,
 } from '@/bcap/client/types.gen.ts';
-import { submitModule, fetchDraft } from '@/bcap/apps/Permit/api.ts';
+import {
+    submitModule,
+    fetchDraft,
+    fetchRequirementDetails,
+} from '@/bcap/apps/Permit/api.ts';
 import { routeNames } from '@/bcap/apps/Permit/routes.ts';
 import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 import { UserFacingError } from '@/bcap/api.ts';
@@ -65,7 +69,7 @@ const props = withDefaults(
         beforeRender?: () => Promise<void>;
     }>(),
     {
-        submitLabel: 'Create Filing',
+        submitLabel: 'Create Request',
         reviewComponent: Step99_Review,
         submit: undefined,
         viewOnly: false,
@@ -277,6 +281,42 @@ const stepNumberOf = (name: string) =>
 
 onMounted(async () => {
     try {
+        // URL gate: if the filing summary has flagged this permit's R&C as
+        // complete, verify with the server and redirect to view-only so a stale
+        // bookmark or direct URL cannot bypass the editing lock.
+        // The flag is stored in sessionStorage by ProcessModules when the filing
+        // summary loads; absent key means no known lock (fail open).
+        // The R&C workflow itself is exempt (its requirementId === rcReqId).
+        let wasRedirectedToView = false;
+        if (!route.query.view) {
+            const permitId =
+                (route.query.permitId as string | undefined) ??
+                (route.query.permit as string | undefined);
+            const thisReqId = route.query.requirementId as string | undefined;
+            const rcReqId = permitId
+                ? sessionStorage.getItem(`bcap_rc_req_${permitId}`)
+                : null;
+            if (rcReqId && rcReqId !== thisReqId) {
+                try {
+                    const details = await fetchRequirementDetails([rcReqId]);
+                    const freshStatus =
+                        details[0]?.aliased_data?.sub_requirement_assessment_n1
+                            ?.aliased_data?.process_status?.display_value ?? '';
+                    if (
+                        freshStatus === 'Completed' ||
+                        freshStatus === 'Submitted'
+                    ) {
+                        await router.replace({
+                            query: { ...route.query, view: '1' },
+                        });
+                        wasRedirectedToView = true;
+                    }
+                } catch {
+                    // Fail open: if the server check fails, allow edit access.
+                }
+            }
+        }
+
         // Only load an existing draft. A new one isn't created until the first
         // edit (store.ensureDraftId), so an abandoned form leaves no empty draft.
         const targetDraftId = route.query.draftId;
@@ -302,7 +342,7 @@ onMounted(async () => {
         }
         // View-only mode opens directly on the review step so the user can
         // read their submitted answers without being able to re-submit.
-        if (props.viewOnly) {
+        if (props.viewOnly || wasRedirectedToView) {
             resumeStep.value = reviewStepNumber.value;
             lastStep = reviewStepNumber.value;
         }
@@ -344,7 +384,7 @@ onMounted(async () => {
                 class="back-to-permit"
             >
                 <i class="fa-solid fa-chevron-left"></i>
-                Back to Filing Summary
+                Back to Summary
             </RouterLink>
             <component :is="reviewComponent" />
         </div>
@@ -378,7 +418,7 @@ onMounted(async () => {
                         class="back-to-permit"
                     >
                         <i class="fa-solid fa-chevron-left"></i>
-                        Back to Filing Summary
+                        Back to Summary
                     </RouterLink>
                     <header class="bc-step-header">
                         <div>
@@ -491,7 +531,7 @@ onMounted(async () => {
                                 class="back-to-permit mt-4"
                             >
                                 <i class="fa-solid fa-chevron-left"></i>
-                                Back to Filing Summary
+                                Back to Summary
                             </RouterLink>
                         </StepPanel>
                         <div class="bc-step-actions">

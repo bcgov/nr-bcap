@@ -143,21 +143,21 @@ describe('PermitDetails.vue', () => {
         const addBtn = wrapper.find('.add-module-btn');
         await addBtn.trigger('click');
 
-        // menuItems[2] is the Investigation module (an enabled module); Add
-        // navigates to its route with the current permit as the query param.
+        // menuItems[2] is the Document Submission module (an enabled module);
+        // Add navigates to its route with the current permit as the query param.
         expect(mockPush).toHaveBeenCalledWith({
-            name: 'investigationModule',
+            name: 'documentSubmission',
             query: { permitId: 'mock-permit-123' },
         });
     });
 
-    it("fetches this permit's drafts on mount and keeps the investigations", async () => {
+    it("fetches this permit's drafts on mount and keeps only document submissions", async () => {
         vi.mocked(fetchDrafts).mockResolvedValue([
             // The server returns this permit's drafts; the graph is what still
             // has to be picked apart here.
             {
                 id: 'd1',
-                graph_slug: GraphSlug.Investigation,
+                graph_slug: GraphSlug.DocumentSubmission,
                 parent_resource_id: 'mock-permit-123',
                 data: {},
             },
@@ -187,25 +187,12 @@ describe('PermitDetails.vue', () => {
         await flushPromises();
 
         const menuItems = wrapper.findAll('.menu-item');
-        // menuItems[3] is Inspection, a "coming soon" (disabled) module.
-        await menuItems[3].trigger('click');
+        // menuItems[1] is Notice of Project Intent, a "coming soon" (disabled) module.
+        await menuItems[1].trigger('click');
 
-        expect(wrapper.find('.content-title').text()).toBe('Inspection module');
-        const addBtn = wrapper.find('.add-module-btn');
-        expect(addBtn.attributes('disabled')).toBeDefined();
-        expect(addBtn.text()).toContain('Coming soon');
-    });
-
-    it('offers Alteration as a disabled "coming soon" module', async () => {
-        const wrapper = mount(PermitDetails, globalMountOptions);
-        await flushPromises();
-
-        // With no filing type the menu falls back to the permit-application
-        // set, which ends at Alteration.
-        const menuItems = wrapper.findAll('.menu-item');
-        await menuItems[menuItems.length - 2].trigger('click');
-
-        expect(wrapper.find('.content-title').text()).toBe('Alteration module');
+        expect(wrapper.find('.content-title').text()).toBe(
+            'Notice of Project Intent module',
+        );
         const addBtn = wrapper.find('.add-module-btn');
         expect(addBtn.attributes('disabled')).toBeDefined();
         expect(addBtn.text()).toContain('Coming soon');
@@ -243,17 +230,9 @@ describe('PermitDetails.vue', () => {
         vi.mocked(fetchDrafts).mockResolvedValue([
             {
                 id: 'd1',
-                graph_slug: GraphSlug.Investigation,
+                graph_slug: GraphSlug.DocumentSubmission,
                 parent_resource_id: 'mock-permit-123',
-                data: {
-                    investigation_identification: {
-                        aliased_data: {
-                            investigation_identification: {
-                                node_value: { en: { value: 'My Inv' } },
-                            },
-                        },
-                    },
-                },
+                data: {},
             },
         ] as never);
 
@@ -263,7 +242,7 @@ describe('PermitDetails.vue', () => {
         const panels = wrapper.findAll('.draft-panel');
         expect(panels).toHaveLength(1);
         expect(wrapper.find('.draft-modules').text()).toContain(
-            'Investigation - My Inv',
+            'Document Submission Draft',
         );
     });
 
@@ -272,13 +251,13 @@ describe('PermitDetails.vue', () => {
             vi.mocked(fetchDrafts).mockResolvedValue([
                 {
                     id: 'd1',
-                    graph_slug: GraphSlug.Investigation,
+                    graph_slug: GraphSlug.DocumentSubmission,
                     parent_resource_id: 'mock-permit-123',
                     data: {},
                 },
                 {
                     id: 'd2',
-                    graph_slug: GraphSlug.Investigation,
+                    graph_slug: GraphSlug.DocumentSubmission,
                     parent_resource_id: 'mock-permit-123',
                     data: {},
                 },

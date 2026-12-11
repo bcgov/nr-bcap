@@ -12,6 +12,11 @@ import { routeNames } from '@/bcap/apps/Permit/routes.ts';
 import { usePermitHeaderStore } from '@/bcap/stores/permitHeader.ts';
 import { useDragReorder } from '@/bcap/apps/Permit/composables/useDragReorder.ts';
 import { useModuleActions } from '@/bcap/apps/Permit/composables/useModuleActions.ts';
+import {
+    clearReferencesCertificationDraft,
+    fetchRequirementDetails,
+} from '@/bcap/apps/Permit/api.ts';
+import { notifyWarn } from '@/bcap/notify.ts';
 import ReviewSummary, {
     type ReviewField,
 } from '@/bcap/apps/Permit/Modules/ReviewSummary.vue';
@@ -21,6 +26,8 @@ import ModulePanelHeader from '@/bcap/apps/Permit/components/filing-summary/modu
 import RequirementRow from '@/bcap/apps/Permit/components/filing-summary/modules/RequirementRow.vue';
 import InlineError from '@/bcap/components/InlineError.vue';
 import {
+    cacheProcessStatus,
+    isComplete,
     STATUS_ICON,
     type ModuleRow,
     type RequirementItem,
@@ -135,6 +142,119 @@ const onViewSubmission = (
 // All requirements are shown, internal ones included.
 const visibleRequirements = (row: ModuleRow): RequirementItem[] =>
     row.requirements;
+
+const isRAndC = (r: RequirementItem): boolean =>
+    (r.workflowUrl.split('/').at(-1) ?? '') === 'referencesCertification';
+
+const isSubmitPA = (r: RequirementItem): boolean =>
+    r.title === 'Submit Permit Application';
+
+// Flat ordered list of all requirements across all module rows.
+const flatRequirements = computed((): RequirementItem[] =>
+    state.rows.flatMap((row) => row.requirements),
+);
+
+const rcIndex = computed((): number =>
+    flatRequirements.value.findIndex(isRAndC),
+);
+
+const rcRequirement = computed((): RequirementItem | undefined =>
+    rcIndex.value >= 0 ? flatRequirements.value[rcIndex.value] : undefined,
+);
+
+// True once the R&C step itself is marked complete/submitted.
+const rcIsComplete = computed(
+    (): boolean =>
+        !!rcRequirement.value && isComplete(rcRequirement.value.processStatus),
+);
+
+// R&C is unavailable while any prior requirement is not yet complete.
+const isRAndCDisabled = computed((): boolean => {
+    if (rcIndex.value === -1) return false;
+    return flatRequirements.value
+        .slice(0, rcIndex.value)
+        .some((r) => !isComplete(r.processStatus));
+});
+
+// R&C being complete disables further editing of its action link; Submit PA
+// is disabled until R&C is complete.
+const isCompleteDisabled = (requirement: RequirementItem): boolean => {
+    if (isRAndC(requirement)) return isRAndCDisabled.value;
+    if (isSubmitPA(requirement)) return !rcIsComplete.value;
+    return false;
+};
+
+// Prior steps lose their Edit link once R&C is marked complete.
+const editLocked = (requirement: RequirementItem): boolean => {
+    if (!rcIsComplete.value) return false;
+    const idx = flatRequirements.value.indexOf(requirement);
+    return idx >= 0 && idx < rcIndex.value;
+};
+
+// Reset R&C: toggle its status back to in-progress and clear the certification
+// fields from the section draft so the applicant must re-certify.
+const onEditApplication = async (requirement: RequirementItem) => {
+    onToggleRequirement(requirement);
+    await clearReferencesCertificationDraft(props.permitId);
+};
+
+// Persist the R&C requirement ID in sessionStorage so WorkflowStepper can
+// enforce the URL gate without needing the full module list on direct access.
+watch(
+    rcRequirement,
+    (req) => {
+        if (req?.resourceId) {
+            sessionStorage.setItem(
+                `bcap_rc_req_${props.permitId}`,
+                req.resourceId,
+            );
+        }
+    },
+    { immediate: true },
+);
+
+// Click guard for the Edit buttons on prior steps. Fetches fresh R&C status
+// before opening the section: if R&C has since been completed, syncs the page
+// and blocks navigation with a warning.
+const onEditPriorStep = async (requirement: RequirementItem) => {
+    const url = `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${props.permitId}`;
+
+    if (!rcRequirement.value?.resourceId) {
+        window.open(url, '_blank');
+        return;
+    }
+
+    let freshStatus: string | null = rcRequirement.value.processStatus;
+    try {
+        const details = await fetchRequirementDetails([
+            rcRequirement.value.resourceId,
+        ]);
+        const extracted =
+            details[0]?.aliased_data?.sub_requirement_assessment_n1
+                ?.aliased_data?.process_status?.display_value;
+        if (extracted !== undefined) freshStatus = extracted || null;
+    } catch {
+        // Fail open: if the check fails, use the cached status.
+    }
+
+    // Sync the in-memory state if the status has changed.
+    if (freshStatus !== rcRequirement.value.processStatus) {
+        rcRequirement.value.processStatus = freshStatus;
+        if (freshStatus) {
+            cacheProcessStatus(rcRequirement.value.resourceId, freshStatus);
+        }
+    }
+
+    if (isComplete(freshStatus)) {
+        notifyWarn(
+            'Section locked',
+            'References & Certification has been completed. Click "Edit Application" on that row to re-open the application for editing.',
+        );
+        return;
+    }
+
+    window.open(url, '_blank');
+};
 
 const archesResourceId = (row: ModuleRow, index: number): string =>
     row.hostResourceId || (index === 0 ? props.permitId : '');
@@ -279,9 +399,20 @@ const archesResourceId = (row: ModuleRow, index: number): string =>
                                         "
                                         :assignees="state.assignees"
                                         :position="reqIndex + 1"
+                                        :complete-disabled="
+                                            isCompleteDisabled(requirement)
+                                        "
+                                        :edit-locked="editLocked(requirement)"
+                                        :edit-is-application="
+                                            isRAndC(requirement)
+                                        "
                                         @toggle="
                                             onToggleRequirement(requirement)
                                         "
+                                        @edit-application="
+                                            onEditApplication(requirement)
+                                        "
+                                        @edit="onEditPriorStep(requirement)"
                                         @assign="
                                             (contributorId) =>
                                                 onAssignRequirement(

@@ -60,6 +60,8 @@ class ProcessRequirementBuilder(ResourceBuilder):
             template_data.workflow_slug = spec["workflow_slug"]
         if spec.get("graph_slug"):
             template_data.graph_slug = spec["graph_slug"]
+        if spec.get("complete_label"):
+            template_data.complete_label = spec["complete_label"]
         self.append_blank_tile_for_group(
             requirement,
             groups.REQUIREMENT_EXECUTION_DURATION,

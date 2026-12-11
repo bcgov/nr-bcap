@@ -4,11 +4,8 @@ import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 
 import type { AliasedNodeData } from '@/arches_vue_components/types.ts';
 import type {
-    AlterationResourceAliasedDataWritable,
     ApiDashboardInternalRetrieveData,
     DraftRecord,
-    InspectionResourceAliasedDataWritable,
-    InvestigationResourceAliasedDataWritable,
     PermitApplicationResourceAliasedDataWritable,
     ReferenceAliasedNodeDataWritable,
     DocumentSubmissionResourceAliasedDataWritable,
@@ -45,9 +42,6 @@ export type WorkflowDraft =
           GraphSlug.PermitApplication,
           PermitApplicationResourceAliasedDataWritable
       >
-    | Draft<GraphSlug.Investigation, InvestigationResourceAliasedDataWritable>
-    | Draft<GraphSlug.Inspection, InspectionResourceAliasedDataWritable>
-    | Draft<GraphSlug.Alteration, AlterationResourceAliasedDataWritable>
     | Draft<
           GraphSlug.DocumentSubmission,
           DocumentSubmissionResourceAliasedDataWritable

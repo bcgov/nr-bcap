@@ -363,7 +363,7 @@ describe('drafts', () => {
         fetchDraftCards.mockResolvedValue([
             makeDraft({
                 id: 'draft-3',
-                graph_slug: 'investigation',
+                graph_slug: 'document_submission',
                 project_name: '',
                 submission_type: '',
             }),
@@ -371,14 +371,14 @@ describe('drafts', () => {
         const wrapper = await mountDashboard();
 
         const card = wrapper.findComponent(ProjectCard);
-        expect(card.props('bodyTitle')).toBe('Investigation');
+        expect(card.props('bodyTitle')).toBe('Document Submission');
         expect((card.props('body') as string[])[0]).toBe(
-            'Type: Investigation Draft',
+            'Type: Document Submission Draft',
         );
         // The permit it hangs off, so the card says what it belongs to.
         expect(card.props('bodySubtitle1')).toBe('APP-1');
         expect(card.props('route')).toEqual({
-            name: 'investigationModule',
+            name: 'documentSubmission',
             query: { draftId: 'draft-3' },
         });
     });
@@ -387,7 +387,7 @@ describe('drafts', () => {
         fetchDraftCards.mockResolvedValue([
             makeDraft({
                 id: 'draft-4',
-                graph_slug: 'investigation',
+                graph_slug: 'document_submission',
                 permit_application_id: 'permit-1',
                 // Both inherited from the parent permit application.
                 project_name: 'Big Project',
@@ -397,9 +397,9 @@ describe('drafts', () => {
         const wrapper = await mountDashboard();
 
         const card = wrapper.findComponent(ProjectCard);
-        expect(card.props('bodyTitle')).toBe('Investigation');
+        expect(card.props('bodyTitle')).toBe('Document Submission');
         expect((card.props('body') as string[])[0]).toBe(
-            'Type: Investigation Draft',
+            'Type: Document Submission Draft',
         );
         // The permit exists, so the card opens its filing summary with the
         // draft's own section expanded.

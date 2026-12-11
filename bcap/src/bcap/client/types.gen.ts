@@ -32,404 +32,6 @@ export type AddRequirement = {
     name?: string;
 };
 
-export type Alteration = {
-    resourceinstanceid?: string | null;
-    aliased_data?: AlterationResourceAliasedData;
-    readonly graph_has_different_publication: boolean;
-    readonly name: string | null;
-    readonly descriptors: {
-        en?: {
-            name?: string;
-            description?: string;
-            map_popup?: string;
-        };
-    } | null;
-    readonly legacyid: string | null;
-    readonly createdtime: string;
-    graph?: string | null;
-    readonly graph_publication: string | null;
-    readonly resource_instance_lifecycle_state: string;
-    readonly principaluser: number | null;
-};
-
-export type AlterationAlterationIdentificationAliasedData = {
-    /**
-     * Enter text
-     */
-    alteration_identification: StringAliasedNodeData | null;
-};
-
-export type AlterationAlterationIdentificationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationAlterationIdentificationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationMaterialCollectionAliasedData = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeData | null;
-};
-
-export type AlterationMaterialCollectionTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationMaterialCollectionAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationMethodologyAliasedData = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeData | null;
-    has_pre_field_research?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeData | null;
-    has_winter_assessments?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeData | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeData | null;
-    has_subsurface_testing?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeData | null;
-    has_arch_potential?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeData | null;
-    has_survey_coverage?: BooleanAliasedNodeData | null;
-};
-
-export type AlterationMethodologyTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationMethodologyAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationRecordingsAliasedData = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeData | null;
-    has_cmt_survey?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeData | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeData | null;
-    has_wet_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeData | null;
-    has_historical_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeData | null;
-    has_site_flagging?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeData | null;
-};
-
-export type AlterationRecordingsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationRecordingsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationResourceAliasedData = {
-    alteration_identification?: AlterationAlterationIdentificationTile | null;
-    section_1_overview?: AlterationSection1OverviewTile | null;
-    section_2_personnel?: AlterationSection2PersonnelTile | null;
-    methodology?: AlterationMethodologyTile | null;
-    recordings?: AlterationRecordingsTile | null;
-    material_collection?: AlterationMaterialCollectionTile | null;
-    section_6_ancestral_remains?: AlterationSection6AncestralRemainsTile | null;
-    section_7_repository_and_curation?: AlterationSection7RepositoryAndCurationTile | null;
-};
-
-export type AlterationSection1OverviewAliasedData = {
-    arch_workplans_and_schedule_a?: FileListAliasedNodeData | null;
-    are_chance_finds_expected?: BooleanAliasedNodeData | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeData | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeData | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeData | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeData | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeData | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeData | null;
-};
-
-export type AlterationSection1OverviewTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection1OverviewAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection2PersonnelAliasedData = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeData | null;
-    field_directors?: ResourceInstanceListAliasedNodeData | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeData | null;
-    is_hca_compliant?: BooleanAliasedNodeData | null;
-};
-
-export type AlterationSection2PersonnelTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection2PersonnelAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection6AncestralRemainsAliasedData = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeData | null;
-};
-
-export type AlterationSection6AncestralRemainsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection6AncestralRemainsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection7RepositoryAndCurationAliasedData = {
-    is_repository_required?: BooleanAliasedNodeData | null;
-    destination_repository?: ResourceInstanceAliasedNodeData | null;
-    has_repository_been_contacted?: BooleanAliasedNodeData | null;
-    has_repository_agreement?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeData | null;
-};
-
-export type AlterationSection7RepositoryAndCurationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection7RepositoryAndCurationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
 export type ArchaeologicalSite = {
     resourceinstanceid?: string | null;
     aliased_data?: ArchaeologicalSiteResourceAliasedData;
@@ -2060,6 +1662,7 @@ export type BcapServiceRequestServiceRequestContactsAliasedData = {
      * Enter text
      */
     rationale_for_no_archaeologist?: StringAliasedNodeData | null;
+    additional_resources?: ResourceInstanceListAliasedNodeData | null;
 };
 
 export type BcapServiceRequestServiceRequestContactsTile = {
@@ -2867,11 +2470,8 @@ export type DocumentSubmissionSubmissionPhotographsTile = {
  */
 export type DraftPayload = {
     data:
-        | AlterationResourceAliasedData
         | DocumentSubmissionResourceAliasedData
         | InformationRequestResourceAliasedData
-        | InspectionResourceAliasedData
-        | InvestigationResourceAliasedData
         | NoticeOfProjectIntentResourceAliasedData
         | PermitApplicationResourceAliasedData
         | SiteVisitResourceAliasedData;
@@ -2899,11 +2499,8 @@ export type DraftPayload = {
  */
 export type DraftRecord = {
     data:
-        | AlterationResourceAliasedData
         | DocumentSubmissionResourceAliasedData
         | InformationRequestResourceAliasedData
-        | InspectionResourceAliasedData
-        | InvestigationResourceAliasedData
         | NoticeOfProjectIntentResourceAliasedData
         | PermitApplicationResourceAliasedData
         | SiteVisitResourceAliasedData;
@@ -2921,6 +2518,149 @@ export type DraftRecord = {
     current_step?: string;
     created?: string | null;
     updated?: string;
+};
+
+export type EmailSubmission = {
+    resourceinstanceid?: string | null;
+    aliased_data?: EmailSubmissionResourceAliasedData;
+    readonly graph_has_different_publication: boolean;
+    readonly name: string | null;
+    readonly descriptors: {
+        en?: {
+            name?: string;
+            description?: string;
+            map_popup?: string;
+        };
+    } | null;
+    readonly legacyid: string | null;
+    readonly createdtime: string;
+    graph?: string | null;
+    readonly graph_publication: string | null;
+    readonly resource_instance_lifecycle_state: string;
+    readonly principaluser: number | null;
+};
+
+export type EmailSubmissionEmailAttachmentAliasedData = {
+    email_attachment?: FileListAliasedNodeData | null;
+    is_site_update_form?: BooleanAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    extracted_data?: NonLocalizedStringAliasedNodeData | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeData | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeData | null;
+    associated_permit?: ResourceInstanceAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailAttachmentTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailAttachmentAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailMetadataAliasedData = {
+    email_recipient?: Array<EmailSubmissionEmailRecipientTile> | null;
+    email_sender?: NonLocalizedStringAliasedNodeData | null;
+    /**
+     * Enter date
+     */
+    email_date?: DateAliasedNodeData | null;
+    email_subject?: NonLocalizedStringAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailMetadataTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailMetadataAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailRecipientAliasedData = {
+    email_recipient?: NonLocalizedStringAliasedNodeData | null;
+};
+
+export type EmailSubmissionEmailRecipientTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailRecipientAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionResourceAliasedData = {
+    email_metadata?: EmailSubmissionEmailMetadataTile | null;
+    email_attachment?: Array<EmailSubmissionEmailAttachmentTile> | null;
+    submission_internal_notes?: EmailSubmissionSubmissionInternalNotesTile | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesAliasedData = {
+    /**
+     * Archaeology Branch internal notes relating to the submission as a whole.
+     */
+    submission_internal_notes?: StringAliasedNodeData | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionSubmissionInternalNotesAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
 };
 
 export type ExternalDashboardCard = {
@@ -3734,6 +3474,7 @@ export type HcaPermitApplicationResourceAliasedData = {
 export type HcaPermitApplicationSiteRecordingAliasedData = {
     does_site_recording_align?: BooleanAliasedNodeData | null;
     site_recording_alternate_approach?: StringAliasedNodeData | null;
+    site_recording_other_approach_rationale?: StringAliasedNodeData | null;
     excavation_description?: StringAliasedNodeData | null;
     does_excavation_align?: BooleanAliasedNodeData | null;
     excavation_alternate_approach?: StringAliasedNodeData | null;
@@ -4271,404 +4012,6 @@ export type InformationRequestResourceAliasedData = {
     request_details?: InformationRequestRequestDetailsTile | null;
 };
 
-export type Inspection = {
-    resourceinstanceid?: string | null;
-    aliased_data?: InspectionResourceAliasedData;
-    readonly graph_has_different_publication: boolean;
-    readonly name: string | null;
-    readonly descriptors: {
-        en?: {
-            name?: string;
-            description?: string;
-            map_popup?: string;
-        };
-    } | null;
-    readonly legacyid: string | null;
-    readonly createdtime: string;
-    graph?: string | null;
-    readonly graph_publication: string | null;
-    readonly resource_instance_lifecycle_state: string;
-    readonly principaluser: number | null;
-};
-
-export type InspectionInspectionIdentificationAliasedData = {
-    /**
-     * Enter text
-     */
-    inspection_identification: StringAliasedNodeData | null;
-};
-
-export type InspectionInspectionIdentificationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionInspectionIdentificationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionMaterialCollectionAliasedData = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeData | null;
-};
-
-export type InspectionMaterialCollectionTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionMaterialCollectionAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionMethodologyAliasedData = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeData | null;
-    has_pre_field_research?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeData | null;
-    has_winter_assessments?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeData | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeData | null;
-    has_subsurface_testing?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeData | null;
-    has_arch_potential?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeData | null;
-    has_survey_coverage?: BooleanAliasedNodeData | null;
-};
-
-export type InspectionMethodologyTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionMethodologyAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionRecordingsAliasedData = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeData | null;
-    has_cmt_survey?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeData | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeData | null;
-    has_wet_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeData | null;
-    has_historical_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeData | null;
-    has_site_flagging?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeData | null;
-};
-
-export type InspectionRecordingsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionRecordingsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionResourceAliasedData = {
-    inspection_identification?: InspectionInspectionIdentificationTile | null;
-    section_1_overview?: InspectionSection1OverviewTile | null;
-    section_2_personnel?: InspectionSection2PersonnelTile | null;
-    methodology?: InspectionMethodologyTile | null;
-    recordings?: InspectionRecordingsTile | null;
-    material_collection?: InspectionMaterialCollectionTile | null;
-    section_6_ancestral_remains?: InspectionSection6AncestralRemainsTile | null;
-    section_7_repository_and_curation?: InspectionSection7RepositoryAndCurationTile | null;
-};
-
-export type InspectionSection1OverviewAliasedData = {
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeData | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeData | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeData | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeData | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeData | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeData | null;
-    are_chance_finds_expected?: BooleanAliasedNodeData | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeData | null;
-    arch_workplans_and_schedule_a?: FileListAliasedNodeData | null;
-};
-
-export type InspectionSection1OverviewTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection1OverviewAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection2PersonnelAliasedData = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeData | null;
-    field_directors?: ResourceInstanceListAliasedNodeData | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeData | null;
-    is_hca_compliant?: BooleanAliasedNodeData | null;
-};
-
-export type InspectionSection2PersonnelTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection2PersonnelAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection6AncestralRemainsAliasedData = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeData | null;
-};
-
-export type InspectionSection6AncestralRemainsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection6AncestralRemainsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection7RepositoryAndCurationAliasedData = {
-    is_repository_required?: BooleanAliasedNodeData | null;
-    destination_repository?: ResourceInstanceAliasedNodeData | null;
-    has_repository_been_contacted?: BooleanAliasedNodeData | null;
-    has_repository_agreement?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeData | null;
-};
-
-export type InspectionSection7RepositoryAndCurationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection7RepositoryAndCurationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
 export type InternalDashboardCard = {
     /**
      * Permit application resourceinstanceid; the card's drill-in GUID.
@@ -4775,404 +4118,6 @@ export type InternalDashboardPage = {
     page?: number;
     limit?: number;
     results?: Array<InternalDashboardCard>;
-};
-
-export type Investigation = {
-    resourceinstanceid?: string | null;
-    aliased_data?: InvestigationResourceAliasedData;
-    readonly graph_has_different_publication: boolean;
-    readonly name: string | null;
-    readonly descriptors: {
-        en?: {
-            name?: string;
-            description?: string;
-            map_popup?: string;
-        };
-    } | null;
-    readonly legacyid: string | null;
-    readonly createdtime: string;
-    graph?: string | null;
-    readonly graph_publication: string | null;
-    readonly resource_instance_lifecycle_state: string;
-    readonly principaluser: number | null;
-};
-
-export type InvestigationInvestigationIdentificationAliasedData = {
-    /**
-     * Enter text
-     */
-    investigation_identification: StringAliasedNodeData | null;
-};
-
-export type InvestigationInvestigationIdentificationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationInvestigationIdentificationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationMaterialCollectionAliasedData = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeData | null;
-};
-
-export type InvestigationMaterialCollectionTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationMaterialCollectionAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationMethodologyAliasedData = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeData | null;
-    has_pre_field_research?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeData | null;
-    has_winter_assessments?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeData | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeData | null;
-    has_subsurface_testing?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeData | null;
-    has_arch_potential?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeData | null;
-    has_survey_coverage?: BooleanAliasedNodeData | null;
-};
-
-export type InvestigationMethodologyTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationMethodologyAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationRecordingsAliasedData = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeData | null;
-    has_cmt_survey?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeData | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeData | null;
-    has_wet_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeData | null;
-    has_historical_sites?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeData | null;
-    has_site_flagging?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeData | null;
-};
-
-export type InvestigationRecordingsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationRecordingsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationResourceAliasedData = {
-    investigation_identification?: InvestigationInvestigationIdentificationTile | null;
-    section_1_overview?: InvestigationSection1OverviewTile | null;
-    section_2_personnel?: InvestigationSection2PersonnelTile | null;
-    methodology?: InvestigationMethodologyTile | null;
-    recordings?: InvestigationRecordingsTile | null;
-    material_collection?: InvestigationMaterialCollectionTile | null;
-    section_6_ancestral_remains?: InvestigationSection6AncestralRemainsTile | null;
-    section_7_repository_and_curation?: InvestigationSection7RepositoryAndCurationTile | null;
-};
-
-export type InvestigationSection1OverviewAliasedData = {
-    are_chance_finds_expected?: BooleanAliasedNodeData | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeData | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeData | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeData | null;
-    arch_workplans_and_schedule_a?: FileListAliasedNodeData | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeData | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeData | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeData | null;
-};
-
-export type InvestigationSection1OverviewTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection1OverviewAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection2PersonnelAliasedData = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeData | null;
-    field_directors?: ResourceInstanceListAliasedNodeData | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeData | null;
-    is_hca_compliant?: BooleanAliasedNodeData | null;
-};
-
-export type InvestigationSection2PersonnelTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection2PersonnelAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection6AncestralRemainsAliasedData = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeData | null;
-};
-
-export type InvestigationSection6AncestralRemainsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection6AncestralRemainsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection7RepositoryAndCurationAliasedData = {
-    is_repository_required?: BooleanAliasedNodeData | null;
-    destination_repository?: ResourceInstanceAliasedNodeData | null;
-    has_repository_been_contacted?: BooleanAliasedNodeData | null;
-    has_repository_agreement?: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeData | null;
-};
-
-export type InvestigationSection7RepositoryAndCurationTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection7RepositoryAndCurationAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type LegislativeAct = {
@@ -5456,13 +4401,7 @@ export type LocalGovernmentResourceAliasedData = {
 };
 
 export type ModuleHost =
-    | Alteration
-    | DocumentSubmission
-    | InformationRequest
-    | Inspection
-    | Investigation
-    | NoticeOfProjectIntent
-    | SiteVisit;
+    DocumentSubmission | InformationRequest | NoticeOfProjectIntent | SiteVisit;
 
 export type ModuleProgress = {
     /**
@@ -5789,6 +4728,13 @@ export type PaginatedDocumentSubmissionList = {
     results: Array<DocumentSubmission>;
 };
 
+export type PaginatedEmailSubmissionList = {
+    count: number;
+    next?: string | null;
+    previous?: string | null;
+    results: Array<EmailSubmission>;
+};
+
 export type PaginatedHcaPermitApplicationList = {
     count: number;
     next?: string | null;
@@ -5866,13 +4812,6 @@ export type PaginatedRepositoryList = {
     results: Array<Repository>;
 };
 
-export type PaginatedSiteSubmissionList = {
-    count: number;
-    next?: string | null;
-    previous?: string | null;
-    results: Array<SiteSubmission>;
-};
-
 export type PaginatedSiteVisitList = {
     count: number;
     next?: string | null;
@@ -5917,11 +4856,8 @@ export type PatchedChecklistPatch = {
  */
 export type PatchedDraftPayload = {
     data?:
-        | AlterationResourceAliasedData
         | DocumentSubmissionResourceAliasedData
         | InformationRequestResourceAliasedData
-        | InspectionResourceAliasedData
-        | InvestigationResourceAliasedData
         | NoticeOfProjectIntentResourceAliasedData
         | PermitApplicationResourceAliasedData
         | SiteVisitResourceAliasedData;
@@ -6608,6 +5544,10 @@ export type ProcessRequirementIsTemplateRequirementAliasedData = {
      * Enter graph slug
      */
     graph_slug?: NonLocalizedStringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    complete_label?: NonLocalizedStringAliasedNodeData | null;
 };
 
 export type ProcessRequirementIsTemplateRequirementTile = {
@@ -7363,26 +6303,6 @@ export type ResourceInstanceListAliasedNodeDataRequired = {
     readonly details?: Array<ResourceInstanceDetail>;
 };
 
-export type SiteSubmission = {
-    resourceinstanceid?: string | null;
-    aliased_data?: SiteSubmissionResourceAliasedData;
-    readonly graph_has_different_publication: boolean;
-    readonly name: string | null;
-    readonly descriptors: {
-        en?: {
-            name?: string;
-            description?: string;
-            map_popup?: string;
-        };
-    } | null;
-    readonly legacyid: string | null;
-    readonly createdtime: string;
-    graph?: string | null;
-    readonly graph_publication: string | null;
-    readonly resource_instance_lifecycle_state: string;
-    readonly principaluser: number | null;
-};
-
 export type SiteVisit = {
     resourceinstanceid?: string | null;
     aliased_data?: SiteVisitResourceAliasedData;
@@ -7401,221 +6321,6 @@ export type SiteVisit = {
     readonly graph_publication: string | null;
     readonly resource_instance_lifecycle_state: string;
     readonly principaluser: number | null;
-};
-
-export type SiteSubmissionArchaeologicalSiteAliasedData = {
-    /**
-     * Select or create the site
-     */
-    archaeological_site?: ResourceInstanceAliasedNodeData | null;
-    comments_to_lg?: Array<SiteSubmissionCommentsToLgTile> | null;
-    /**
-     * Select an option
-     */
-    requested_operation: ReferenceAliasedNodeDataRequired | null;
-    /**
-     * Details about the requested opertion (Eg Update SOS)
-     */
-    operation_details?: StringAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    submission_type?: ReferenceAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    information_provided?: ConceptAliasedNodeData | null;
-    /**
-     * Select BCAP Assignee if different from Submission Assignee
-     */
-    alternate_bcap_asignee?: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    site_submission_internal_notes?: StringAliasedNodeData | null;
-};
-
-export type SiteSubmissionArchaeologicalSiteTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionArchaeologicalSiteAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionCommentsToLgAliasedData = {
-    /**
-     * Enter text
-     */
-    comments_to_lg?: StringAliasedNodeData | null;
-    /**
-     * Select recipients of this comment
-     */
-    recipients?: ResourceInstanceListAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    delivery_date?: DateAliasedNodeData | null;
-};
-
-export type SiteSubmissionCommentsToLgTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionCommentsToLgAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionResourceAliasedData = {
-    submission_details?: SiteSubmissionSubmissionDetailsTile | null;
-    submitted_sites?: SiteSubmissionSubmittedSitesTile | null;
-    submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTile | null;
-};
-
-export type SiteSubmissionSubmissionDetailsAliasedData = {
-    submission_documents?: SiteSubmissionSubmissionDocumentsTile | null;
-    /**
-     * Select government responsible for the submitted site(s)
-     */
-    submitting_government: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    submission_date: DateAliasedNodeData | null;
-    assigned_to?: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Enter date
-     */
-    completion_date?: DateAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionDetailsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDetailsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsAliasedData = {
-    submission_documents?: FileListAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDocumentsAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesAliasedData = {
-    /**
-     * Archaeology Branch internal notes relating to the submission as a whole.
-     */
-    submission_internal_notes?: StringAliasedNodeData | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmittedSitesAliasedData = {
-    archaeological_site?: Array<SiteSubmissionArchaeologicalSiteTile> | null;
-    /**
-     * Enter number
-     */
-    total_number_submitted: NumberAliasedNodeDataMin0 | null;
-};
-
-export type SiteSubmissionSubmittedSitesTile = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmittedSitesAliasedData;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteVisitAdditionalSiteTypologyAliasedData = {
@@ -8814,390 +7519,6 @@ export type WorkflowSession = {
     session_id: string;
     graph_slug: string;
     drafts: Array<DraftRecord>;
-};
-
-export type AlterationWritable = {
-    resourceinstanceid?: string | null;
-    aliased_data?: AlterationResourceAliasedDataWritable;
-    graph?: string | null;
-};
-
-export type AlterationAlterationIdentificationAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    alteration_identification: StringAliasedNodeDataWritable | null;
-};
-
-export type AlterationAlterationIdentificationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationAlterationIdentificationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationMaterialCollectionAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeDataWritable | null;
-};
-
-export type AlterationMaterialCollectionTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationMaterialCollectionAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationMethodologyAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeDataWritable | null;
-    has_pre_field_research?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeDataWritable | null;
-    has_winter_assessments?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeDataWritable | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeDataWritable | null;
-    has_subsurface_testing?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeDataWritable | null;
-    has_arch_potential?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeDataWritable | null;
-    has_survey_coverage?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type AlterationMethodologyTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationMethodologyAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationRecordingsAliasedDataWritable = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeDataWritable | null;
-    has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeDataWritable | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeDataWritable | null;
-    has_wet_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_historical_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_site_flagging?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeDataWritable | null;
-};
-
-export type AlterationRecordingsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationRecordingsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationResourceAliasedDataWritable = {
-    alteration_identification?: AlterationAlterationIdentificationTileWritable | null;
-    section_1_overview?: AlterationSection1OverviewTileWritable | null;
-    section_2_personnel?: AlterationSection2PersonnelTileWritable | null;
-    methodology?: AlterationMethodologyTileWritable | null;
-    recordings?: AlterationRecordingsTileWritable | null;
-    material_collection?: AlterationMaterialCollectionTileWritable | null;
-    section_6_ancestral_remains?: AlterationSection6AncestralRemainsTileWritable | null;
-    section_7_repository_and_curation?: AlterationSection7RepositoryAndCurationTileWritable | null;
-};
-
-export type AlterationSection1OverviewAliasedDataWritable = {
-    arch_workplans_and_schedule_a?: FileListAliasedNodeDataWritable | null;
-    are_chance_finds_expected?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeDataWritable | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeDataWritable | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeDataWritable | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeDataWritable | null;
-};
-
-export type AlterationSection1OverviewTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection1OverviewAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection2PersonnelAliasedDataWritable = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeDataWritable | null;
-    field_directors?: ResourceInstanceListAliasedNodeDataWritable | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
-    is_hca_compliant?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type AlterationSection2PersonnelTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection2PersonnelAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection6AncestralRemainsAliasedDataWritable = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type AlterationSection6AncestralRemainsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection6AncestralRemainsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type AlterationSection7RepositoryAndCurationAliasedDataWritable = {
-    is_repository_required?: BooleanAliasedNodeDataWritable | null;
-    destination_repository?: ResourceInstanceAliasedNodeDataWritable | null;
-    has_repository_been_contacted?: BooleanAliasedNodeDataWritable | null;
-    has_repository_agreement?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type AlterationSection7RepositoryAndCurationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: AlterationSection7RepositoryAndCurationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type ArchaeologicalSiteWritable = {
@@ -10791,6 +9112,7 @@ export type BcapServiceRequestServiceRequestContactsAliasedDataWritable = {
      * Enter text
      */
     rationale_for_no_archaeologist?: StringAliasedNodeDataWritable | null;
+    additional_resources?: ResourceInstanceListAliasedNodeDataWritable | null;
 };
 
 export type BcapServiceRequestServiceRequestContactsTileWritable = {
@@ -11513,11 +9835,8 @@ export type DocumentSubmissionSubmissionPhotographsTileWritable = {
  */
 export type DraftPayloadWritable = {
     data:
-        | AlterationResourceAliasedDataWritable
         | DocumentSubmissionResourceAliasedDataWritable
         | InformationRequestResourceAliasedDataWritable
-        | InspectionResourceAliasedDataWritable
-        | InvestigationResourceAliasedDataWritable
         | NoticeOfProjectIntentResourceAliasedDataWritable
         | PermitApplicationResourceAliasedDataWritable
         | SiteVisitResourceAliasedDataWritable;
@@ -11545,11 +9864,8 @@ export type DraftPayloadWritable = {
  */
 export type DraftRecordWritable = {
     data:
-        | AlterationResourceAliasedDataWritable
         | DocumentSubmissionResourceAliasedDataWritable
         | InformationRequestResourceAliasedDataWritable
-        | InspectionResourceAliasedDataWritable
-        | InvestigationResourceAliasedDataWritable
         | NoticeOfProjectIntentResourceAliasedDataWritable
         | PermitApplicationResourceAliasedDataWritable
         | SiteVisitResourceAliasedDataWritable;
@@ -11563,6 +9879,135 @@ export type DraftRecordWritable = {
     current_step?: string;
     created?: string | null;
     updated?: string;
+};
+
+export type EmailSubmissionWritable = {
+    resourceinstanceid?: string | null;
+    aliased_data?: EmailSubmissionResourceAliasedDataWritable;
+    graph?: string | null;
+};
+
+export type EmailSubmissionEmailAttachmentAliasedDataWritable = {
+    email_attachment?: FileListAliasedNodeDataWritable | null;
+    is_site_update_form?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    extracted_data?: NonLocalizedStringAliasedNodeDataWritable | null;
+    associated_arch_site?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_site_visit_n1?: ResourceInstanceAliasedNodeDataWritable | null;
+    associated_permit?: ResourceInstanceAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailAttachmentTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailAttachmentAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailMetadataAliasedDataWritable = {
+    email_recipient?: Array<EmailSubmissionEmailRecipientTileWritable> | null;
+    email_sender?: NonLocalizedStringAliasedNodeDataWritable | null;
+    /**
+     * Enter date
+     */
+    email_date?: DateAliasedNodeDataWritable | null;
+    email_subject?: NonLocalizedStringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailMetadataTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailMetadataAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionEmailRecipientAliasedDataWritable = {
+    email_recipient?: NonLocalizedStringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionEmailRecipientTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionEmailRecipientAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type EmailSubmissionResourceAliasedDataWritable = {
+    email_metadata?: EmailSubmissionEmailMetadataTileWritable | null;
+    email_attachment?: Array<EmailSubmissionEmailAttachmentTileWritable> | null;
+    submission_internal_notes?: EmailSubmissionSubmissionInternalNotesTileWritable | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesAliasedDataWritable = {
+    /**
+     * Archaeology Branch internal notes relating to the submission as a whole.
+     */
+    submission_internal_notes?: StringAliasedNodeDataWritable | null;
+};
+
+export type EmailSubmissionSubmissionInternalNotesTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: EmailSubmissionSubmissionInternalNotesAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
 };
 
 export type FileListAliasedNodeDataWritable = {
@@ -12244,6 +10689,7 @@ export type HcaPermitApplicationResourceAliasedDataWritable = {
 export type HcaPermitApplicationSiteRecordingAliasedDataWritable = {
     does_site_recording_align?: BooleanAliasedNodeDataWritable | null;
     site_recording_alternate_approach?: StringAliasedNodeDataWritable | null;
+    site_recording_other_approach_rationale?: StringAliasedNodeDataWritable | null;
     excavation_description?: StringAliasedNodeDataWritable | null;
     does_excavation_align?: BooleanAliasedNodeDataWritable | null;
     excavation_alternate_approach?: StringAliasedNodeDataWritable | null;
@@ -12753,774 +11199,6 @@ export type InformationRequestResourceAliasedDataWritable = {
     request_details?: InformationRequestRequestDetailsTileWritable | null;
 };
 
-export type InspectionWritable = {
-    resourceinstanceid?: string | null;
-    aliased_data?: InspectionResourceAliasedDataWritable;
-    graph?: string | null;
-};
-
-export type InspectionInspectionIdentificationAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    inspection_identification: StringAliasedNodeDataWritable | null;
-};
-
-export type InspectionInspectionIdentificationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionInspectionIdentificationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionMaterialCollectionAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeDataWritable | null;
-};
-
-export type InspectionMaterialCollectionTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionMaterialCollectionAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionMethodologyAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeDataWritable | null;
-    has_pre_field_research?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeDataWritable | null;
-    has_winter_assessments?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeDataWritable | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeDataWritable | null;
-    has_subsurface_testing?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeDataWritable | null;
-    has_arch_potential?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeDataWritable | null;
-    has_survey_coverage?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type InspectionMethodologyTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionMethodologyAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionRecordingsAliasedDataWritable = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeDataWritable | null;
-    has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeDataWritable | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeDataWritable | null;
-    has_wet_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_historical_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_site_flagging?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeDataWritable | null;
-};
-
-export type InspectionRecordingsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionRecordingsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionResourceAliasedDataWritable = {
-    inspection_identification?: InspectionInspectionIdentificationTileWritable | null;
-    section_1_overview?: InspectionSection1OverviewTileWritable | null;
-    section_2_personnel?: InspectionSection2PersonnelTileWritable | null;
-    methodology?: InspectionMethodologyTileWritable | null;
-    recordings?: InspectionRecordingsTileWritable | null;
-    material_collection?: InspectionMaterialCollectionTileWritable | null;
-    section_6_ancestral_remains?: InspectionSection6AncestralRemainsTileWritable | null;
-    section_7_repository_and_curation?: InspectionSection7RepositoryAndCurationTileWritable | null;
-};
-
-export type InspectionSection1OverviewAliasedDataWritable = {
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeDataWritable | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeDataWritable | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeDataWritable | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeDataWritable | null;
-    are_chance_finds_expected?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeDataWritable | null;
-    arch_workplans_and_schedule_a?: FileListAliasedNodeDataWritable | null;
-};
-
-export type InspectionSection1OverviewTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection1OverviewAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection2PersonnelAliasedDataWritable = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeDataWritable | null;
-    field_directors?: ResourceInstanceListAliasedNodeDataWritable | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
-    is_hca_compliant?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type InspectionSection2PersonnelTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection2PersonnelAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection6AncestralRemainsAliasedDataWritable = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type InspectionSection6AncestralRemainsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection6AncestralRemainsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InspectionSection7RepositoryAndCurationAliasedDataWritable = {
-    is_repository_required?: BooleanAliasedNodeDataWritable | null;
-    destination_repository?: ResourceInstanceAliasedNodeDataWritable | null;
-    has_repository_been_contacted?: BooleanAliasedNodeDataWritable | null;
-    has_repository_agreement?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type InspectionSection7RepositoryAndCurationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InspectionSection7RepositoryAndCurationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationWritable = {
-    resourceinstanceid?: string | null;
-    aliased_data?: InvestigationResourceAliasedDataWritable;
-    graph?: string | null;
-};
-
-export type InvestigationInvestigationIdentificationAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    investigation_identification: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationInvestigationIdentificationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationInvestigationIdentificationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationMaterialCollectionAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    collection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    collection_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_materials?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    details_of_collected_samples?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_collection_and_sampling_details?: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationMaterialCollectionTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationMaterialCollectionAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationMethodologyAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    methods_alignment?: StringAliasedNodeDataWritable | null;
-    has_pre_field_research?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_field_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    data_analysis_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    field_transport_and_lab_methods?: StringAliasedNodeDataWritable | null;
-    has_winter_assessments?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    winter_assessment_methods?: StringAliasedNodeDataWritable | null;
-    has_machine_assisted_inspection?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    machine_assisted_inspection_methods?: StringAliasedNodeDataWritable | null;
-    has_subsurface_testing?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    subsurface_testing_approach?: StringAliasedNodeDataWritable | null;
-    has_arch_potential?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_bearing_sediment?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    arch_potential_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    survey_coverage_approach?: StringAliasedNodeDataWritable | null;
-    has_survey_coverage?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type InvestigationMethodologyTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationMethodologyAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationRecordingsAliasedDataWritable = {
-    is_excavation_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_excavation_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    other_recording_approaches?: StringAliasedNodeDataWritable | null;
-    has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_cmt_approach?: StringAliasedNodeDataWritable | null;
-    is_rock_art_recording_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_rock_art_recording_approach?: StringAliasedNodeDataWritable | null;
-    has_wet_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_wet_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_historical_sites?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_historical_sites_approach?: StringAliasedNodeDataWritable | null;
-    has_site_flagging?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_site_flagging_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_recording_information?: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationRecordingsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationRecordingsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationResourceAliasedDataWritable = {
-    investigation_identification?: InvestigationInvestigationIdentificationTileWritable | null;
-    section_1_overview?: InvestigationSection1OverviewTileWritable | null;
-    section_2_personnel?: InvestigationSection2PersonnelTileWritable | null;
-    methodology?: InvestigationMethodologyTileWritable | null;
-    recordings?: InvestigationRecordingsTileWritable | null;
-    material_collection?: InvestigationMaterialCollectionTileWritable | null;
-    section_6_ancestral_remains?: InvestigationSection6AncestralRemainsTileWritable | null;
-    section_7_repository_and_curation?: InvestigationSection7RepositoryAndCurationTileWritable | null;
-};
-
-export type InvestigationSection1OverviewAliasedDataWritable = {
-    are_chance_finds_expected?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Select one or more sites that may be affected by this project
-     */
-    affected_sites?: ResourceInstanceListAliasedNodeDataWritable | null;
-    are_ancestral_remains_anticipated?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Provide details of the HIP study
-     */
-    hip_study_details?: StringAliasedNodeDataWritable | null;
-    arch_workplans_and_schedule_a?: FileListAliasedNodeDataWritable | null;
-    /**
-     * List one or more studies that have been completed within the proposed boundary
-     */
-    relevant_arch_studies?: ResourceInstanceListAliasedNodeDataWritable | null;
-    /**
-     * List any assessments that are related to this project
-     */
-    related_assessments?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the the HIP stduy objectives
-     */
-    hip_objectives?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe what mitigation measures to be taken
-     */
-    mitigation_measures?: StringAliasedNodeDataWritable | null;
-    /**
-     * Briefly describe the approach to be taken to assess the project
-     */
-    assessment_approach?: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationSection1OverviewTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection1OverviewAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection2PersonnelAliasedDataWritable = {
-    /**
-     * Enter a short description of the permit deliverables
-     */
-    permit_deliverables?: StringAliasedNodeDataWritable | null;
-    field_directors?: ResourceInstanceListAliasedNodeDataWritable | null;
-    overseeing_archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
-    is_hca_compliant?: BooleanAliasedNodeDataWritable | null;
-};
-
-export type InvestigationSection2PersonnelTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection2PersonnelAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection6AncestralRemainsAliasedDataWritable = {
-    ancestral_remains_approach_compliant?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    alternate_ancestral_remains_approach?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_methods?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    ancestral_remains_approach_additional_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationSection6AncestralRemainsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection6AncestralRemainsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type InvestigationSection7RepositoryAndCurationAliasedDataWritable = {
-    is_repository_required?: BooleanAliasedNodeDataWritable | null;
-    destination_repository?: ResourceInstanceAliasedNodeDataWritable | null;
-    has_repository_been_contacted?: BooleanAliasedNodeDataWritable | null;
-    has_repository_agreement?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    additional_repository_and_curation_comments?: StringAliasedNodeDataWritable | null;
-};
-
-export type InvestigationSection7RepositoryAndCurationTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: InvestigationSection7RepositoryAndCurationAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
 export type LegislativeActWritable = {
     resourceinstanceid?: string | null;
     aliased_data?: LegislativeActResourceAliasedDataWritable;
@@ -13774,11 +11452,8 @@ export type LocalGovernmentResourceAliasedDataWritable = {
 };
 
 export type ModuleHostWritable =
-    | AlterationWritable
     | DocumentSubmissionWritable
     | InformationRequestWritable
-    | InspectionWritable
-    | InvestigationWritable
     | NoticeOfProjectIntentWritable
     | SiteVisitWritable;
 
@@ -14022,6 +11697,13 @@ export type PaginatedDocumentSubmissionListWritable = {
     results: Array<DocumentSubmissionWritable>;
 };
 
+export type PaginatedEmailSubmissionListWritable = {
+    count: number;
+    next?: string | null;
+    previous?: string | null;
+    results: Array<EmailSubmissionWritable>;
+};
+
 export type PaginatedHcaPermitApplicationListWritable = {
     count: number;
     next?: string | null;
@@ -14099,13 +11781,6 @@ export type PaginatedRepositoryListWritable = {
     results: Array<RepositoryWritable>;
 };
 
-export type PaginatedSiteSubmissionListWritable = {
-    count: number;
-    next?: string | null;
-    previous?: string | null;
-    results: Array<SiteSubmissionWritable>;
-};
-
 export type PaginatedSiteVisitListWritable = {
     count: number;
     next?: string | null;
@@ -14126,11 +11801,8 @@ export type PaginatedThreadMessageListWritable = {
  */
 export type PatchedDraftPayloadWritable = {
     data?:
-        | AlterationResourceAliasedDataWritable
         | DocumentSubmissionResourceAliasedDataWritable
         | InformationRequestResourceAliasedDataWritable
-        | InspectionResourceAliasedDataWritable
-        | InvestigationResourceAliasedDataWritable
         | NoticeOfProjectIntentResourceAliasedDataWritable
         | PermitApplicationResourceAliasedDataWritable
         | SiteVisitResourceAliasedDataWritable;
@@ -14712,6 +12384,10 @@ export type ProcessRequirementIsTemplateRequirementAliasedDataWritable = {
      * Enter graph slug
      */
     graph_slug?: NonLocalizedStringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    complete_label?: NonLocalizedStringAliasedNodeDataWritable | null;
 };
 
 export type ProcessRequirementIsTemplateRequirementTileWritable = {
@@ -15392,231 +13068,10 @@ export type ResourceInstanceListAliasedNodeDataRequiredWritable = {
     }> | null;
 };
 
-export type SiteSubmissionWritable = {
-    resourceinstanceid?: string | null;
-    aliased_data?: SiteSubmissionResourceAliasedDataWritable;
-    graph?: string | null;
-};
-
 export type SiteVisitWritable = {
     resourceinstanceid?: string | null;
     aliased_data?: SiteVisitResourceAliasedDataWritable;
     graph?: string | null;
-};
-
-export type SiteSubmissionArchaeologicalSiteAliasedDataWritable = {
-    /**
-     * Select or create the site
-     */
-    archaeological_site?: ResourceInstanceAliasedNodeDataWritable | null;
-    comments_to_lg?: Array<SiteSubmissionCommentsToLgTileWritable> | null;
-    /**
-     * Select an option
-     */
-    requested_operation: ReferenceAliasedNodeDataRequiredWritable | null;
-    /**
-     * Details about the requested opertion (Eg Update SOS)
-     */
-    operation_details?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    submission_type?: ReferenceAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    information_provided?: ConceptAliasedNodeDataWritable | null;
-    /**
-     * Select BCAP Assignee if different from Submission Assignee
-     */
-    alternate_bcap_asignee?: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    site_submission_internal_notes?: StringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionArchaeologicalSiteTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionArchaeologicalSiteAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionCommentsToLgAliasedDataWritable = {
-    /**
-     * Enter text
-     */
-    comments_to_lg?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select recipients of this comment
-     */
-    recipients?: ResourceInstanceListAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    delivery_date?: DateAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionCommentsToLgTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionCommentsToLgAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionResourceAliasedDataWritable = {
-    submission_details?: SiteSubmissionSubmissionDetailsTileWritable | null;
-    submitted_sites?: SiteSubmissionSubmittedSitesTileWritable | null;
-    submission_internal_notes?: SiteSubmissionSubmissionInternalNotesTileWritable | null;
-};
-
-export type SiteSubmissionSubmissionDetailsAliasedDataWritable = {
-    submission_documents?: SiteSubmissionSubmissionDocumentsTileWritable | null;
-    /**
-     * Select government responsible for the submitted site(s)
-     */
-    submitting_government: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    submission_date: DateAliasedNodeDataWritable | null;
-    assigned_to?: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Enter date
-     */
-    completion_date?: DateAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionDetailsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDetailsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsAliasedDataWritable = {
-    submission_documents?: FileListAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionDocumentsTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionDocumentsAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesAliasedDataWritable = {
-    /**
-     * Archaeology Branch internal notes relating to the submission as a whole.
-     */
-    submission_internal_notes?: StringAliasedNodeDataWritable | null;
-};
-
-export type SiteSubmissionSubmissionInternalNotesTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmissionInternalNotesAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
-};
-
-export type SiteSubmissionSubmittedSitesAliasedDataWritable = {
-    archaeological_site?: Array<SiteSubmissionArchaeologicalSiteTileWritable> | null;
-    /**
-     * Enter number
-     */
-    total_number_submitted: NumberAliasedNodeDataMin0Writable | null;
-};
-
-export type SiteSubmissionSubmittedSitesTileWritable = {
-    tileid?: string | null;
-    resourceinstance?: string | null;
-    nodegroup?: string | null;
-    parenttile?: string | null;
-    aliased_data?: SiteSubmissionSubmittedSitesAliasedDataWritable;
-    sortorder?: number | null;
-    provisionaledits?: {
-        [key: string]: {
-            value?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            action?: string;
-            reviewer?: number | null;
-            timestamp?: string | null;
-            reviewtimestamp?: string | null;
-        };
-    } | null;
 };
 
 export type SiteVisitAdditionalSiteTypologyAliasedDataWritable = {
@@ -17141,6 +14596,45 @@ export type ApiDocumentSubmissionRetrieveResponses = {
 export type ApiDocumentSubmissionRetrieveResponse =
     ApiDocumentSubmissionRetrieveResponses[keyof ApiDocumentSubmissionRetrieveResponses];
 
+export type ApiEmailSubmissionListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Number of results to return per page.
+         */
+        limit?: number;
+        /**
+         * The initial index from which to return the results.
+         */
+        offset?: number;
+    };
+    url: '/bcap/api/email_submission';
+};
+
+export type ApiEmailSubmissionListResponses = {
+    200: PaginatedEmailSubmissionList;
+};
+
+export type ApiEmailSubmissionListResponse =
+    ApiEmailSubmissionListResponses[keyof ApiEmailSubmissionListResponses];
+
+export type ApiEmailSubmissionRetrieveData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/bcap/api/email_submission/{id}/';
+};
+
+export type ApiEmailSubmissionRetrieveResponses = {
+    200: EmailSubmission;
+};
+
+export type ApiEmailSubmissionRetrieveResponse =
+    ApiEmailSubmissionRetrieveResponses[keyof ApiEmailSubmissionRetrieveResponses];
+
 export type ApiHcaPermitListData = {
     body?: never;
     path?: never;
@@ -17855,45 +15349,6 @@ export type ApiRepositoryRetrieveResponses = {
 
 export type ApiRepositoryRetrieveResponse =
     ApiRepositoryRetrieveResponses[keyof ApiRepositoryRetrieveResponses];
-
-export type ApiSiteSubmissionListData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Number of results to return per page.
-         */
-        limit?: number;
-        /**
-         * The initial index from which to return the results.
-         */
-        offset?: number;
-    };
-    url: '/bcap/api/site_submission';
-};
-
-export type ApiSiteSubmissionListResponses = {
-    200: PaginatedSiteSubmissionList;
-};
-
-export type ApiSiteSubmissionListResponse =
-    ApiSiteSubmissionListResponses[keyof ApiSiteSubmissionListResponses];
-
-export type ApiSiteSubmissionRetrieveData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/bcap/api/site_submission/{id}/';
-};
-
-export type ApiSiteSubmissionRetrieveResponses = {
-    200: SiteSubmission;
-};
-
-export type ApiSiteSubmissionRetrieveResponse =
-    ApiSiteSubmissionRetrieveResponses[keyof ApiSiteSubmissionRetrieveResponses];
 
 export type ApiSiteVisitListData = {
     body?: never;

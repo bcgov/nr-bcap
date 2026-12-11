@@ -9,7 +9,12 @@ from bcap.services.message.message_service import MessageService, NoAuthorContri
 from bcap.util.aliases.bcap_message import BcapMessageAliases as A
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import RequirementRow, build_permit, make_requirement
+from tests.permit_fixtures import (
+    RequirementRow,
+    build_permit,
+    build_service_request,
+    make_requirement,
+)
 from tests.services.contributor_fixtures import (
     make_contributor,
     make_party,
@@ -48,7 +53,7 @@ class BcapMessagePrepareTests(TestCase):
         cls.branch = ContributorService().archaeology_branch_id()
         # Filed by the applicant under no company, so posting to it clears the
         # edit gate prepare_create_payload ends on.
-        cls.permit = builder.make_resource("permit_application")
+        cls.permit = build_service_request(builder, "Prep SR")
         ResourceInstance.objects.filter(pk=cls.permit.pk).update(
             principaluser=cls.applicant
         )
@@ -276,9 +281,9 @@ class BcapMessageAddressableTests(TestCase):
         cls.staff2, cls.staff2_contrib = make_party(
             builder, "addrstaff2", "Bob", "Backstaf", internal=True
         )
-        cls.permit = build_permit(builder, "Addressed", organization=cls.acme)
+        cls.permit = build_service_request(builder, "Addressed", organization=cls.acme)
         cls.requirement = make_requirement(builder, "Addressed req")
-        cls.permit_with_req = build_permit(
+        cls.permit_with_req = build_service_request(
             builder,
             "Addressed with req",
             [RequirementRow(cls.requirement)],

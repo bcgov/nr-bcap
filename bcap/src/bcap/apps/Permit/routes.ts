@@ -61,15 +61,6 @@ const routes = [
         },
     },
     {
-        path: arches.urls.plugin('submissions/alterationsModule'),
-        name: 'alterationsModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/AlterationsModule/AlterationsModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
         path: arches.urls.plugin('submissions/baseModule'),
         name: 'baseModule',
         component: () =>
@@ -148,24 +139,6 @@ const routes = [
         },
     },
     {
-        path: arches.urls.plugin('submissions/inspectionModule'),
-        name: 'inspectionModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/InspectionModule/InspectionModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
-        path: arches.urls.plugin('submissions/investigationModule'),
-        name: 'investigationModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/InvestigationModule/InvestigationModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
         path: arches.urls.plugin('submissions/methodsModule'),
         name: 'methodsModule',
         component: () =>
@@ -219,7 +192,6 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     checklist: string;
     editchecklist: string;
     moduleReview: string;
-    alterationsModule: string;
     baseModule: string;
     hcaPermitInfo: string;
     internalHcaPermitInfo: string;
@@ -242,8 +214,6 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     hcaPermitReferencesCertification: string;
     internalHcaPermitReferencesCertification: string;
     collectionModule: string;
-    inspectionModule: string;
-    investigationModule: string;
     methodsModule: string;
     recordingsModule: string;
     documentSubmission: string;
@@ -257,7 +227,6 @@ const routeNames: ExternalPermitRouteNamesType = {
     checklist: 'Checklist',
     editchecklist: 'EditChecklist',
     moduleReview: 'moduleReview',
-    alterationsModule: 'alterationsModule',
     baseModule: 'baseModule',
     hcaPermitInfo: 'hcaPermitInfo',
     internalHcaPermitInfo: 'internalHcaPermitInfo',
@@ -281,8 +250,6 @@ const routeNames: ExternalPermitRouteNamesType = {
     internalHcaPermitReferencesCertification:
         'internalHcaPermitReferencesCertification',
     collectionModule: 'collectionModule',
-    inspectionModule: 'inspectionModule',
-    investigationModule: 'investigationModule',
     methodsModule: 'methodsModule',
     recordingsModule: 'recordingsModule',
     documentSubmission: 'documentSubmission',

@@ -40,7 +40,6 @@ EXCLUDED_RESOURCE_MODELS = {
     "hca_permit",
     "repository",
     "site_visit",
-    "site_submission",
     "hria_discontinued_data",
     "archaeological_site",
 }

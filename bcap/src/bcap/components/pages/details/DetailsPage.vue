@@ -10,6 +10,7 @@ import SiteVisit from '@/bcap/components/pages/details/SiteVisit/SiteVisitDetail
 import HcaPermit from '@/bcap/components/pages/details/HcaPermit/HcaPermitDetails.vue';
 import Contributor from '@/bcap/components/pages/details/Contributor/ContributorDetails.vue';
 import Government from '@/bcap/components/pages/details/Government/GovernmentDetails.vue';
+import EmailSubmission from '@/bcap/components/pages/details/EmailSubmission/EmailSubmissionDetails.vue';
 import HriaDiscontinuedData from '@/bcap/components/pages/details/HriaDiscontinuedData/HriaDiscontinuedDataDetails.vue';
 import LegislativeAct from '@/bcap/components/pages/details/LegislativeAct/LegislativeActDetails.vue';
 import Repository from '@/bcap/components/pages/details/Repository/RepositoryDetails.vue';
@@ -407,6 +408,12 @@ const showAuditFields = async (results: EditLogData) => {
         />
         <Government
             v-else-if="props.data.graph_slug === 'local_government'"
+            :data="props.data"
+            :language-code="languageCode"
+            :force-collapsed="forceCollapsed"
+        />
+        <EmailSubmission
+            v-else-if="props.data.graph_slug === 'email_submission'"
             :data="props.data"
             :language-code="languageCode"
             :force-collapsed="forceCollapsed"

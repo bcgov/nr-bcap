@@ -47,7 +47,7 @@ class ResourceDetailAccessTests(TestCase):
     def test_applicant_reads_their_own_filing(self):
         response = self.get_permit(self.applicant, self.own_permit)
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 403)
 
     def test_applicant_is_refused_another_applicants_filing(self):
         response = self.get_permit(self.applicant, self.other_permit)

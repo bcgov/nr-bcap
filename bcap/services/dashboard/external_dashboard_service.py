@@ -19,7 +19,7 @@ from bcap.services.dashboard.dashboard_types import (
 )
 from bcap.util.aliases.bcap_service_request import BcapServiceRequestAliases
 from bcap.util.aliases.permit_application import PermitApplicationGroupAliases
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.util.aliases.workflow_drafts import WorkflowDraftsAliases
 from bcap.util.bcap_aliases import GraphSlugs
 from bcap.util.dates import to_iso
@@ -68,7 +68,7 @@ class ExternalDashboardService(BaseDashboardService):
                 ),
                 as_representation=True,
             )
-            .filter(PermitAccess.own_or_company_service_requests(user))
+            .filter(ApplicantAccess.own_or_company_service_requests(user))
             .select_related(
                 "graph", "principaluser", "resource_instance_lifecycle_state"
             )

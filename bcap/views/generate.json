@@ -6,6 +6,7 @@
     "contributor": ["GET"],
     "document": ["GET"],
     "document_submission": ["GET"],
+    "email_submission": ["GET"],
     "hca_permit": ["GET"],
     "hca_permit_application": ["GET"],
     "hria_discontinued_data": ["GET"],

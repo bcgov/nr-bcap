@@ -65,6 +65,22 @@ defineExpose({ isValid });
                     )
                 "
             />
+            <GenericWidget
+                :mode="EDIT"
+                :aliased-node-data="
+                    draftData?.site_recording?.aliased_data
+                        ?.site_recording_other_approach_rationale
+                "
+                graph-slug="hca_permit_application"
+                node-alias="site_recording_other_approach_rationale"
+                @update:aliased-node-data="
+                    updateValue(
+                        $event,
+                        'site_recording_other_approach_rationale',
+                        'site_recording',
+                    )
+                "
+            />
         </FieldSet>
     </Form>
 </template>

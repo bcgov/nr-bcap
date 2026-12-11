@@ -7,10 +7,10 @@ def update_basemap(apps, schema_editor):
     MapLayer.objects.filter(name="streets").delete()
     MapSource.objects.filter(name="mapbox-streets").delete()
     widget = Widget.objects.filter(name="map-widget").first()
-    widget.defaultconfig["basemap"] = "British Columbia Roads"
+    widget.defaultconfig["basemap"] = "BC Basemap"
     widget.save()
     report_template = ReportTemplate.objects.filter(componentname="map-report").first()
-    report_template.defaultconfig["basemap"] = "British Columbia Roads"
+    report_template.defaultconfig["basemap"] = "BC Basemap"
     report_template.save()
 
 

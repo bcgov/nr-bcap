@@ -14,9 +14,6 @@ export interface PermitModule {
 const PERMIT_APPLICATION_MODULES: string[] = [
     GraphSlug.BcapServiceRequest,
     GraphSlug.NoticeOfProjectIntent,
-    GraphSlug.Investigation,
-    GraphSlug.Inspection,
-    GraphSlug.Alteration,
     GraphSlug.DocumentSubmission,
 ];
 
@@ -66,49 +63,6 @@ export const permitModules: PermitModule[] = [
             'Notice submitted to signal the intent to carry out a project under the permit.',
         listItems: [],
         routeName: '',
-        disabled: true,
-    },
-    {
-        id: GraphSlug.Investigation,
-        menuLabel: 'Investigation',
-        title: 'Investigation module',
-        description:
-            'Details regarding the planned archaeological investigation, survey areas, and expected methodology.',
-        listItems: [
-            'Scope of investigation (para)',
-            'First Nations file number (if known)',
-            'Ancestral remains anticipated (boolean)',
-        ],
-        routeName: 'investigationModule',
-        disabled: false,
-    },
-    {
-        id: GraphSlug.Inspection,
-        menuLabel: 'Inspection',
-        title: 'Inspection module',
-        description:
-            'Information regarding site inspections and monitoring requirements.',
-        listItems: [
-            'Development description (description of work contained in inspection module - multiple paragraphs)',
-            'Assessment approach (multiple para)',
-            'First Nations file number (if known)',
-        ],
-        routeName: 'inspectionModule',
-        disabled: true,
-    },
-    {
-        id: GraphSlug.Alteration,
-        menuLabel: 'Alteration',
-        title: 'Alteration module',
-        description:
-            'The alteration module is designed for any projects that include site alterations; disturbing or modifying an archaeological site for development or post-depositional alterations.',
-        listItems: [
-            'Field Directors (list of Contributors)',
-            'Archaeologist to oversee (boolean)',
-            'Oversight approach (multiple para)',
-            'Is this a research permit (boolean)',
-        ],
-        routeName: 'alterationsModule',
         disabled: true,
     },
     {

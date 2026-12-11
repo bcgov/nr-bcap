@@ -321,6 +321,51 @@ export const zNonLocalizedStringAliasedNodeData = z.object({
     details: z.array(z.record(z.string(), z.unknown())).readonly().optional()
 });
 
+export const zEmailSubmissionEmailRecipientAliasedData = z.object({
+    email_recipient: zNonLocalizedStringAliasedNodeData.nullish()
+});
+
+export const zEmailSubmissionEmailRecipientTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailRecipientAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
+export const zEmailSubmissionEmailMetadataAliasedData = z.object({
+    email_recipient: z.array(zEmailSubmissionEmailRecipientTile).nullish(),
+    email_sender: zNonLocalizedStringAliasedNodeData.nullish(),
+    email_date: zDateAliasedNodeData.nullish(),
+    email_subject: zNonLocalizedStringAliasedNodeData.nullish()
+});
+
+export const zEmailSubmissionEmailMetadataTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailMetadataAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHriaDiscontinuedDataUnreviewedAdifRecordAliasedData = z.object({
     unreviewed_adif_record: zBooleanAliasedNodeData.nullish(),
     site_entry_date: zDateAliasedNodeData.nullish(),
@@ -755,6 +800,32 @@ export const zContributorAssociatedOrganizationTile = z.object({
     })).nullish()
 });
 
+export const zEmailSubmissionEmailAttachmentAliasedData = z.object({
+    email_attachment: zFileListAliasedNodeData.nullish(),
+    is_site_update_form: zBooleanAliasedNodeData.nullish(),
+    extracted_data: zNonLocalizedStringAliasedNodeData.nullish(),
+    associated_arch_site: zResourceInstanceAliasedNodeData.nullish(),
+    associated_site_visit_n1: zResourceInstanceAliasedNodeData.nullish(),
+    associated_permit: zResourceInstanceAliasedNodeData.nullish()
+});
+
+export const zEmailSubmissionEmailAttachmentTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailAttachmentAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAdditionalRepositoryAliasedData = z.object({
     additional_repository: zResourceInstanceAliasedNodeData.nullish()
 });
@@ -917,7 +988,8 @@ export const zProcessRequirementIsTemplateRequirementAliasedData = z.object({
     is_internal_requirement: zBooleanAliasedNodeData.nullable(),
     workflow_slug: zNonLocalizedStringAliasedNodeData.nullish(),
     default_target_processing_time: zNumberAliasedNodeData.nullish(),
-    graph_slug: zNonLocalizedStringAliasedNodeData.nullish()
+    graph_slug: zNonLocalizedStringAliasedNodeData.nullish(),
+    complete_label: zNonLocalizedStringAliasedNodeData.nullish()
 });
 
 export const zProcessRequirementIsTemplateRequirementTile = z.object({
@@ -1165,52 +1237,6 @@ export const zDocumentAuthorsTile = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsAliasedData = z.object({
-    submission_documents: zFileListAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionSubmissionDocumentsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDocumentsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmissionDetailsAliasedData = z.object({
-    submission_documents: zSiteSubmissionSubmissionDocumentsTile.nullish(),
-    submitting_government: zResourceInstanceAliasedNodeData.nullable(),
-    submission_date: zDateAliasedNodeData.nullable(),
-    assigned_to: zResourceInstanceAliasedNodeData.nullish(),
-    completion_date: zDateAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionSubmissionDetailsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDetailsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteVisitPublicationReferenceAliasedData = z.object({
     publication_reference: zResourceInstanceListAliasedNodeData.nullish()
 });
@@ -1285,258 +1311,6 @@ export const zStringAliasedNodeData = z.object({
     }).nullable(),
     display_value: z.string().readonly().optional(),
     details: z.array(z.record(z.string(), z.unknown())).readonly().optional()
-});
-
-export const zAlterationAlterationIdentificationAliasedData = z.object({
-    alteration_identification: zStringAliasedNodeData.nullable()
-});
-
-export const zAlterationAlterationIdentificationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationAlterationIdentificationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationMaterialCollectionAliasedData = z.object({
-    collection_approach: zStringAliasedNodeData.nullish(),
-    collection_approach_details: zStringAliasedNodeData.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeData.nullish(),
-    details_of_collected_materials: zStringAliasedNodeData.nullish(),
-    details_of_collected_samples: zStringAliasedNodeData.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeData.nullish()
-});
-
-export const zAlterationMaterialCollectionTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationMaterialCollectionAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationMethodologyAliasedData = z.object({
-    methods_alignment: zStringAliasedNodeData.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeData.nullish(),
-    other_field_methods: zStringAliasedNodeData.nullish(),
-    data_analysis_methods: zStringAliasedNodeData.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeData.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeData.nullish(),
-    winter_assessment_methods: zStringAliasedNodeData.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeData.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeData.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeData.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeData.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeData.nullish(),
-    has_arch_potential: zBooleanAliasedNodeData.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeData.nullish(),
-    arch_potential_approach: zStringAliasedNodeData.nullish(),
-    survey_coverage_approach: zStringAliasedNodeData.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeData.nullish()
-});
-
-export const zAlterationMethodologyTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationMethodologyAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationRecordingsAliasedData = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeData.nullish(),
-    other_recording_approaches: zStringAliasedNodeData.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeData.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeData.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeData.nullish(),
-    has_wet_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeData.nullish(),
-    has_historical_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeData.nullish(),
-    has_site_flagging: zBooleanAliasedNodeData.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeData.nullish(),
-    additional_recording_information: zStringAliasedNodeData.nullish()
-});
-
-export const zAlterationRecordingsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationRecordingsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection1OverviewAliasedData = z.object({
-    arch_workplans_and_schedule_a: zFileListAliasedNodeData.nullish(),
-    are_chance_finds_expected: zBooleanAliasedNodeData.nullish(),
-    assessment_approach: zStringAliasedNodeData.nullish(),
-    related_assessments: zStringAliasedNodeData.nullish(),
-    hip_objectives: zStringAliasedNodeData.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeData.nullish(),
-    hip_study_details: zStringAliasedNodeData.nullish(),
-    mitigation_measures: zStringAliasedNodeData.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeData.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeData.nullish()
-});
-
-export const zAlterationSection1OverviewTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection1OverviewAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection2PersonnelAliasedData = z.object({
-    permit_deliverables: zStringAliasedNodeData.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeData.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeData.nullish()
-});
-
-export const zAlterationSection2PersonnelTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection2PersonnelAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection6AncestralRemainsAliasedData = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zAlterationSection6AncestralRemainsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection6AncestralRemainsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection7RepositoryAndCurationAliasedData = z.object({
-    is_repository_required: zBooleanAliasedNodeData.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeData.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeData.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeData.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zAlterationSection7RepositoryAndCurationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection7RepositoryAndCurationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationResourceAliasedData = z.object({
-    alteration_identification: zAlterationAlterationIdentificationTile.nullish(),
-    section_1_overview: zAlterationSection1OverviewTile.nullish(),
-    section_2_personnel: zAlterationSection2PersonnelTile.nullish(),
-    methodology: zAlterationMethodologyTile.nullish(),
-    recordings: zAlterationRecordingsTile.nullish(),
-    material_collection: zAlterationMaterialCollectionTile.nullish(),
-    section_6_ancestral_remains: zAlterationSection6AncestralRemainsTile.nullish(),
-    section_7_repository_and_curation: zAlterationSection7RepositoryAndCurationTile.nullish()
-});
-
-export const zAlteration = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zAlterationResourceAliasedData.optional(),
-    graph_has_different_publication: z.boolean().readonly(),
-    name: z.string().readonly().nullable(),
-    descriptors: z.object({
-        en: z.object({
-            name: z.string().optional(),
-            description: z.string().optional(),
-            map_popup: z.string().optional()
-        }).optional()
-    }).readonly().nullable(),
-    legacyid: z.string().readonly().nullable(),
-    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
-    graph: z.uuid().nullish(),
-    graph_publication: z.uuid().readonly().nullable(),
-    resource_instance_lifecycle_state: z.uuid().readonly(),
-    principaluser: z.int().readonly().nullable()
 });
 
 export const zArchaeologicalSiteAuthorityAliasedData = z.object({
@@ -2030,7 +1804,8 @@ export const zBcapServiceRequestServiceRequestContactsAliasedData = z.object({
     responsible_organization: zResourceInstanceAliasedNodeData.nullish(),
     has_retained_archaeologist: zBooleanAliasedNodeData.nullish(),
     application_archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    rationale_for_no_archaeologist: zStringAliasedNodeData.nullish()
+    rationale_for_no_archaeologist: zStringAliasedNodeData.nullish(),
+    additional_resources: zResourceInstanceListAliasedNodeData.nullish()
 });
 
 export const zBcapServiceRequestServiceRequestContactsTile = z.object({
@@ -2280,6 +2055,53 @@ export const zDocumentSubmissionSubmissionPhotographsTile = z.object({
         timestamp: z.string().nullish(),
         reviewtimestamp: z.string().nullish()
     })).nullish()
+});
+
+export const zEmailSubmissionSubmissionInternalNotesAliasedData = z.object({
+    submission_internal_notes: zStringAliasedNodeData.nullish()
+});
+
+export const zEmailSubmissionSubmissionInternalNotesTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionSubmissionInternalNotesAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
+export const zEmailSubmissionResourceAliasedData = z.object({
+    email_metadata: zEmailSubmissionEmailMetadataTile.nullish(),
+    email_attachment: z.array(zEmailSubmissionEmailAttachmentTile).nullish(),
+    submission_internal_notes: zEmailSubmissionSubmissionInternalNotesTile.nullish()
+});
+
+export const zEmailSubmission = z.object({
+    resourceinstanceid: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionResourceAliasedData.optional(),
+    graph_has_different_publication: z.boolean().readonly(),
+    name: z.string().readonly().nullable(),
+    descriptors: z.object({
+        en: z.object({
+            name: z.string().optional(),
+            description: z.string().optional(),
+            map_popup: z.string().optional()
+        }).optional()
+    }).readonly().nullable(),
+    legacyid: z.string().readonly().nullable(),
+    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
+    graph: z.uuid().nullish(),
+    graph_publication: z.uuid().readonly().nullable(),
+    resource_instance_lifecycle_state: z.uuid().readonly(),
+    principaluser: z.int().readonly().nullable()
 });
 
 export const zHcaPermitApplicationAffectedArchaeologicalSiteAliasedData = z.object({
@@ -2697,6 +2519,7 @@ export const zHcaPermitApplicationRepositoryCurationTile = z.object({
 export const zHcaPermitApplicationSiteRecordingAliasedData = z.object({
     does_site_recording_align: zBooleanAliasedNodeData.nullish(),
     site_recording_alternate_approach: zStringAliasedNodeData.nullish(),
+    site_recording_other_approach_rationale: zStringAliasedNodeData.nullish(),
     excavation_description: zStringAliasedNodeData.nullish(),
     does_excavation_align: zBooleanAliasedNodeData.nullish(),
     excavation_alternate_approach: zStringAliasedNodeData.nullish(),
@@ -2889,510 +2712,6 @@ export const zHriaDiscontinuedDataSiteDimensionsTile = z.object({
         timestamp: z.string().nullish(),
         reviewtimestamp: z.string().nullish()
     })).nullish()
-});
-
-export const zInspectionInspectionIdentificationAliasedData = z.object({
-    inspection_identification: zStringAliasedNodeData.nullable()
-});
-
-export const zInspectionInspectionIdentificationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionInspectionIdentificationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionMaterialCollectionAliasedData = z.object({
-    collection_approach: zStringAliasedNodeData.nullish(),
-    collection_approach_details: zStringAliasedNodeData.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeData.nullish(),
-    details_of_collected_materials: zStringAliasedNodeData.nullish(),
-    details_of_collected_samples: zStringAliasedNodeData.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeData.nullish()
-});
-
-export const zInspectionMaterialCollectionTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionMaterialCollectionAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionMethodologyAliasedData = z.object({
-    methods_alignment: zStringAliasedNodeData.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeData.nullish(),
-    other_field_methods: zStringAliasedNodeData.nullish(),
-    data_analysis_methods: zStringAliasedNodeData.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeData.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeData.nullish(),
-    winter_assessment_methods: zStringAliasedNodeData.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeData.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeData.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeData.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeData.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeData.nullish(),
-    has_arch_potential: zBooleanAliasedNodeData.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeData.nullish(),
-    arch_potential_approach: zStringAliasedNodeData.nullish(),
-    survey_coverage_approach: zStringAliasedNodeData.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeData.nullish()
-});
-
-export const zInspectionMethodologyTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionMethodologyAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionRecordingsAliasedData = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeData.nullish(),
-    other_recording_approaches: zStringAliasedNodeData.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeData.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeData.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeData.nullish(),
-    has_wet_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeData.nullish(),
-    has_historical_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeData.nullish(),
-    has_site_flagging: zBooleanAliasedNodeData.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeData.nullish(),
-    additional_recording_information: zStringAliasedNodeData.nullish()
-});
-
-export const zInspectionRecordingsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionRecordingsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection1OverviewAliasedData = z.object({
-    mitigation_measures: zStringAliasedNodeData.nullish(),
-    hip_objectives: zStringAliasedNodeData.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeData.nullish(),
-    hip_study_details: zStringAliasedNodeData.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeData.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeData.nullish(),
-    related_assessments: zStringAliasedNodeData.nullish(),
-    are_chance_finds_expected: zBooleanAliasedNodeData.nullish(),
-    assessment_approach: zStringAliasedNodeData.nullish(),
-    arch_workplans_and_schedule_a: zFileListAliasedNodeData.nullish()
-});
-
-export const zInspectionSection1OverviewTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection1OverviewAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection2PersonnelAliasedData = z.object({
-    permit_deliverables: zStringAliasedNodeData.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeData.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeData.nullish()
-});
-
-export const zInspectionSection2PersonnelTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection2PersonnelAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection6AncestralRemainsAliasedData = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zInspectionSection6AncestralRemainsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection6AncestralRemainsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection7RepositoryAndCurationAliasedData = z.object({
-    is_repository_required: zBooleanAliasedNodeData.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeData.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeData.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeData.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zInspectionSection7RepositoryAndCurationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection7RepositoryAndCurationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionResourceAliasedData = z.object({
-    inspection_identification: zInspectionInspectionIdentificationTile.nullish(),
-    section_1_overview: zInspectionSection1OverviewTile.nullish(),
-    section_2_personnel: zInspectionSection2PersonnelTile.nullish(),
-    methodology: zInspectionMethodologyTile.nullish(),
-    recordings: zInspectionRecordingsTile.nullish(),
-    material_collection: zInspectionMaterialCollectionTile.nullish(),
-    section_6_ancestral_remains: zInspectionSection6AncestralRemainsTile.nullish(),
-    section_7_repository_and_curation: zInspectionSection7RepositoryAndCurationTile.nullish()
-});
-
-export const zInspection = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zInspectionResourceAliasedData.optional(),
-    graph_has_different_publication: z.boolean().readonly(),
-    name: z.string().readonly().nullable(),
-    descriptors: z.object({
-        en: z.object({
-            name: z.string().optional(),
-            description: z.string().optional(),
-            map_popup: z.string().optional()
-        }).optional()
-    }).readonly().nullable(),
-    legacyid: z.string().readonly().nullable(),
-    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
-    graph: z.uuid().nullish(),
-    graph_publication: z.uuid().readonly().nullable(),
-    resource_instance_lifecycle_state: z.uuid().readonly(),
-    principaluser: z.int().readonly().nullable()
-});
-
-export const zInvestigationInvestigationIdentificationAliasedData = z.object({
-    investigation_identification: zStringAliasedNodeData.nullable()
-});
-
-export const zInvestigationInvestigationIdentificationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationInvestigationIdentificationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationMaterialCollectionAliasedData = z.object({
-    collection_approach: zStringAliasedNodeData.nullish(),
-    collection_approach_details: zStringAliasedNodeData.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeData.nullish(),
-    details_of_collected_materials: zStringAliasedNodeData.nullish(),
-    details_of_collected_samples: zStringAliasedNodeData.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeData.nullish()
-});
-
-export const zInvestigationMaterialCollectionTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationMaterialCollectionAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationMethodologyAliasedData = z.object({
-    methods_alignment: zStringAliasedNodeData.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeData.nullish(),
-    other_field_methods: zStringAliasedNodeData.nullish(),
-    data_analysis_methods: zStringAliasedNodeData.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeData.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeData.nullish(),
-    winter_assessment_methods: zStringAliasedNodeData.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeData.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeData.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeData.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeData.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeData.nullish(),
-    has_arch_potential: zBooleanAliasedNodeData.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeData.nullish(),
-    arch_potential_approach: zStringAliasedNodeData.nullish(),
-    survey_coverage_approach: zStringAliasedNodeData.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeData.nullish()
-});
-
-export const zInvestigationMethodologyTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationMethodologyAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationRecordingsAliasedData = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeData.nullish(),
-    other_recording_approaches: zStringAliasedNodeData.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeData.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeData.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeData.nullish(),
-    has_wet_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeData.nullish(),
-    has_historical_sites: zBooleanAliasedNodeData.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeData.nullish(),
-    has_site_flagging: zBooleanAliasedNodeData.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeData.nullish(),
-    additional_recording_information: zStringAliasedNodeData.nullish()
-});
-
-export const zInvestigationRecordingsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationRecordingsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection1OverviewAliasedData = z.object({
-    are_chance_finds_expected: zBooleanAliasedNodeData.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeData.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeData.nullish(),
-    hip_study_details: zStringAliasedNodeData.nullish(),
-    arch_workplans_and_schedule_a: zFileListAliasedNodeData.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeData.nullish(),
-    related_assessments: zStringAliasedNodeData.nullish(),
-    hip_objectives: zStringAliasedNodeData.nullish(),
-    mitigation_measures: zStringAliasedNodeData.nullish(),
-    assessment_approach: zStringAliasedNodeData.nullish()
-});
-
-export const zInvestigationSection1OverviewTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection1OverviewAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection2PersonnelAliasedData = z.object({
-    permit_deliverables: zStringAliasedNodeData.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeData.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeData.nullish()
-});
-
-export const zInvestigationSection2PersonnelTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection2PersonnelAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection6AncestralRemainsAliasedData = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeData.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeData.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zInvestigationSection6AncestralRemainsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection6AncestralRemainsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection7RepositoryAndCurationAliasedData = z.object({
-    is_repository_required: zBooleanAliasedNodeData.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeData.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeData.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeData.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeData.nullish()
-});
-
-export const zInvestigationSection7RepositoryAndCurationTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection7RepositoryAndCurationAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationResourceAliasedData = z.object({
-    investigation_identification: zInvestigationInvestigationIdentificationTile.nullish(),
-    section_1_overview: zInvestigationSection1OverviewTile.nullish(),
-    section_2_personnel: zInvestigationSection2PersonnelTile.nullish(),
-    methodology: zInvestigationMethodologyTile.nullish(),
-    recordings: zInvestigationRecordingsTile.nullish(),
-    material_collection: zInvestigationMaterialCollectionTile.nullish(),
-    section_6_ancestral_remains: zInvestigationSection6AncestralRemainsTile.nullish(),
-    section_7_repository_and_curation: zInvestigationSection7RepositoryAndCurationTile.nullish()
-});
-
-export const zInvestigation = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zInvestigationResourceAliasedData.optional(),
-    graph_has_different_publication: z.boolean().readonly(),
-    name: z.string().readonly().nullable(),
-    descriptors: z.object({
-        en: z.object({
-            name: z.string().optional(),
-            description: z.string().optional(),
-            map_popup: z.string().optional()
-        }).optional()
-    }).readonly().nullable(),
-    legacyid: z.string().readonly().nullable(),
-    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
-    graph: z.uuid().nullish(),
-    graph_publication: z.uuid().readonly().nullable(),
-    resource_instance_lifecycle_state: z.uuid().readonly(),
-    principaluser: z.int().readonly().nullable()
 });
 
 export const zLegislativeActAuthorityAliasedData = z.object({
@@ -3665,6 +2984,13 @@ export const zPaginatedDocumentList = z.object({
     next: z.url().nullish(),
     previous: z.url().nullish(),
     results: z.array(zDocument)
+});
+
+export const zPaginatedEmailSubmissionList = z.object({
+    count: z.int(),
+    next: z.url().nullish(),
+    previous: z.url().nullish(),
+    results: z.array(zEmailSubmission)
 });
 
 export const zPaginatedHcaPermitApplicationList = z.object({
@@ -4453,133 +3779,6 @@ export const zPaginatedRepositoryList = z.object({
     next: z.url().nullish(),
     previous: z.url().nullish(),
     results: z.array(zRepository)
-});
-
-export const zSiteSubmissionCommentsToLgAliasedData = z.object({
-    comments_to_lg: zStringAliasedNodeData.nullish(),
-    recipients: zResourceInstanceListAliasedNodeData.nullish(),
-    delivery_date: zDateAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionCommentsToLgTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionCommentsToLgAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteAliasedData = z.object({
-    archaeological_site: zResourceInstanceAliasedNodeData.nullish(),
-    comments_to_lg: z.array(zSiteSubmissionCommentsToLgTile).nullish(),
-    requested_operation: zReferenceAliasedNodeDataRequired.nullable(),
-    operation_details: zStringAliasedNodeData.nullish(),
-    submission_type: zReferenceAliasedNodeData.nullish(),
-    information_provided: zConceptAliasedNodeData.nullish(),
-    alternate_bcap_asignee: zResourceInstanceAliasedNodeData.nullish(),
-    site_submission_internal_notes: zStringAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionArchaeologicalSiteAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmissionInternalNotesAliasedData = z.object({
-    submission_internal_notes: zStringAliasedNodeData.nullish()
-});
-
-export const zSiteSubmissionSubmissionInternalNotesTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionInternalNotesAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmittedSitesAliasedData = z.object({
-    archaeological_site: z.array(zSiteSubmissionArchaeologicalSiteTile).nullish(),
-    total_number_submitted: zNumberAliasedNodeDataMin0.nullable()
-});
-
-export const zSiteSubmissionSubmittedSitesTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmittedSitesAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionResourceAliasedData = z.object({
-    submission_details: zSiteSubmissionSubmissionDetailsTile.nullish(),
-    submitted_sites: zSiteSubmissionSubmittedSitesTile.nullish(),
-    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTile.nullish()
-});
-
-export const zSiteSubmission = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionResourceAliasedData.optional(),
-    graph_has_different_publication: z.boolean().readonly(),
-    name: z.string().readonly().nullable(),
-    descriptors: z.object({
-        en: z.object({
-            name: z.string().optional(),
-            description: z.string().optional(),
-            map_popup: z.string().optional()
-        }).optional()
-    }).readonly().nullable(),
-    legacyid: z.string().readonly().nullable(),
-    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
-    graph: z.uuid().nullish(),
-    graph_publication: z.uuid().readonly().nullable(),
-    resource_instance_lifecycle_state: z.uuid().readonly(),
-    principaluser: z.int().readonly().nullable()
-});
-
-export const zPaginatedSiteSubmissionList = z.object({
-    count: z.int(),
-    next: z.url().nullish(),
-    previous: z.url().nullish(),
-    results: z.array(zSiteSubmission)
 });
 
 export const zSiteVisitAdditionalSiteTypologyAliasedData = z.object({
@@ -5929,11 +5128,8 @@ export const zSiteVisitResourceAliasedData = z.object({
  */
 export const zDraftPayload = z.object({
     data: z.union([
-        zAlterationResourceAliasedData,
         zDocumentSubmissionResourceAliasedData,
         zInformationRequestResourceAliasedData,
-        zInspectionResourceAliasedData,
-        zInvestigationResourceAliasedData,
         zNoticeOfProjectIntentResourceAliasedData,
         zPermitApplicationResourceAliasedData,
         zSiteVisitResourceAliasedData
@@ -5953,11 +5149,8 @@ export const zDraftPayload = z.object({
  */
 export const zDraftRecord = z.object({
     data: z.union([
-        zAlterationResourceAliasedData,
         zDocumentSubmissionResourceAliasedData,
         zInformationRequestResourceAliasedData,
-        zInspectionResourceAliasedData,
-        zInvestigationResourceAliasedData,
         zNoticeOfProjectIntentResourceAliasedData,
         zPermitApplicationResourceAliasedData,
         zSiteVisitResourceAliasedData
@@ -5981,11 +5174,8 @@ export const zDraftRecord = z.object({
  */
 export const zPatchedDraftPayload = z.object({
     data: z.union([
-        zAlterationResourceAliasedData,
         zDocumentSubmissionResourceAliasedData,
         zInformationRequestResourceAliasedData,
-        zInspectionResourceAliasedData,
-        zInvestigationResourceAliasedData,
         zNoticeOfProjectIntentResourceAliasedData,
         zPermitApplicationResourceAliasedData,
         zSiteVisitResourceAliasedData
@@ -6019,11 +5209,8 @@ export const zSiteVisit = z.object({
 });
 
 export const zModuleHost = z.union([
-    zAlteration,
     zDocumentSubmission,
     zInformationRequest,
-    zInspection,
-    zInvestigation,
     zNoticeOfProjectIntent,
     zSiteVisit
 ]);
@@ -6382,6 +5569,51 @@ export const zNonLocalizedStringAliasedNodeDataWritable = z.object({
     node_value: z.string().nullable()
 });
 
+export const zEmailSubmissionEmailRecipientAliasedDataWritable = z.object({
+    email_recipient: zNonLocalizedStringAliasedNodeDataWritable.nullish()
+});
+
+export const zEmailSubmissionEmailRecipientTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailRecipientAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
+export const zEmailSubmissionEmailMetadataAliasedDataWritable = z.object({
+    email_recipient: z.array(zEmailSubmissionEmailRecipientTileWritable).nullish(),
+    email_sender: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    email_date: zDateAliasedNodeDataWritable.nullish(),
+    email_subject: zNonLocalizedStringAliasedNodeDataWritable.nullish()
+});
+
+export const zEmailSubmissionEmailMetadataTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailMetadataAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHriaDiscontinuedDataUnreviewedAdifRecordAliasedDataWritable = z.object({
     unreviewed_adif_record: zBooleanAliasedNodeDataWritable.nullish(),
     site_entry_date: zDateAliasedNodeDataWritable.nullish(),
@@ -6702,6 +5934,32 @@ export const zContributorAssociatedOrganizationTileWritable = z.object({
     })).nullish()
 });
 
+export const zEmailSubmissionEmailAttachmentAliasedDataWritable = z.object({
+    email_attachment: zFileListAliasedNodeDataWritable.nullish(),
+    is_site_update_form: zBooleanAliasedNodeDataWritable.nullish(),
+    extracted_data: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    associated_arch_site: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    associated_site_visit_n1: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    associated_permit: zResourceInstanceAliasedNodeDataWritable.nullish()
+});
+
+export const zEmailSubmissionEmailAttachmentTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionEmailAttachmentAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAdditionalRepositoryAliasedDataWritable = z.object({
     additional_repository: zResourceInstanceAliasedNodeDataWritable.nullish()
 });
@@ -6864,7 +6122,8 @@ export const zProcessRequirementIsTemplateRequirementAliasedDataWritable = z.obj
     is_internal_requirement: zBooleanAliasedNodeDataWritable.nullable(),
     workflow_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
     default_target_processing_time: zNumberAliasedNodeDataWritable.nullish(),
-    graph_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish()
+    graph_slug: zNonLocalizedStringAliasedNodeDataWritable.nullish(),
+    complete_label: zNonLocalizedStringAliasedNodeDataWritable.nullish()
 });
 
 export const zProcessRequirementIsTemplateRequirementTileWritable = z.object({
@@ -7094,52 +6353,6 @@ export const zDocumentAuthorsTileWritable = z.object({
     })).nullish()
 });
 
-export const zSiteSubmissionSubmissionDocumentsAliasedDataWritable = z.object({
-    submission_documents: zFileListAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionSubmissionDocumentsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDocumentsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmissionDetailsAliasedDataWritable = z.object({
-    submission_documents: zSiteSubmissionSubmissionDocumentsTileWritable.nullish(),
-    submitting_government: zResourceInstanceAliasedNodeDataWritable.nullable(),
-    submission_date: zDateAliasedNodeDataWritable.nullable(),
-    assigned_to: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    completion_date: zDateAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionSubmissionDetailsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionDetailsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
 export const zSiteVisitPublicationReferenceAliasedDataWritable = z.object({
     publication_reference: zResourceInstanceListAliasedNodeDataWritable.nullish()
 });
@@ -7212,244 +6425,6 @@ export const zStringAliasedNodeDataWritable = z.object({
             direction: z.enum(['ltr', 'rtl']).optional()
         }).optional()
     }).nullable()
-});
-
-export const zAlterationAlterationIdentificationAliasedDataWritable = z.object({
-    alteration_identification: zStringAliasedNodeDataWritable.nullable()
-});
-
-export const zAlterationAlterationIdentificationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationAlterationIdentificationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationMaterialCollectionAliasedDataWritable = z.object({
-    collection_approach: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_details: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_materials: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_samples: zStringAliasedNodeDataWritable.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationMaterialCollectionTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationMaterialCollectionAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationMethodologyAliasedDataWritable = z.object({
-    methods_alignment: zStringAliasedNodeDataWritable.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeDataWritable.nullish(),
-    other_field_methods: zStringAliasedNodeDataWritable.nullish(),
-    data_analysis_methods: zStringAliasedNodeDataWritable.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeDataWritable.nullish(),
-    winter_assessment_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeDataWritable.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_arch_potential: zBooleanAliasedNodeDataWritable.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeDataWritable.nullish(),
-    arch_potential_approach: zStringAliasedNodeDataWritable.nullish(),
-    survey_coverage_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationMethodologyTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationMethodologyAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationRecordingsAliasedDataWritable = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeDataWritable.nullish(),
-    other_recording_approaches: zStringAliasedNodeDataWritable.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeDataWritable.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_wet_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_historical_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_site_flagging: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeDataWritable.nullish(),
-    additional_recording_information: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationRecordingsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationRecordingsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection1OverviewAliasedDataWritable = z.object({
-    arch_workplans_and_schedule_a: zFileListAliasedNodeDataWritable.nullish(),
-    are_chance_finds_expected: zBooleanAliasedNodeDataWritable.nullish(),
-    assessment_approach: zStringAliasedNodeDataWritable.nullish(),
-    related_assessments: zStringAliasedNodeDataWritable.nullish(),
-    hip_objectives: zStringAliasedNodeDataWritable.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    hip_study_details: zStringAliasedNodeDataWritable.nullish(),
-    mitigation_measures: zStringAliasedNodeDataWritable.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeDataWritable.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationSection1OverviewTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection1OverviewAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection2PersonnelAliasedDataWritable = z.object({
-    permit_deliverables: zStringAliasedNodeDataWritable.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationSection2PersonnelTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection2PersonnelAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection6AncestralRemainsAliasedDataWritable = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationSection6AncestralRemainsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection6AncestralRemainsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationSection7RepositoryAndCurationAliasedDataWritable = z.object({
-    is_repository_required: zBooleanAliasedNodeDataWritable.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeDataWritable.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeDataWritable.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zAlterationSection7RepositoryAndCurationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zAlterationSection7RepositoryAndCurationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zAlterationResourceAliasedDataWritable = z.object({
-    alteration_identification: zAlterationAlterationIdentificationTileWritable.nullish(),
-    section_1_overview: zAlterationSection1OverviewTileWritable.nullish(),
-    section_2_personnel: zAlterationSection2PersonnelTileWritable.nullish(),
-    methodology: zAlterationMethodologyTileWritable.nullish(),
-    recordings: zAlterationRecordingsTileWritable.nullish(),
-    material_collection: zAlterationMaterialCollectionTileWritable.nullish(),
-    section_6_ancestral_remains: zAlterationSection6AncestralRemainsTileWritable.nullish(),
-    section_7_repository_and_curation: zAlterationSection7RepositoryAndCurationTileWritable.nullish()
-});
-
-export const zAlterationWritable = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zAlterationResourceAliasedDataWritable.optional(),
-    graph: z.uuid().nullish()
 });
 
 export const zArchaeologicalSiteAuthorityAliasedDataWritable = z.object({
@@ -7929,7 +6904,8 @@ export const zBcapServiceRequestServiceRequestContactsAliasedDataWritable = z.ob
     responsible_organization: zResourceInstanceAliasedNodeDataWritable.nullish(),
     has_retained_archaeologist: zBooleanAliasedNodeDataWritable.nullish(),
     application_archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    rationale_for_no_archaeologist: zStringAliasedNodeDataWritable.nullish()
+    rationale_for_no_archaeologist: zStringAliasedNodeDataWritable.nullish(),
+    additional_resources: zResourceInstanceListAliasedNodeDataWritable.nullish()
 });
 
 export const zBcapServiceRequestServiceRequestContactsTileWritable = z.object({
@@ -8151,6 +7127,39 @@ export const zDocumentSubmissionSubmissionPhotographsTileWritable = z.object({
         timestamp: z.string().nullish(),
         reviewtimestamp: z.string().nullish()
     })).nullish()
+});
+
+export const zEmailSubmissionSubmissionInternalNotesAliasedDataWritable = z.object({
+    submission_internal_notes: zStringAliasedNodeDataWritable.nullish()
+});
+
+export const zEmailSubmissionSubmissionInternalNotesTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionSubmissionInternalNotesAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
+export const zEmailSubmissionResourceAliasedDataWritable = z.object({
+    email_metadata: zEmailSubmissionEmailMetadataTileWritable.nullish(),
+    email_attachment: z.array(zEmailSubmissionEmailAttachmentTileWritable).nullish(),
+    submission_internal_notes: zEmailSubmissionSubmissionInternalNotesTileWritable.nullish()
+});
+
+export const zEmailSubmissionWritable = z.object({
+    resourceinstanceid: z.uuid().nullish(),
+    aliased_data: zEmailSubmissionResourceAliasedDataWritable.optional(),
+    graph: z.uuid().nullish()
 });
 
 export const zHcaPermitApplicationAffectedArchaeologicalSiteAliasedDataWritable = z.object({
@@ -8568,6 +7577,7 @@ export const zHcaPermitApplicationRepositoryCurationTileWritable = z.object({
 export const zHcaPermitApplicationSiteRecordingAliasedDataWritable = z.object({
     does_site_recording_align: zBooleanAliasedNodeDataWritable.nullish(),
     site_recording_alternate_approach: zStringAliasedNodeDataWritable.nullish(),
+    site_recording_other_approach_rationale: zStringAliasedNodeDataWritable.nullish(),
     excavation_description: zStringAliasedNodeDataWritable.nullish(),
     does_excavation_align: zBooleanAliasedNodeDataWritable.nullish(),
     excavation_alternate_approach: zStringAliasedNodeDataWritable.nullish(),
@@ -8746,482 +7756,6 @@ export const zHriaDiscontinuedDataSiteDimensionsTileWritable = z.object({
         timestamp: z.string().nullish(),
         reviewtimestamp: z.string().nullish()
     })).nullish()
-});
-
-export const zInspectionInspectionIdentificationAliasedDataWritable = z.object({
-    inspection_identification: zStringAliasedNodeDataWritable.nullable()
-});
-
-export const zInspectionInspectionIdentificationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionInspectionIdentificationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionMaterialCollectionAliasedDataWritable = z.object({
-    collection_approach: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_details: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_materials: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_samples: zStringAliasedNodeDataWritable.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionMaterialCollectionTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionMaterialCollectionAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionMethodologyAliasedDataWritable = z.object({
-    methods_alignment: zStringAliasedNodeDataWritable.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeDataWritable.nullish(),
-    other_field_methods: zStringAliasedNodeDataWritable.nullish(),
-    data_analysis_methods: zStringAliasedNodeDataWritable.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeDataWritable.nullish(),
-    winter_assessment_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeDataWritable.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_arch_potential: zBooleanAliasedNodeDataWritable.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeDataWritable.nullish(),
-    arch_potential_approach: zStringAliasedNodeDataWritable.nullish(),
-    survey_coverage_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionMethodologyTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionMethodologyAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionRecordingsAliasedDataWritable = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeDataWritable.nullish(),
-    other_recording_approaches: zStringAliasedNodeDataWritable.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeDataWritable.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_wet_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_historical_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_site_flagging: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeDataWritable.nullish(),
-    additional_recording_information: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionRecordingsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionRecordingsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection1OverviewAliasedDataWritable = z.object({
-    mitigation_measures: zStringAliasedNodeDataWritable.nullish(),
-    hip_objectives: zStringAliasedNodeDataWritable.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    hip_study_details: zStringAliasedNodeDataWritable.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeDataWritable.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    related_assessments: zStringAliasedNodeDataWritable.nullish(),
-    are_chance_finds_expected: zBooleanAliasedNodeDataWritable.nullish(),
-    assessment_approach: zStringAliasedNodeDataWritable.nullish(),
-    arch_workplans_and_schedule_a: zFileListAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionSection1OverviewTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection1OverviewAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection2PersonnelAliasedDataWritable = z.object({
-    permit_deliverables: zStringAliasedNodeDataWritable.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionSection2PersonnelTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection2PersonnelAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection6AncestralRemainsAliasedDataWritable = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionSection6AncestralRemainsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection6AncestralRemainsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionSection7RepositoryAndCurationAliasedDataWritable = z.object({
-    is_repository_required: zBooleanAliasedNodeDataWritable.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeDataWritable.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeDataWritable.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInspectionSection7RepositoryAndCurationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInspectionSection7RepositoryAndCurationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInspectionResourceAliasedDataWritable = z.object({
-    inspection_identification: zInspectionInspectionIdentificationTileWritable.nullish(),
-    section_1_overview: zInspectionSection1OverviewTileWritable.nullish(),
-    section_2_personnel: zInspectionSection2PersonnelTileWritable.nullish(),
-    methodology: zInspectionMethodologyTileWritable.nullish(),
-    recordings: zInspectionRecordingsTileWritable.nullish(),
-    material_collection: zInspectionMaterialCollectionTileWritable.nullish(),
-    section_6_ancestral_remains: zInspectionSection6AncestralRemainsTileWritable.nullish(),
-    section_7_repository_and_curation: zInspectionSection7RepositoryAndCurationTileWritable.nullish()
-});
-
-export const zInspectionWritable = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zInspectionResourceAliasedDataWritable.optional(),
-    graph: z.uuid().nullish()
-});
-
-export const zInvestigationInvestigationIdentificationAliasedDataWritable = z.object({
-    investigation_identification: zStringAliasedNodeDataWritable.nullable()
-});
-
-export const zInvestigationInvestigationIdentificationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationInvestigationIdentificationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationMaterialCollectionAliasedDataWritable = z.object({
-    collection_approach: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_details: zStringAliasedNodeDataWritable.nullish(),
-    collection_approach_additional_comments: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_materials: zStringAliasedNodeDataWritable.nullish(),
-    details_of_collected_samples: zStringAliasedNodeDataWritable.nullish(),
-    additional_collection_and_sampling_details: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationMaterialCollectionTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationMaterialCollectionAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationMethodologyAliasedDataWritable = z.object({
-    methods_alignment: zStringAliasedNodeDataWritable.nullish(),
-    has_pre_field_research: zBooleanAliasedNodeDataWritable.nullish(),
-    other_field_methods: zStringAliasedNodeDataWritable.nullish(),
-    data_analysis_methods: zStringAliasedNodeDataWritable.nullish(),
-    field_transport_and_lab_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_winter_assessments: zBooleanAliasedNodeDataWritable.nullish(),
-    winter_assessment_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_machine_assisted_inspection: zBooleanAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_approach: zStringAliasedNodeDataWritable.nullish(),
-    machine_assisted_inspection_methods: zStringAliasedNodeDataWritable.nullish(),
-    has_subsurface_testing: zBooleanAliasedNodeDataWritable.nullish(),
-    subsurface_testing_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_arch_potential: zBooleanAliasedNodeDataWritable.nullish(),
-    arch_bearing_sediment: zStringAliasedNodeDataWritable.nullish(),
-    arch_potential_approach: zStringAliasedNodeDataWritable.nullish(),
-    survey_coverage_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_survey_coverage: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationMethodologyTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationMethodologyAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationRecordingsAliasedDataWritable = z.object({
-    is_excavation_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_excavation_approach: zStringAliasedNodeDataWritable.nullish(),
-    other_recording_approaches: zStringAliasedNodeDataWritable.nullish(),
-    has_cmt_survey: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_cmt_approach: zStringAliasedNodeDataWritable.nullish(),
-    is_rock_art_recording_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_rock_art_recording_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_wet_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_wet_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_historical_sites: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_historical_sites_approach: zStringAliasedNodeDataWritable.nullish(),
-    has_site_flagging: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_site_flagging_approach: zStringAliasedNodeDataWritable.nullish(),
-    additional_recording_information: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationRecordingsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationRecordingsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection1OverviewAliasedDataWritable = z.object({
-    are_chance_finds_expected: zBooleanAliasedNodeDataWritable.nullish(),
-    affected_sites: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    are_ancestral_remains_anticipated: zBooleanAliasedNodeDataWritable.nullish(),
-    hip_study_details: zStringAliasedNodeDataWritable.nullish(),
-    arch_workplans_and_schedule_a: zFileListAliasedNodeDataWritable.nullish(),
-    relevant_arch_studies: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    related_assessments: zStringAliasedNodeDataWritable.nullish(),
-    hip_objectives: zStringAliasedNodeDataWritable.nullish(),
-    mitigation_measures: zStringAliasedNodeDataWritable.nullish(),
-    assessment_approach: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationSection1OverviewTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection1OverviewAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection2PersonnelAliasedDataWritable = z.object({
-    permit_deliverables: zStringAliasedNodeDataWritable.nullish(),
-    field_directors: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    overseeing_archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    is_hca_compliant: zBooleanAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationSection2PersonnelTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection2PersonnelAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection6AncestralRemainsAliasedDataWritable = z.object({
-    ancestral_remains_approach_compliant: zBooleanAliasedNodeDataWritable.nullish(),
-    alternate_ancestral_remains_approach: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_methods: zStringAliasedNodeDataWritable.nullish(),
-    ancestral_remains_approach_additional_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationSection6AncestralRemainsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection6AncestralRemainsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationSection7RepositoryAndCurationAliasedDataWritable = z.object({
-    is_repository_required: zBooleanAliasedNodeDataWritable.nullish(),
-    destination_repository: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    has_repository_been_contacted: zBooleanAliasedNodeDataWritable.nullish(),
-    has_repository_agreement: zBooleanAliasedNodeDataWritable.nullish(),
-    additional_repository_and_curation_comments: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zInvestigationSection7RepositoryAndCurationTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zInvestigationSection7RepositoryAndCurationAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zInvestigationResourceAliasedDataWritable = z.object({
-    investigation_identification: zInvestigationInvestigationIdentificationTileWritable.nullish(),
-    section_1_overview: zInvestigationSection1OverviewTileWritable.nullish(),
-    section_2_personnel: zInvestigationSection2PersonnelTileWritable.nullish(),
-    methodology: zInvestigationMethodologyTileWritable.nullish(),
-    recordings: zInvestigationRecordingsTileWritable.nullish(),
-    material_collection: zInvestigationMaterialCollectionTileWritable.nullish(),
-    section_6_ancestral_remains: zInvestigationSection6AncestralRemainsTileWritable.nullish(),
-    section_7_repository_and_curation: zInvestigationSection7RepositoryAndCurationTileWritable.nullish()
-});
-
-export const zInvestigationWritable = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zInvestigationResourceAliasedDataWritable.optional(),
-    graph: z.uuid().nullish()
 });
 
 export const zLegislativeActAuthorityAliasedDataWritable = z.object({
@@ -9466,6 +8000,13 @@ export const zPaginatedDocumentListWritable = z.object({
     next: z.url().nullish(),
     previous: z.url().nullish(),
     results: z.array(zDocumentWritable)
+});
+
+export const zPaginatedEmailSubmissionListWritable = z.object({
+    count: z.int(),
+    next: z.url().nullish(),
+    previous: z.url().nullish(),
+    results: z.array(zEmailSubmissionWritable)
 });
 
 export const zPaginatedHcaPermitApplicationListWritable = z.object({
@@ -10170,119 +8711,6 @@ export const zPaginatedRepositoryListWritable = z.object({
     next: z.url().nullish(),
     previous: z.url().nullish(),
     results: z.array(zRepositoryWritable)
-});
-
-export const zSiteSubmissionCommentsToLgAliasedDataWritable = z.object({
-    comments_to_lg: zStringAliasedNodeDataWritable.nullish(),
-    recipients: zResourceInstanceListAliasedNodeDataWritable.nullish(),
-    delivery_date: zDateAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionCommentsToLgTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionCommentsToLgAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteAliasedDataWritable = z.object({
-    archaeological_site: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    comments_to_lg: z.array(zSiteSubmissionCommentsToLgTileWritable).nullish(),
-    requested_operation: zReferenceAliasedNodeDataRequiredWritable.nullable(),
-    operation_details: zStringAliasedNodeDataWritable.nullish(),
-    submission_type: zReferenceAliasedNodeDataWritable.nullish(),
-    information_provided: zConceptAliasedNodeDataWritable.nullish(),
-    alternate_bcap_asignee: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    site_submission_internal_notes: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionArchaeologicalSiteTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionArchaeologicalSiteAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmissionInternalNotesAliasedDataWritable = z.object({
-    submission_internal_notes: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zSiteSubmissionSubmissionInternalNotesTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmissionInternalNotesAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionSubmittedSitesAliasedDataWritable = z.object({
-    archaeological_site: z.array(zSiteSubmissionArchaeologicalSiteTileWritable).nullish(),
-    total_number_submitted: zNumberAliasedNodeDataMin0Writable.nullable()
-});
-
-export const zSiteSubmissionSubmittedSitesTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionSubmittedSitesAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zSiteSubmissionResourceAliasedDataWritable = z.object({
-    submission_details: zSiteSubmissionSubmissionDetailsTileWritable.nullish(),
-    submitted_sites: zSiteSubmissionSubmittedSitesTileWritable.nullish(),
-    submission_internal_notes: zSiteSubmissionSubmissionInternalNotesTileWritable.nullish()
-});
-
-export const zSiteSubmissionWritable = z.object({
-    resourceinstanceid: z.uuid().nullish(),
-    aliased_data: zSiteSubmissionResourceAliasedDataWritable.optional(),
-    graph: z.uuid().nullish()
-});
-
-export const zPaginatedSiteSubmissionListWritable = z.object({
-    count: z.int(),
-    next: z.url().nullish(),
-    previous: z.url().nullish(),
-    results: z.array(zSiteSubmissionWritable)
 });
 
 export const zSiteVisitAdditionalSiteTypologyAliasedDataWritable = z.object({
@@ -11558,11 +9986,8 @@ export const zSiteVisitResourceAliasedDataWritable = z.object({
  */
 export const zDraftPayloadWritable = z.object({
     data: z.union([
-        zAlterationResourceAliasedDataWritable,
         zDocumentSubmissionResourceAliasedDataWritable,
         zInformationRequestResourceAliasedDataWritable,
-        zInspectionResourceAliasedDataWritable,
-        zInvestigationResourceAliasedDataWritable,
         zNoticeOfProjectIntentResourceAliasedDataWritable,
         zPermitApplicationResourceAliasedDataWritable,
         zSiteVisitResourceAliasedDataWritable
@@ -11582,11 +10007,8 @@ export const zDraftPayloadWritable = z.object({
  */
 export const zDraftRecordWritable = z.object({
     data: z.union([
-        zAlterationResourceAliasedDataWritable,
         zDocumentSubmissionResourceAliasedDataWritable,
         zInformationRequestResourceAliasedDataWritable,
-        zInspectionResourceAliasedDataWritable,
-        zInvestigationResourceAliasedDataWritable,
         zNoticeOfProjectIntentResourceAliasedDataWritable,
         zPermitApplicationResourceAliasedDataWritable,
         zSiteVisitResourceAliasedDataWritable
@@ -11609,11 +10031,8 @@ export const zDraftRecordWritable = z.object({
  */
 export const zPatchedDraftPayloadWritable = z.object({
     data: z.union([
-        zAlterationResourceAliasedDataWritable,
         zDocumentSubmissionResourceAliasedDataWritable,
         zInformationRequestResourceAliasedDataWritable,
-        zInspectionResourceAliasedDataWritable,
-        zInvestigationResourceAliasedDataWritable,
         zNoticeOfProjectIntentResourceAliasedDataWritable,
         zPermitApplicationResourceAliasedDataWritable,
         zSiteVisitResourceAliasedDataWritable
@@ -11633,11 +10052,8 @@ export const zSiteVisitWritable = z.object({
 });
 
 export const zModuleHostWritable = z.union([
-    zAlterationWritable,
     zDocumentSubmissionWritable,
     zInformationRequestWritable,
-    zInspectionWritable,
-    zInvestigationWritable,
     zNoticeOfProjectIntentWritable,
     zSiteVisitWritable
 ]);
@@ -11942,6 +10358,19 @@ export const zApiDocumentSubmissionRetrievePath = z.object({
 
 export const zApiDocumentSubmissionRetrieveResponse = zDocumentSubmission;
 
+export const zApiEmailSubmissionListQuery = z.object({
+    limit: z.int().optional(),
+    offset: z.int().optional()
+});
+
+export const zApiEmailSubmissionListResponse = zPaginatedEmailSubmissionList;
+
+export const zApiEmailSubmissionRetrievePath = z.object({
+    id: z.uuid()
+});
+
+export const zApiEmailSubmissionRetrieveResponse = zEmailSubmission;
+
 export const zApiHcaPermitListQuery = z.object({
     limit: z.int().optional(),
     offset: z.int().optional()
@@ -12228,19 +10657,6 @@ export const zApiRepositoryRetrievePath = z.object({
 });
 
 export const zApiRepositoryRetrieveResponse = zRepository;
-
-export const zApiSiteSubmissionListQuery = z.object({
-    limit: z.int().optional(),
-    offset: z.int().optional()
-});
-
-export const zApiSiteSubmissionListResponse = zPaginatedSiteSubmissionList;
-
-export const zApiSiteSubmissionRetrievePath = z.object({
-    id: z.uuid()
-});
-
-export const zApiSiteSubmissionRetrieveResponse = zSiteSubmission;
 
 export const zApiSiteVisitListQuery = z.object({
     limit: z.int().optional(),

@@ -1,39 +1,49 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Form } from '@primevue/forms';
-import { zInvestigationMaterialCollectionAliasedData } from '@/bcap/client/zod.gen.ts';
 import GenericWidget from '@/arches_vue_components/generics/GenericWidget/GenericWidget.vue';
 import { EDIT } from '@/arches_vue_components/widgets/constants.ts';
 import FieldSet from 'primevue/fieldset';
 import { useDraftStep } from '@/bcap/composables/useDraftStep.ts';
+import type { HcaPermitApplicationResourceAliasedData } from '@/bcap/client/types.gen.ts';
 
 const emit = defineEmits(['update:step-is-valid']);
-const { draftData, resolver, isValid, updateValue } = useDraftStep(
-    zInvestigationMaterialCollectionAliasedData,
-    'material_collection',
-    emit,
+
+const { draftData, typedDraftData, isValid, updateValue } =
+    useDraftStep<HcaPermitApplicationResourceAliasedData>(
+        undefined,
+        'material_collection',
+        emit,
+    );
+
+const samplingNonAlignmentVisible = computed(
+    () =>
+        typedDraftData.value?.material_collection?.aliased_data
+            ?.does_sampling_align?.node_value === false,
 );
+
 defineExpose({ isValid });
 </script>
+
 <template>
     <Form
-        :resolver="resolver"
         :validate-on-blur="true"
         :validate-on-value-update="true"
         :validate-on-mount="false"
     >
-        <FieldSet>
+        <FieldSet legend="Sampled Material">
             <GenericWidget
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.material_collection?.aliased_data
-                        ?.collection_approach_details
+                        ?.sampled_material_type
                 "
-                graph-slug="investigation"
-                node-alias="collection_approach_details"
+                graph-slug="hca_permit_application"
+                node-alias="sampled_material_type"
                 @update:aliased-node-data="
                     updateValue(
                         $event,
-                        'collection_approach_details',
+                        'sampled_material_type',
                         'material_collection',
                     )
                 "
@@ -42,14 +52,14 @@ defineExpose({ isValid });
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.material_collection?.aliased_data
-                        ?.collection_approach
+                        ?.sampled_material_approach
                 "
-                graph-slug="investigation"
-                node-alias="collection_approach"
+                graph-slug="hca_permit_application"
+                node-alias="sampled_material_approach"
                 @update:aliased-node-data="
                     updateValue(
                         $event,
-                        'collection_approach',
+                        'sampled_material_approach',
                         'material_collection',
                     )
                 "
@@ -58,14 +68,31 @@ defineExpose({ isValid });
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.material_collection?.aliased_data
-                        ?.details_of_collected_materials
+                        ?.does_sampling_align
                 "
-                graph-slug="investigation"
-                node-alias="details_of_collected_materials"
+                graph-slug="hca_permit_application"
+                node-alias="does_sampling_align"
                 @update:aliased-node-data="
                     updateValue(
                         $event,
-                        'details_of_collected_materials',
+                        'does_sampling_align',
+                        'material_collection',
+                    )
+                "
+            />
+            <GenericWidget
+                v-if="samplingNonAlignmentVisible"
+                :mode="EDIT"
+                :aliased-node-data="
+                    draftData?.material_collection?.aliased_data
+                        ?.sampling_non_alignment
+                "
+                graph-slug="hca_permit_application"
+                node-alias="sampling_non_alignment"
+                @update:aliased-node-data="
+                    updateValue(
+                        $event,
+                        'sampling_non_alignment',
                         'material_collection',
                     )
                 "
@@ -74,53 +101,18 @@ defineExpose({ isValid });
                 :mode="EDIT"
                 :aliased-node-data="
                     draftData?.material_collection?.aliased_data
-                        ?.collection_approach_additional_comments
+                        ?.sampled_material_additional_comments
                 "
-                graph-slug="investigation"
-                node-alias="collection_approach_additional_comments"
+                graph-slug="hca_permit_application"
+                node-alias="sampled_material_additional_comments"
                 @update:aliased-node-data="
                     updateValue(
                         $event,
-                        'collection_approach_additional_comments',
-                        'material_collection',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.material_collection?.aliased_data
-                        ?.details_of_collected_samples
-                "
-                graph-slug="investigation"
-                node-alias="details_of_collected_samples"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'details_of_collected_samples',
-                        'material_collection',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.material_collection?.aliased_data
-                        ?.additional_collection_and_sampling_details
-                "
-                graph-slug="investigation"
-                node-alias="additional_collection_and_sampling_details"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'additional_collection_and_sampling_details',
+                        'sampled_material_additional_comments',
                         'material_collection',
                     )
                 "
             />
         </FieldSet>
     </Form>
-    <br />
 </template>
-
-<style></style>

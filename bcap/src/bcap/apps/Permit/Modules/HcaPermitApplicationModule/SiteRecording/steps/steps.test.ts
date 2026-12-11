@@ -107,35 +107,12 @@ describe('SiteRecording steps', () => {
         });
     });
 
-    describe('Step2 Excavation conditionals', () => {
-        it('shows excavation alternate fields when does_excavation_align is false', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        does_excavation_align: { node_value: false },
-                    },
-                },
-            };
+    describe('Step2 Excavation fields', () => {
+        it('always renders excavation alternate fields', () => {
             const wrapper = shallowMount(Step2, globalMountOptions);
             const aliases = widgetAliases(wrapper);
             expect(aliases).toContain('excavation_alternate_approach');
             expect(aliases).toContain(
-                'excavation_alternate_approach_rationale',
-            );
-        });
-
-        it('hides excavation alternate fields when does_excavation_align is true', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        does_excavation_align: { node_value: true },
-                    },
-                },
-            };
-            const wrapper = shallowMount(Step2, globalMountOptions);
-            const aliases = widgetAliases(wrapper);
-            expect(aliases).not.toContain('excavation_alternate_approach');
-            expect(aliases).not.toContain(
                 'excavation_alternate_approach_rationale',
             );
         });
@@ -253,31 +230,10 @@ describe('SiteRecording steps', () => {
         });
     });
 
-    describe('Step5 SiteFlagging conditionals', () => {
-        it('shows site_flagging_approach when has_site_flagging is true', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        has_site_flagging: { node_value: true },
-                    },
-                },
-            };
+    describe('Step5 SiteFlagging fields', () => {
+        it('always renders site_flagging_approach', () => {
             const wrapper = shallowMount(Step5, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain('site_flagging_approach');
-        });
-
-        it('hides site_flagging_approach when has_site_flagging is false', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        has_site_flagging: { node_value: false },
-                    },
-                },
-            };
-            const wrapper = shallowMount(Step5, globalMountOptions);
-            expect(widgetAliases(wrapper)).not.toContain(
-                'site_flagging_approach',
-            );
         });
     });
 });
