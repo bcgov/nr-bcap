@@ -166,61 +166,61 @@
             "process_status": "Future",
             "sub_requirements": [
                 {
+                    "name": "Summarize Project",
+                    "description": "summary of project and methods",
+                    "sort_order": 1,
+                    "sub_satisfied": false
+                },
+                {
                     "name": "Recommendation",
                     "description": "Specific considerations?",
-                    "sort_order": 1,
+                    "sort_order": 2,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Consultation Period",
                     "description": "XX Days (15, 30, etc.)",
-                    "sort_order": 2,
+                    "sort_order": 3,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Has this application's priority changed?",
                     "description": "Y/N upgraded/downgraded, why?",
-                    "sort_order": 3,
+                    "sort_order": 4,
                     "sub_satisfied": false
                 },
                 {
                     "name": "I have verified the CAD/Non-CAD results and false intersects",
                     "description": "Y/N any changes to the results?",
-                    "sort_order": 4,
+                    "sort_order": 5,
                     "sub_satisfied": false
                 },
                 {
                     "name": "I have verified the HTG Marine and Snuneymuxw Marine overlap, if needed",
                     "description": "Y/NA",
-                    "sort_order": 5,
+                    "sort_order": 6,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Has the S4 notification letter been sent to the permit applicant?",
                     "description": "Y/NA",
-                    "sort_order": 6,
+                    "sort_order": 7,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Application date",
                     "description": "XX each application revision must have unique date",
-                    "sort_order": 7,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Requested permit length or expiry date?",
-                    "description": "Y/N",
                     "sort_order": 8,
                     "sub_satisfied": false
                 },
                 {
-                    "name": "Multi Assessment Permit?",
-                    "description": "Y/N",
+                    "name": "Requested permit length or expiry date?",
+                    "description": "Enter permit expiry date",
                     "sort_order": 9,
                     "sub_satisfied": false
                 },
                 {
-                    "name": "BC Energy Regulator related Permit?",
+                    "name": "Multi Assessment Permit?",
                     "description": "Y/N",
                     "sort_order": 10,
                     "sub_satisfied": false
@@ -232,63 +232,51 @@
                     "sub_satisfied": false
                 },
                 {
-                    "name": "First Nation file number",
-                    "description": "if known at this stage",
-                    "sort_order": 12,
-                    "sub_satisfied": false
-                },
-                {
                     "name": "First Nations to be removed from Interested Parties",
                     "description": "list all parties to remove prior to referral",
-                    "sort_order": 13,
+                    "sort_order": 12,
                     "sub_satisfied": false
                 },
                 {
                     "name": "First Nations to be added to Interested Parties",
                     "description": "list all parties to add prior to referral",
-                    "sort_order": 14,
+                    "sort_order": 13,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Additional Referral Letter Text",
                     "description": "additional text for referral letter if needed",
-                    "sort_order": 15,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Summarize Project",
-                    "description": "summary of project and methods",
-                    "sort_order": 16,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Were revisions requested prior to recommendation",
-                    "description": "Y/N if so, how many and what kind, has the revisions box been selected? Ensure the unique date for final application version corresponds to Details tab on APTS",
-                    "sort_order": 17,
+                    "sort_order": 14,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Permit Holder Status",
                     "description": "Good Standing, Overdue Obligations, Issuances on Hold, First Time Permit Holder?",
-                    "sort_order": 18,
+                    "sort_order": 15,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Site form updates",
                     "description": " Y/N Check SITELOG for any backlogged information that might need updating, Non-MAP permits only",
-                    "sort_order": 19,
+                    "sort_order": 16,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Additional Recommended Conditions",
                     "description": "Y/N e.g. Nisga'a, TNG, first time permit holder, etc.",
-                    "sort_order": 20,
+                    "sort_order": 17,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Processing Notes:",
                     "description": "Any other process notes for the Permitting Assistant here - additional attachments/document salutation?",
-                    "sort_order": 21,
+                    "sort_order": 18,
+                    "sub_satisfied": false
+                },
+                {
+                    "name": "Name",
+                    "description": "Name of person completing this referral",
+                    "sort_order": 19,
                     "sub_satisfied": false
                 }
             ],
@@ -305,14 +293,14 @@
             "process_status": "Future",
             "sub_requirements": [
                 {
-                    "name": "Recommendation",
-                    "description": "Issue/Reject/HOLD",
+                    "name": "Summarize Project",
+                    "description": "provide summary of project and methods and indicate whether there were revisions",
                     "sort_order": 1,
                     "sub_satisfied": false
                 },
                 {
-                    "name": "Manager acting as Statutory Decision Maker",
-                    "description": "Y/N e.g., includes Decision Letters or authorizes alterations; potentially contentious",
+                    "name": "Recommendation",
+                    "description": "Issue/Reject/HOLD and add the name of person making recommendation ",
                     "sort_order": 2,
                     "sub_satisfied": false
                 },
@@ -336,13 +324,13 @@
                 },
                 {
                     "name": "Did you conduct the technical review of this application?",
-                    "description": "Y/N Add any more information that might be relevant - does it deviate from the usual approach?",
+                    "description": "Y/N Add any more information that might be relevant - does it deviate from the usual approach? and add the name of the person conducting the technical review",
                     "sort_order": 6,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Did you conduct the consultation review for this application",
-                    "description": "Y/N",
+                    "description": "Y/N and add the name of the person conducting the consultation review",
                     "sort_order": 7,
                     "sub_satisfied": false
                 },
@@ -359,8 +347,8 @@
                     "sub_satisfied": false
                 },
                 {
-                    "name": "See Consultation Summary for consultation record related to this application OR Summarize First Nation Comments",
-                    "description": "provide summary if only a few comments or refer to Consultation Summary Table",
+                    "name": "Summarize First Nation Comments",
+                    "description": "provide summary of First Nation comments",
                     "sort_order": 10,
                     "sub_satisfied": false
                 },
@@ -383,118 +371,27 @@
                     "sub_satisfied": false
                 },
                 {
-                    "name": "Summarize Project",
-                    "description": "provide summary of project and methods and indicate whether there were revisions",
-                    "sort_order": 14,
-                    "sub_satisfied": false
-                },
-                {
                     "name": "Permit Holder Status",
                     "description": "Good Standing, Overdue Obligations, Issuances on Hold, First Time Permit Holder?",
-                    "sort_order": 15,
+                    "sort_order": 14,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Recommending additional conditions?",
                     "description": "Y/N If yes, describe",
-                    "sort_order": 16,
+                    "sort_order": 15,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Repository acceptance confirmed",
                     "description": "Y/N",
-                    "sort_order": 17,
+                    "sort_order": 16,
                     "sub_satisfied": false
                 },
                 {
                     "name": "Processing Notes",
                     "description": "Any other process notes for the Permitting Assistant here - additional attachments/document salutation?",
-                    "sort_order": 18,
-                    "sub_satisfied": false
-                }
-            ],
-            "graph_slug": null
-        },
-        {
-            "id": "REQ-2026-003",
-            "name": "Decision Summary",
-            "type": "Checklist",
-            "internal": true,
-            "due": "2026-03-30",
-            "notes": "",
-            "satisfied": false,
-            "process_status": "Future",
-            "sub_requirements": [
-                {
-                    "name": "Decision rendered",
-                    "description": "Authorize permit / reject application / hold on decision",
-                    "sort_order": 1,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Decision made by",
-                    "description": "SDM name",
-                    "sort_order": 2,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Date of decision",
-                    "description": "Auth. date",
-                    "sort_order": 3,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Relevant HCA section",
-                    "description": "s 12.2 / s 12.4 / other",
-                    "sort_order": 4,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Has the duty to consult been met",
-                    "description": "",
-                    "sort_order": 5,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Concerns with consultation",
-                    "description": "",
-                    "sort_order": 6,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Decision letters related to decision",
-                    "description": "",
-                    "sort_order": 7,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Were any previous decisions considered/referenced in the making of this decision",
-                    "description": "",
-                    "sort_order": 8,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Other considerations related to this decision",
-                    "description": "",
-                    "sort_order": 9,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Changes to conditions of the permit",
-                    "description": "",
-                    "sort_order": 10,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Changes to SME recommendations",
-                    "description": "",
-                    "sort_order": 11,
-                    "sub_satisfied": false
-                },
-                {
-                    "name": "Processing Notes",
-                    "description": "e.g. additional documents for inclusion, concurrent issuances",
-                    "sort_order": 12,
+                    "sort_order": 17,
                     "sub_satisfied": false
                 }
             ],

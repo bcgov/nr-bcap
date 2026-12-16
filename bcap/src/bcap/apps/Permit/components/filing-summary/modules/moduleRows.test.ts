@@ -287,6 +287,36 @@ describe('hydrateRows', () => {
         expect(row.requirements[0].processStatus).toBeNull();
         expect(row.requirements[0].type).toBe('');
     });
+
+    it('marks a checklist Completed when all sub-requirements are checked', async () => {
+        const req = detail({
+            id: 'r-1',
+            type: 'Checklist',
+            processStatus: 'Future',
+        });
+        req.aliased_data!.requirement_data = {
+            aliased_data: {
+                sub_requirement_n1: [
+                    {
+                        aliased_data: {
+                            checklist_item_completed: { node_value: true },
+                        },
+                    },
+                    {
+                        aliased_data: {
+                            checklist_item_completed: { node_value: true },
+                        },
+                    },
+                ],
+            },
+        } as typeof req.aliased_data.requirement_data;
+        fetchRequirementDetails.mockResolvedValue([req]);
+        const row = rowWith('t-1', 'r-1');
+
+        await rows.hydrateRows([row]);
+
+        expect(row.requirements[0].processStatus).toBe('Completed');
+    });
 });
 
 describe('rowsNeedingDetails', () => {

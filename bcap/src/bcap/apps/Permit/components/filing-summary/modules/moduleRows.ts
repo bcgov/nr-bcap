@@ -97,9 +97,23 @@ const requirementType = (requirement: ProcessRequirement): string =>
         ?.is_template_requirement?.aliased_data?.process_requirement_type
         ?.display_value || '';
 
-const requirementProcessStatus = (requirement: ProcessRequirement): string =>
-    requirement.aliased_data?.sub_requirement_assessment_n1?.aliased_data
-        ?.process_status?.display_value || '';
+const requirementProcessStatus = (requirement: ProcessRequirement): string => {
+    const subs =
+        requirement.aliased_data?.requirement_data?.aliased_data
+            ?.sub_requirement_n1 || [];
+    if (
+        subs.length > 0 &&
+        subs.every(
+            (sub) => sub.aliased_data?.checklist_item_completed?.node_value,
+        )
+    ) {
+        return 'Completed';
+    }
+    return (
+        requirement.aliased_data?.sub_requirement_assessment_n1?.aliased_data
+            ?.process_status?.display_value || ''
+    );
+};
 
 const requirementInternal = (requirement: ProcessRequirement): boolean =>
     requirement.aliased_data?.requirement_identification?.aliased_data
