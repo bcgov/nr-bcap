@@ -32,9 +32,10 @@ defineExpose({ isValid });
         :validate-on-value-update="true"
         :validate-on-mount="false"
     >
-        <FieldSet legend="Impact Management">
+        <FieldSet legend="Impact Management Approach">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.permit_scope?.aliased_data
                         ?.permit_scope_alteration?.aliased_data
@@ -90,6 +91,7 @@ defineExpose({ isValid });
         <FieldSet legend="Additional Comments">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.permit_scope?.aliased_data
                         ?.permit_scope_alteration?.aliased_data

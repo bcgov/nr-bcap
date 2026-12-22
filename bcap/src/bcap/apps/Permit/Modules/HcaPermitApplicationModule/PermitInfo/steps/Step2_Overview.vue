@@ -203,6 +203,7 @@ defineExpose({ isValid });
         <FieldSet legend="Project Description">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.application_overview?.aliased_data
                         ?.project_description

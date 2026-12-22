@@ -65,40 +65,36 @@ defineExpose({ isValid });
             />
         </FieldSet>
 
-        <FieldSet legend="First Nation File Numbers">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_first_nation_file_numbers
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_first_nation_file_numbers"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_first_nation_file_numbers', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_first_nation_file_numbers
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_first_nation_file_numbers"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_first_nation_file_numbers', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
 
-        <FieldSet legend="Additional Discussion">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_additional_discussion
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_additional_discussion"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_additional_discussion', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_additional_discussion
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_additional_discussion"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_additional_discussion', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
     </Form>
 </template>
