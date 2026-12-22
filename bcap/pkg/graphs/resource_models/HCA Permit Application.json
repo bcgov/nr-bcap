@@ -498,6 +498,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Machine-Assisted Methods Selected",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -572,6 +573,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Archaeological Bearing Sediment Approach",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -619,6 +621,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Other Field Methods",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -641,6 +644,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Subsurface Testing Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -794,6 +798,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Alternate Disposition",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -809,7 +814,7 @@
                     "sortorder": 7,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
@@ -821,6 +826,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Winter Methods Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -895,6 +901,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Repository Materials Non Alignment",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -910,7 +917,7 @@
                     "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
@@ -971,6 +978,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Repository Materials Align with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -1059,7 +1067,7 @@
                     "sortorder": 11,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
@@ -1138,6 +1146,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Methods Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1181,7 +1190,7 @@
                     "sortorder": 13,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
@@ -1207,7 +1216,7 @@
                     "config": {
                         "defaultResourceInstance": [],
                         "i18n_properties": ["placeholder"],
-                        "label": "",
+                        "label": "Repository",
                         "placeholder": {
                             "en": ""
                         }
@@ -1322,7 +1331,7 @@
                         "i18n_properties": ["placeholder"],
                         "label": "",
                         "placeholder": {
-                            "en": ""
+                            "en": "Select the Archaeologist Responsible for the Permit Application"
                         }
                     },
                     "id": "3eac29da-b9a2-44ed-bf3b-51b5fad0cd82",
@@ -1498,6 +1507,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Archaeological Potential Assessment Aligns",
                         "placeholder": {
                             "en": ""
                         }
@@ -1576,6 +1586,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Archaeological Potential Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1591,7 +1602,7 @@
                     "sortorder": 8,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
@@ -1712,7 +1723,7 @@
                     "sortorder": 10,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
@@ -1924,6 +1935,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Research Design and Methods",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -1946,6 +1958,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Winter Methods Align with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -2053,7 +2066,7 @@
                     "sortorder": 9,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
@@ -2108,7 +2121,7 @@
                     "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
@@ -2168,6 +2181,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Subsurface Testing Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2183,7 +2197,7 @@
                     "sortorder": 11,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
@@ -2341,7 +2355,7 @@
                     "sortorder": 8,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "fed1fa65-fe65-47e8-b1b4-abbd3a12b1e8",
@@ -2403,6 +2417,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Repository Contacted",
                         "placeholder": {
                             "en": ""
                         }
@@ -2450,6 +2465,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Has Machine-Assisted Methods",
                         "placeholder": {
                             "en": ""
                         }
@@ -2490,7 +2506,7 @@
                     "sortorder": 12,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
@@ -2580,6 +2596,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Has Multiple Repositories",
                         "placeholder": {
                             "en": ""
                         }
@@ -2771,6 +2788,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Methods Align with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -2864,6 +2882,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Repository Written Confirmation Received",
                         "placeholder": {
                             "en": ""
                         }
@@ -2883,6 +2902,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Has Winter Methods",
                         "placeholder": {
                             "en": ""
                         }
@@ -2935,6 +2955,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Survey Coverage Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -2950,7 +2971,7 @@
                     "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
@@ -2962,6 +2983,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Repository Additional Comments",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3036,6 +3058,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Winter Methods Description",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3102,6 +3125,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Machine-Assisted Approach Details",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3152,6 +3176,7 @@
                     "config": {
                         "i18n_properties": ["placeholder"],
                         "label": "Permit Type",
+                        "labelValueType": "",
                         "placeholder": {
                             "en": "Select an option"
                         }
@@ -3164,7 +3189,7 @@
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
+                    "widget_id": "1cce9f4a-5ba2-4f7e-8d1c-b6a8294e3f10"
                 },
                 {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
@@ -3283,6 +3308,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Survey Coverage Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -3781,6 +3807,7 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
+                        "label": "Pre-Field Research Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
@@ -3805,6 +3832,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Pre-Field Research Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -3820,7 +3848,7 @@
                     "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "d2223920-90d1-4f51-96e8-652a1c2c8bf4",
@@ -3880,6 +3908,7 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
+                        "label": "Additional Repository Rationale",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -10593,9 +10622,9 @@
             "publication": {
                 "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                 "most_recent_edit_id": null,
-                "notes": "Add missing site recording alternative rationale, use LOV descriptions not prefLabels for now",
-                "publicationid": "dcd74da4-a129-46ce-9320-681f04852801",
-                "published_time": "2026-12-02T14:23:29.476"
+                "notes": "Convert text -> rich text widget for a bunch of fields",
+                "publicationid": "f009efb4-b568-4981-8245-7927411600c9",
+                "published_time": "2026-12-22T16:49:56.563"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],
