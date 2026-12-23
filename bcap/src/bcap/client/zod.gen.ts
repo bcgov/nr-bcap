@@ -2182,9 +2182,9 @@ export const zHcaPermitApplicationApplicationOverviewAliasedData = z.object({
     standard_permit_term: zBooleanAliasedNodeData.nullish(),
     other_permit_term: zStringAliasedNodeData.nullish(),
     is_replacement_permit: zBooleanAliasedNodeData.nullish(),
-    existing_permit_number: zStringAliasedNodeData.nullish(),
+    existing_permit_number: zResourceInstanceAliasedNodeData.nullish(),
     has_concurrent_permits: zBooleanAliasedNodeData.nullish(),
-    concurrent_permit_numbers: zStringAliasedNodeData.nullish(),
+    concurrent_permit_numbers: zResourceInstanceListAliasedNodeData.nullish(),
     deliverables_due_date_type: zReferenceAliasedNodeData.nullish(),
     sector: zReferenceAliasedNodeData.nullish(),
     project_description: zStringAliasedNodeData.nullish()
@@ -7240,9 +7240,9 @@ export const zHcaPermitApplicationApplicationOverviewAliasedDataWritable = z.obj
     standard_permit_term: zBooleanAliasedNodeDataWritable.nullish(),
     other_permit_term: zStringAliasedNodeDataWritable.nullish(),
     is_replacement_permit: zBooleanAliasedNodeDataWritable.nullish(),
-    existing_permit_number: zStringAliasedNodeDataWritable.nullish(),
+    existing_permit_number: zResourceInstanceAliasedNodeDataWritable.nullish(),
     has_concurrent_permits: zBooleanAliasedNodeDataWritable.nullish(),
-    concurrent_permit_numbers: zStringAliasedNodeDataWritable.nullish(),
+    concurrent_permit_numbers: zResourceInstanceListAliasedNodeDataWritable.nullish(),
     deliverables_due_date_type: zReferenceAliasedNodeDataWritable.nullish(),
     sector: zReferenceAliasedNodeDataWritable.nullish(),
     project_description: zStringAliasedNodeDataWritable.nullish()

@@ -8475,6 +8475,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
+          description: Select the Archaeologist Responsible for the Permit Application
         is_first_permit_application:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -8581,7 +8582,7 @@ components:
           nullable: true
         existing_permit_number:
           allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
         has_concurrent_permits:
           allOf:
@@ -8591,7 +8592,7 @@ components:
             applications? '
         concurrent_permit_numbers:
           allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
+          - $ref: '#/components/schemas/ResourceInstanceListAliasedNodeData'
           nullable: true
           title: Concurrent Permit Number(s)
         deliverables_due_date_type:

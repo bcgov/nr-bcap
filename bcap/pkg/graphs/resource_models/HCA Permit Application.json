@@ -763,30 +763,18 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
                         "label": "Concurrent Permit Number(s)",
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
+                        "placeholder": ""
                     },
                     "id": "1b1dacb6-7e0b-4dd1-9d8f-9a26f5e524ec",
                     "label": {
                         "en": "Concurrent Permit Number(s)"
                     },
-                    "node_id": "5fd1453d-af4d-4bb2-8365-81228667c662",
+                    "node_id": "01c8e78b-c2b4-49c7-b956-2eab916fcba2",
                     "sortorder": 6,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "ff3c400a-76ec-11e7-a793-784f435179ea"
                 },
                 {
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
@@ -1375,30 +1363,18 @@
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
                     "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
                         "label": "Existing Permit Number",
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": ""
-                        },
-                        "uneditable": false,
-                        "width": "100%"
+                        "placeholder": ""
                     },
                     "id": "470b8c07-69e0-495b-bf21-0ea337681548",
                     "label": {
                         "en": "Existing Permit Number"
                     },
-                    "node_id": "330fcf52-aaf8-4e7f-a1bd-ca6ff1c8f54d",
+                    "node_id": "ccbeaf46-86bc-47b6-9000-29e10f48a51e",
                     "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
                     "card_id": "6b0ab9a4-853a-4186-a05c-95a9c4836a15",
@@ -4083,8 +4059,8 @@
                     "edgeid": "058e8d65-a722-43a5-8748-303db4a12b1e",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "330fcf52-aaf8-4e7f-a1bd-ca6ff1c8f54d",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
+                    "rangenode_id": "ccbeaf46-86bc-47b6-9000-29e10f48a51e",
                     "source_identifier_id": null
                 },
                 {
@@ -4233,7 +4209,7 @@
                     "edgeid": "1de8d047-1204-44a9-8fc6-e09906f72ad7",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
                     "rangenode_id": "79494ac3-5154-4326-b1dc-77e1f105d540",
                     "source_identifier_id": null
                 },
@@ -4303,8 +4279,8 @@
                     "edgeid": "2cd5c60c-eb52-4001-ae3a-49e6f4b0801c",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "rangenode_id": "5fd1453d-af4d-4bb2-8365-81228667c662",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
+                    "rangenode_id": "01c8e78b-c2b4-49c7-b956-2eab916fcba2",
                     "source_identifier_id": null
                 },
                 {
@@ -4433,7 +4409,7 @@
                     "edgeid": "4c100a2d-d3ce-4e1d-ab93-c35eb1d27b16",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                     "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
                     "rangenode_id": "2bc516bc-7b27-4888-8421-50cfa1b9d909",
                     "source_identifier_id": null
                 },
@@ -6719,8 +6695,8 @@
                     "name": "Has Concurrent HCA Permits",
                     "nodegroup_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
                     "nodeid": "2bc516bc-7b27-4888-8421-50cfa1b9d909",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
@@ -6803,9 +6779,16 @@
                 {
                     "alias": "existing_permit_number",
                     "config": {
-                        "en": ""
+                        "graphs": [
+                            {
+                                "graphid": "f4b391f1-79d1-4886-ab2d-d72a197a9f21",
+                                "name": "HCA Permit"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
                     },
-                    "datatype": "string",
+                    "datatype": "resource-instance",
                     "description": null,
                     "exportable": false,
                     "fieldname": null,
@@ -6818,9 +6801,9 @@
                     "istopnode": false,
                     "name": "Existing Permit Number",
                     "nodegroup_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
-                    "nodeid": "330fcf52-aaf8-4e7f-a1bd-ca6ff1c8f54d",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "nodeid": "ccbeaf46-86bc-47b6-9000-29e10f48a51e",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
@@ -7379,9 +7362,16 @@
                 {
                     "alias": "concurrent_permit_numbers",
                     "config": {
-                        "en": ""
+                        "graphs": [
+                            {
+                                "graphid": "f4b391f1-79d1-4886-ab2d-d72a197a9f21",
+                                "name": "HCA Permit"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
                     },
-                    "datatype": "string",
+                    "datatype": "resource-instance-list",
                     "description": null,
                     "exportable": false,
                     "fieldname": null,
@@ -7394,9 +7384,9 @@
                     "istopnode": false,
                     "name": "Concurrent Permit Numbers",
                     "nodegroup_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
-                    "nodeid": "5fd1453d-af4d-4bb2-8365-81228667c662",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "nodeid": "01c8e78b-c2b4-49c7-b956-2eab916fcba2",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P67_refers_to",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
@@ -7801,8 +7791,8 @@
                     "name": "Is Replacement Permit",
                     "nodegroup_id": "867a5275-79b7-473f-b43e-d8dc425c21b2",
                     "nodeid": "79494ac3-5154-4326-b1dc-77e1f105d540",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null

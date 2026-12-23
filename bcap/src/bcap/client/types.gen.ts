@@ -2936,6 +2936,9 @@ export type HcaPermitApplicationAncestralRemainsTile = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedData = {
+    /**
+     * Select the Archaeologist Responsible for the Permit Application
+     */
     archaeologist?: ResourceInstanceAliasedNodeData | null;
     is_first_permit_application: BooleanAliasedNodeData | null;
     /**
@@ -2992,9 +2995,9 @@ export type HcaPermitApplicationApplicationOverviewAliasedData = {
      */
     other_permit_term?: StringAliasedNodeData | null;
     is_replacement_permit?: BooleanAliasedNodeData | null;
-    existing_permit_number?: StringAliasedNodeData | null;
+    existing_permit_number?: ResourceInstanceAliasedNodeData | null;
     has_concurrent_permits?: BooleanAliasedNodeData | null;
-    concurrent_permit_numbers?: StringAliasedNodeData | null;
+    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeData | null;
     /**
      * Select an option
      */
@@ -10148,6 +10151,9 @@ export type HcaPermitApplicationAncestralRemainsTileWritable = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedDataWritable = {
+    /**
+     * Select the Archaeologist Responsible for the Permit Application
+     */
     archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
     is_first_permit_application: BooleanAliasedNodeDataWritable | null;
     /**
@@ -10204,9 +10210,9 @@ export type HcaPermitApplicationApplicationOverviewAliasedDataWritable = {
      */
     other_permit_term?: StringAliasedNodeDataWritable | null;
     is_replacement_permit?: BooleanAliasedNodeDataWritable | null;
-    existing_permit_number?: StringAliasedNodeDataWritable | null;
+    existing_permit_number?: ResourceInstanceAliasedNodeDataWritable | null;
     has_concurrent_permits?: BooleanAliasedNodeDataWritable | null;
-    concurrent_permit_numbers?: StringAliasedNodeDataWritable | null;
+    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeDataWritable | null;
     /**
      * Select an option
      */
