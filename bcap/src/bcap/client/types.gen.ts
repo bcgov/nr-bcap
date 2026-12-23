@@ -3155,8 +3155,29 @@ export type HcaPermitApplicationMethodologyAliasedData = {
     confirms_subsurface_testing_aligns?: BooleanAliasedNodeData | null;
     subsurface_testing_non_alignment?: StringAliasedNodeData | null;
     has_machine_assisted_methods?: BooleanAliasedNodeData | null;
-    machine_assisted_methods_description?: ReferenceAliasedNodeData | null;
+    machine_assisted_methods?: ReferenceAliasedNodeData | null;
     machine_assisted_approach?: StringAliasedNodeData | null;
+    machine_assested_methods_align_with_appendix_a?: BooleanAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    intact_site_sediment_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    disturbed_site_sediment_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    site_sediment_with_potential_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    intact_deposits_communication_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    other_machine_methods_approach?: StringAliasedNodeData | null;
     has_winter_methods?: BooleanAliasedNodeData | null;
     winter_methods_align?: BooleanAliasedNodeData | null;
     winter_methods_description?: StringAliasedNodeData | null;
@@ -10354,8 +10375,29 @@ export type HcaPermitApplicationMethodologyAliasedDataWritable = {
     confirms_subsurface_testing_aligns?: BooleanAliasedNodeDataWritable | null;
     subsurface_testing_non_alignment?: StringAliasedNodeDataWritable | null;
     has_machine_assisted_methods?: BooleanAliasedNodeDataWritable | null;
-    machine_assisted_methods_description?: ReferenceAliasedNodeDataWritable | null;
+    machine_assisted_methods?: ReferenceAliasedNodeDataWritable | null;
     machine_assisted_approach?: StringAliasedNodeDataWritable | null;
+    machine_assested_methods_align_with_appendix_a?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    intact_site_sediment_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    disturbed_site_sediment_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    site_sediment_with_potential_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    intact_deposits_communication_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    other_machine_methods_approach?: StringAliasedNodeDataWritable | null;
     has_winter_methods?: BooleanAliasedNodeDataWritable | null;
     winter_methods_align?: BooleanAliasedNodeDataWritable | null;
     winter_methods_description?: StringAliasedNodeDataWritable | null;

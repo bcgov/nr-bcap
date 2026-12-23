@@ -498,7 +498,8 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Machine-Assisted Methods Selected",
+                        "label": "Machine-Assisted Methods Anticipated",
+                        "labelValueType": "",
                         "maxLength": null,
                         "placeholder": {
                             "en": ""
@@ -508,13 +509,13 @@
                     },
                     "id": "00eaaa52-2d3c-4508-bf1f-ebc1a1909c70",
                     "label": {
-                        "en": "Machine-Assisted Methods Selected"
+                        "en": "Machine-Assisted Methods Anticipated"
                     },
                     "node_id": "5200d5ab-d717-41a9-a57a-6aceb37c313e",
                     "sortorder": 13,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
+                    "widget_id": "1cce9f4a-5ba2-4f7e-8d1c-b6a8294e3f10"
                 },
                 {
                     "card_id": "20f6297b-8eab-40d0-8257-c74a40233dda",
@@ -634,7 +635,7 @@
                         "en": "Other Field Methods"
                     },
                     "node_id": "5dbcdfc5-dda9-4980-98d1-8808791ba399",
-                    "sortorder": 19,
+                    "sortorder": 25,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -831,7 +832,7 @@
                         "en": "Winter Methods Non Alignment Rationale"
                     },
                     "node_id": "a4337378-9b7d-49cd-b526-fe3eec3358e5",
-                    "sortorder": 18,
+                    "sortorder": 24,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -882,6 +883,34 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
+                },
+                {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Intact Site Sediment Approach",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": "Enter text"
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "26b73d22-e6b7-4cab-bd0c-2c7401cbc371",
+                    "label": {
+                        "en": "Intact Site Sediment Approach"
+                    },
+                    "node_id": "21e08bdc-833b-4bba-aef8-6213f20e432f",
+                    "sortorder": 16,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
@@ -1174,6 +1203,34 @@
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "19e56148-82b8-47eb-b66e-f6243639a1a8"
+                },
+                {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Other Machine Methods Approach",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": "Enter text"
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "386f0973-9f32-4007-8469-ce5e8b0c1ce6",
+                    "label": {
+                        "en": "Other Machine Methods Approach"
+                    },
+                    "node_id": "62c72dee-6c8b-43e8-91dc-e2d33783e922",
+                    "sortorder": 20,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
                     "card_id": "4c4fc672-d5e2-4e1e-bb03-6f54b8375680",
@@ -1606,6 +1663,34 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Site Sediment with Potential Approach",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": "Enter text"
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "5ebb16e9-5775-4cb8-9ffa-7739ff4b4ceb",
+                    "label": {
+                        "en": "Site Sediment with Potential Approach"
+                    },
+                    "node_id": "11291086-bf6c-410e-890a-c05ac53f7887",
+                    "sortorder": 18,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
@@ -1799,6 +1884,34 @@
                     "widget_id": "10000000-0000-0000-0000-000000000001"
                 },
                 {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Disturbed Site Sediment Approach",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": "Enter text"
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "69bd00ec-9888-4de6-8790-344f8b1d1444",
+                    "label": {
+                        "en": "Disturbed Site Sediment Approach"
+                    },
+                    "node_id": "76014ddc-5760-4673-a8d6-87d86eb23d44",
+                    "sortorder": 17,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
                     "card_id": "32a22bcb-e04e-4ae2-bf53-3a5d3ed89a6b",
                     "config": {
                         "defaultValue": {
@@ -1868,7 +1981,7 @@
                         "en": "Winter Methods Align with Appendix A"
                     },
                     "node_id": "176df390-a5b7-4068-93ce-479729ba838e",
-                    "sortorder": 16,
+                    "sortorder": 22,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2182,6 +2295,34 @@
                     "widget_id": "10000000-0000-0000-0000-000000000005"
                 },
                 {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": {
+                            "en": {
+                                "direction": "ltr",
+                                "value": ""
+                            }
+                        },
+                        "i18n_properties": ["placeholder"],
+                        "label": "Intact Deposits Communication Approach",
+                        "maxLength": null,
+                        "placeholder": {
+                            "en": "Enter text"
+                        },
+                        "uneditable": false,
+                        "width": "100%"
+                    },
+                    "id": "89629987-fdc0-4879-b025-90ffa657cce4",
+                    "label": {
+                        "en": "Intact Deposits Communication Approach"
+                    },
+                    "node_id": "2f1f26ad-839f-4ae4-8e12-32f6bb1de594",
+                    "sortorder": 19,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000005"
+                },
+                {
                     "card_id": "60aa35c4-8134-4508-84cd-998c663e5400",
                     "config": {
                         "defaultValue": null,
@@ -2365,14 +2506,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Has Machine-Assisted Methods",
+                        "label": "Are Machine-Assisted Methods Anticipated",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "9f2eaafb-9913-429a-a27e-8345fa6efca1",
                     "label": {
-                        "en": "Has Machine-Assisted Methods"
+                        "en": "Are Machine-Assisted Methods Anticipated"
                     },
                     "node_id": "8eb82c74-63ff-4398-8c1c-7d82d7bf23b5",
                     "sortorder": 12,
@@ -2526,6 +2667,22 @@
                     },
                     "node_id": "0da36a52-62eb-42e5-8a41-ad203f75b8d0",
                     "sortorder": 6,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "10000000-0000-0000-0000-000000000006"
+                },
+                {
+                    "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
+                    "config": {
+                        "defaultValue": null,
+                        "label": "Machine Assested Methods Align with Appendix A"
+                    },
+                    "id": "ad9ba0c2-64be-4c5a-abe7-cd76fe788b6b",
+                    "label": {
+                        "en": "Machine Assested Methods Align with Appendix A"
+                    },
+                    "node_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "sortorder": 15,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2756,7 +2913,7 @@
                         "en": "Has Winter Methods"
                     },
                     "node_id": "7413a0da-fd81-425d-8aea-720dfb2d49c9",
-                    "sortorder": 15,
+                    "sortorder": 21,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000006"
@@ -2915,7 +3072,7 @@
                         "en": "Winter Methods Description"
                     },
                     "node_id": "e8669d24-be99-4ea6-b79e-c3acfb486353",
-                    "sortorder": 17,
+                    "sortorder": 23,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000005"
@@ -4203,12 +4360,32 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "edgeid": "412a3f18-5c23-4e73-978b-29e081fad6a3",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "21e08bdc-833b-4bba-aef8-6213f20e432f",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "fe829634-797d-41cf-9f55-dd0d5bdcadd5",
                     "edgeid": "42d46fd9-cd78-4b65-add7-4d9c54ad0650",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "rangenode_id": "fa95a7c0-e565-4ca7-95e9-6fe5c06f58c5",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "edgeid": "46716010-f0fe-42d6-8aa4-a1fcf80d61ce",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "62c72dee-6c8b-43e8-91dc-e2d33783e922",
                     "source_identifier_id": null
                 },
                 {
@@ -4473,6 +4650,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "8eb82c74-63ff-4398-8c1c-7d82d7bf23b5",
+                    "edgeid": "81ded008-ec60-4c61-b3c3-cd75c24bd0e0",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "rangenode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "9e45b71c-074b-430f-982a-16a7451a3452",
                     "edgeid": "85b0eb88-387e-4552-9c33-51ecdef148a8",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -4643,6 +4830,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "edgeid": "a370b988-56a0-42cc-9367-a90919a5b9ac",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "11291086-bf6c-410e-890a-c05ac53f7887",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "3adcb9e6-5bbd-49f1-afd2-dc807a0e6435",
                     "edgeid": "a53eaf82-9650-4d38-8e86-a3a4391caef3",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -4799,6 +4996,16 @@
                     "name": null,
                     "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "rangenode_id": "b2e48ccf-edee-48f4-8912-aaea5b6ccd45",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "edgeid": "bdaea5d5-5b97-48b4-b8fd-300d01c73917",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "76014ddc-5760-4673-a8d6-87d86eb23d44",
                     "source_identifier_id": null
                 },
                 {
@@ -5483,6 +5690,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "edgeid": "f32494ec-c613-48e9-91c7-b2c66cc85cbc",
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "2f1f26ad-839f-4ae4-8e12-32f6bb1de594",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "91e75d68-61ef-4b04-b368-09fa8cec4581",
                     "edgeid": "f4000001-0000-4000-8000-000000000001",
                     "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
@@ -6011,6 +6228,29 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "site_sediment_with_potential_approach",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Site Sediment with Potential Approach",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "11291086-bf6c-410e-890a-c05ac53f7887",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 2,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "does_impacts_assessment_align",
                     "config": {
                         "en": "",
@@ -6396,6 +6636,29 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "intact_site_sediment_approach",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Intact Site Sediment Approach",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "21e08bdc-833b-4bba-aef8-6213f20e432f",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 0,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "references_certification",
                     "config": {
                         "en": ""
@@ -6598,6 +6861,29 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 8,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "intact_deposits_communication_approach",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Intact Deposits Communication Approach",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "2f1f26ad-839f-4ae4-8e12-32f6bb1de594",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -6974,7 +7260,7 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "machine_assisted_methods_description",
+                    "alias": "machine_assisted_methods",
                     "config": {
                         "controlledList": "2f8a9c1d-3b4e-4567-8e0a-bcde12345678",
                         "multiValue": true
@@ -6990,7 +7276,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Machine Assisted Methods Selected",
+                    "name": "Machine Assisted Methods",
                     "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
                     "nodeid": "5200d5ab-d717-41a9-a57a-6aceb37c313e",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
@@ -7160,6 +7446,60 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
                     "sortorder": 2,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "other_machine_methods_approach",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Other Machine Methods Approach",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "62c72dee-6c8b-43e8-91dc-e2d33783e922",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 4,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "machine_assested_methods_align_with_appendix_a",
+                    "config": {
+                        "falseLabel": {
+                            "en": "No"
+                        },
+                        "i18n_properties": ["trueLabel", "falseLabel"],
+                        "trueLabel": {
+                            "en": "Yes"
+                        }
+                    },
+                    "datatype": "boolean",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Machine Assested Methods Align with Appendix A",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "63c35798-88fb-4840-9e58-7c1b72f26455",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -7461,6 +7801,29 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
                     "sortorder": 5,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "disturbed_site_sediment_approach",
+                    "config": {},
+                    "datatype": "string",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Disturbed Site Sediment Approach",
+                    "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
+                    "nodeid": "76014ddc-5760-4673-a8d6-87d86eb23d44",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -10316,9 +10679,9 @@
             "publication": {
                 "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                 "most_recent_edit_id": null,
-                "notes": "Change proponent to Contributor",
-                "publicationid": "cb7f8f9c-af0e-49ed-9681-81eb8def761f",
-                "published_time": "2026-12-22T21:13:08.558"
+                "notes": "Add context to other machine methods name",
+                "publicationid": "756a6019-c280-4a33-ba41-2b769f0e1b78",
+                "published_time": "2026-12-23T08:59:57.935"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],

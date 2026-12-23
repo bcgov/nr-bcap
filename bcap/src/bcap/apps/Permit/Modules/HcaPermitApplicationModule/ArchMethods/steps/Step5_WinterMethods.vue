@@ -60,18 +60,6 @@ defineExpose({ isValid });
             "
         />
         <GenericWidget
-            v-if="winterMethodsFieldsVisible"
-            :mode="EDIT"
-            :aliased-node-data="
-                draftData?.methodology?.aliased_data?.winter_methods_description
-            "
-            graph-slug="hca_permit_application"
-            node-alias="winter_methods_description"
-            @update:aliased-node-data="
-                updateValue($event, 'winter_methods_description', 'methodology')
-            "
-        />
-        <GenericWidget
             v-if="winterMethodsFieldsVisible && winterMethodsAlignNo"
             :mode="EDIT"
             :aliased-node-data="
@@ -86,6 +74,18 @@ defineExpose({ isValid });
                     'winter_methods_non_alignment',
                     'methodology',
                 )
+            "
+        />
+        <GenericWidget
+            v-if="winterMethodsFieldsVisible"
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.methodology?.aliased_data?.winter_methods_description
+            "
+            graph-slug="hca_permit_application"
+            node-alias="winter_methods_description"
+            @update:aliased-node-data="
+                updateValue($event, 'winter_methods_description', 'methodology')
             "
         />
     </Form>

@@ -9030,16 +9030,46 @@ components:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-        machine_assisted_methods_description:
+          title: Are Machine-Assisted Methods Anticipated
+        machine_assisted_methods:
           allOf:
           - $ref: '#/components/schemas/ReferenceAliasedNodeData'
           nullable: true
-          title: Machine-Assisted Methods Selected
+          title: Machine-Assisted Methods Anticipated
         machine_assisted_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Machine-Assisted Approach Details
+        machine_assested_methods_align_with_appendix_a:
+          allOf:
+          - $ref: '#/components/schemas/BooleanAliasedNodeData'
+          nullable: true
+        intact_site_sediment_approach:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          description: Enter text
+        disturbed_site_sediment_approach:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          description: Enter text
+        site_sediment_with_potential_approach:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          description: Enter text
+        intact_deposits_communication_approach:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          description: Enter text
+        other_machine_methods_approach:
+          allOf:
+          - $ref: '#/components/schemas/StringAliasedNodeData'
+          nullable: true
+          description: Enter text
         has_winter_methods:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
