@@ -10,12 +10,14 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_AncestralRemains from './steps/Step1_AncestralRemains.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_AncestralRemains from './steps/Step2_AncestralRemains.vue';
 
 const SECTION = 'ancestral_remains';
 
 const steps = [
-    { label: 'Ancestral Remains', component: Step1_AncestralRemains },
+    { label: 'About This Section', component: Step1_About },
+    { label: 'Ancestral Remains', component: Step2_AncestralRemains },
 ];
 
 const draft = useDraftStore();

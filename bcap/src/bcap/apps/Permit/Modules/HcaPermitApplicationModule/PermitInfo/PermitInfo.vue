@@ -10,14 +10,16 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_Contacts from './steps/Step1_Contacts.vue';
-import Step2_Overview from './steps/Step2_Overview.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_Contacts from './steps/Step2_Contacts.vue';
+import Step3_Overview from './steps/Step3_Overview.vue';
 
 const SECTION = 'application_contacts';
 
 const steps = [
-    { label: 'Application Contacts', component: Step1_Contacts },
-    { label: 'Application Overview', component: Step2_Overview },
+    { label: 'About This Section', component: Step1_About },
+    { label: 'Application Contacts', component: Step2_Contacts },
+    { label: 'Application Overview', component: Step3_Overview },
 ];
 
 const draft = useDraftStore();

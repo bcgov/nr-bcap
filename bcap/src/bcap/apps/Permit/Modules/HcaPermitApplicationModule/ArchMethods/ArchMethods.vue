@@ -10,31 +10,33 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_ResearchDesign from './steps/Step1_ResearchDesign.vue';
-import Step2_SurveyCoverage from './steps/Step2_SurveyCoverage.vue';
-import Step3_SubsurfaceTesting from './steps/Step3_SubsurfaceTesting.vue';
-import Step4_MachineAssistedMethods from './steps/Step4_MachineAssistedMethods.vue';
-import Step5_WinterMethods from './steps/Step5_WinterMethods.vue';
-import Step6_OtherFieldMethods from './steps/Step6_OtherFieldMethods.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_ResearchDesign from './steps/Step2_ResearchDesign.vue';
+import Step3_SurveyCoverage from './steps/Step3_SurveyCoverage.vue';
+import Step4_SubsurfaceTesting from './steps/Step4_SubsurfaceTesting.vue';
+import Step5_MachineAssistedMethods from './steps/Step5_MachineAssistedMethods.vue';
+import Step6_WinterMethods from './steps/Step6_WinterMethods.vue';
+import Step7_OtherFieldMethods from './steps/Step7_OtherFieldMethods.vue';
 
 const SECTION = 'methodology';
 
 const steps = [
+    { label: 'About This Section', component: Step1_About },
     {
         label: 'Research Design & Field Methods',
-        component: Step1_ResearchDesign,
+        component: Step2_ResearchDesign,
     },
     {
         label: 'Survey Coverage & Archaeological Potential',
-        component: Step2_SurveyCoverage,
+        component: Step3_SurveyCoverage,
     },
-    { label: 'Subsurface Testing', component: Step3_SubsurfaceTesting },
+    { label: 'Subsurface Testing', component: Step4_SubsurfaceTesting },
     {
         label: 'Machine-Assisted Methods',
-        component: Step4_MachineAssistedMethods,
+        component: Step5_MachineAssistedMethods,
     },
-    { label: 'Winter Methods', component: Step5_WinterMethods },
-    { label: 'Other Field Methods', component: Step6_OtherFieldMethods },
+    { label: 'Winter Methods', component: Step6_WinterMethods },
+    { label: 'Other Field Methods', component: Step7_OtherFieldMethods },
 ];
 
 const draft = useDraftStore();

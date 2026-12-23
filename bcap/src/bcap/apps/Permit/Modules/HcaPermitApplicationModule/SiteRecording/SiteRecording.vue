@@ -10,25 +10,27 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_SiteRecording from './steps/Step1_SiteRecording.vue';
-import Step2_Excavation from './steps/Step2_Excavation.vue';
-import Step3_CmtRockArt from './steps/Step3_CmtRockArt.vue';
-import Step4_WetSitesHistoricalSites from './steps/Step4_WetSitesHistoricalSites.vue';
-import Step5_SiteFlagging from './steps/Step5_SiteFlagging.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_SiteRecording from './steps/Step2_SiteRecording.vue';
+import Step3_Excavation from './steps/Step3_Excavation.vue';
+import Step4_CmtRockArt from './steps/Step4_CmtRockArt.vue';
+import Step5_WetSitesHistoricalSites from './steps/Step5_WetSitesHistoricalSites.vue';
+import Step6_SiteFlagging from './steps/Step6_SiteFlagging.vue';
 
 const SECTION = 'site_recording';
 
 const steps = [
-    { label: 'Site Recording', component: Step1_SiteRecording },
-    { label: 'Excavation', component: Step2_Excavation },
-    { label: 'CMT Survey & Rock Art', component: Step3_CmtRockArt },
+    { label: 'About This Section', component: Step1_About },
+    { label: 'Site Recording', component: Step2_SiteRecording },
+    { label: 'Excavation', component: Step3_Excavation },
+    { label: 'CMT Survey & Rock Art', component: Step4_CmtRockArt },
     {
         label: 'Wet Sites & Historical Sites',
-        component: Step4_WetSitesHistoricalSites,
+        component: Step5_WetSitesHistoricalSites,
     },
     {
         label: 'Site Flagging & Additional Discussion',
-        component: Step5_SiteFlagging,
+        component: Step6_SiteFlagging,
     },
 ];
 
