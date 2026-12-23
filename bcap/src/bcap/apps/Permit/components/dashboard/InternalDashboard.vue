@@ -16,6 +16,7 @@ import type { InternalDashboardCard } from '@/bcap/client/types.gen.ts';
 import { buildModuleSummary } from '@/bcap/apps/Permit/moduleSummary.ts';
 import { inlineMessage } from '@/bcap/notify.ts';
 import InlineError from '@/bcap/components/InlineError.vue';
+import { formatDate } from '@/bcap/util.ts';
 
 const currentRoute = useRoute();
 const router = useRouter();
@@ -56,7 +57,9 @@ const mapToDashboardCard = (rawItem: InternalDashboardCard): ProjectData => {
 
         capPriority: isPriority,
         capLabel: rawItem.requirement_name || '',
-        capDate: rawItem.requirement_due_date || 'Pending',
+        capDate: rawItem.submission_date
+            ? formatDate(rawItem.submission_date)
+            : 'Pending',
 
         submissionType: rawItem.submission_type || '',
 
@@ -73,14 +76,18 @@ const mapToDashboardCard = (rawItem: InternalDashboardCard): ProjectData => {
 
         body: [
             rawItem.submission_type && `Type: ${rawItem.submission_type}`,
+            rawItem.project_description &&
+                `Description: ${rawItem.project_description}`,
             rawItem.permit_number && `Permit: ${rawItem.permit_number}`,
             rawItem.permit_holder && `Holder: ${rawItem.permit_holder}`,
-            `Officer: ${rawItem.project_officer || ''}`,
+            rawItem.project_officer && `Officer: ${rawItem.project_officer}`,
             buildModuleSummary(rawItem.module_progress),
             rawItem.organization && `Organization: ${rawItem.organization}`,
         ].filter(Boolean) as string[],
 
-        footerDate: rawItem.requirement_due_date || 'Not Started',
+        footerDate: rawItem.ministry_assignee_change_date
+            ? formatDate(rawItem.ministry_assignee_change_date)
+            : 'Not Started',
         footerName: rawItem.ministry_assignee_name || 'Unassigned',
 
         route: (currentRoute.name as string) || 'Home',
@@ -93,8 +100,8 @@ const sortOptions = [
     { label: 'Request ID', value: 'bodyTitle' },
     { label: 'Request Type', value: 'bodySubtitle1' },
     { label: 'Assigned To', value: 'footerName' },
-    { label: 'Created Date', value: 'footerDate' },
-    { label: 'Due Date', value: 'capDate' },
+    { label: 'Assigned Date', value: 'footerDate' },
+    { label: 'Submission Date', value: 'capDate' },
     { label: 'Permit Holder', value: 'permitHolder' },
     { label: 'Organization', value: 'organization' },
     { label: 'Permit Number', value: 'permitNumber' },

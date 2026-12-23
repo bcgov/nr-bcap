@@ -36,6 +36,9 @@ class ExternalDashboardService(BaseDashboardService):
 
     CARD_NODES = [
         SR.PROJECT_NAME,
+        SR.PROJECT_DESCRIPTION,
+        SR.STREET_NUMBER,
+        SR.STREET_NAME,
         SR.SERVICE_REQUEST_ID,
         SR.SERVICE_REQUEST_TYPE,
         SR.MODULE_ID,
@@ -125,8 +128,18 @@ class ExternalDashboardService(BaseDashboardService):
         def display(alias):
             return self.node_value(aliased, alias).get("display_value", "") or ""
 
+        street_address = " ".join(
+            part
+            for part in (
+                display(self.SR.STREET_NUMBER),
+                display(self.SR.STREET_NAME),
+            )
+            if part
+        )
+
         return ApplicationCore(
-            project_name=display(self.SR.PROJECT_NAME),
+            project_name=display(self.SR.PROJECT_NAME) or street_address,
+            project_description=display(self.SR.PROJECT_DESCRIPTION),
             application_number=display(self.SR.SERVICE_REQUEST_ID),
             submission_type=display(self.SR.SERVICE_REQUEST_TYPE),
             industrial_sector="",
@@ -193,6 +206,7 @@ class ExternalDashboardService(BaseDashboardService):
             )
             or "",
             project_name=core.project_name,
+            project_description=core.project_description,
             application_number=core.application_number,
             submission_type=core.submission_type,
             industrial_sector=core.industrial_sector,
@@ -248,6 +262,9 @@ class ExternalDashboardService(BaseDashboardService):
             ids,
             [
                 self.SR.PROJECT_NAME,
+                self.SR.PROJECT_DESCRIPTION,
+                self.SR.STREET_NUMBER,
+                self.SR.STREET_NAME,
                 self.SR.SERVICE_REQUEST_ID,
                 self.SR.SERVICE_REQUEST_TYPE,
             ],
@@ -281,6 +298,7 @@ class ExternalDashboardService(BaseDashboardService):
             created_date=to_iso(draft.createdtime),
             updated_date=field(WorkflowDraftsAliases.UPDATED_DATE),
             project_name=identification(self.PA.PROJECT_NAME, parent.project_name),
+            project_description=parent.project_description,
             application_number=identification(
                 self.PA.APPLICATION_ID, parent.application_number
             ),

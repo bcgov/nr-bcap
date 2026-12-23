@@ -186,8 +186,8 @@ describe('project cards', () => {
         const card = wrapper.findComponent(ProjectCard);
         const body = card.props('body') as string[];
         expect(body[0]).toBe('Type: Site Visit');
-        expect(body[1]).toBe('Permit: PN-9');
-        expect(body[2]).toContain('1/3 modules complete');
+        expect(body[2]).toBe('Permit: PN-9');
+        expect(body[3]).toContain('1/3 modules complete');
     });
 
     it('omits the type and permit lines when the values are missing', async () => {
@@ -536,7 +536,7 @@ describe('project card filtering', () => {
         const wrapper = await mountDashboard();
         await switchTab(wrapper, 'filings');
         expect(
-            (wrapper.findComponent(ProjectCard).props('body') as string[])[3],
+            (wrapper.findComponent(ProjectCard).props('body') as string[])[4],
         ).toBe('Organization: Mining Corp');
     });
 });
