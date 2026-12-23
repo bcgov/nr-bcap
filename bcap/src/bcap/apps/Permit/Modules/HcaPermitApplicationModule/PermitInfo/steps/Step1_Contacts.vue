@@ -58,81 +58,12 @@ defineExpose({ isValid });
             <GenericWidget
                 :mode="EDIT"
                 :aliased-node-data="
-                    draftData?.application_contacts?.aliased_data
-                        ?.proponent_name
+                    draftData?.application_contacts?.aliased_data?.proponent
                 "
                 graph-slug="hca_permit_application"
-                node-alias="proponent_name"
+                node-alias="proponent"
                 @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'proponent_name',
-                        'application_contacts',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.application_contacts?.aliased_data
-                        ?.proponent_address
-                "
-                graph-slug="hca_permit_application"
-                node-alias="proponent_address"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'proponent_address',
-                        'application_contacts',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.application_contacts?.aliased_data
-                        ?.proponent_company
-                "
-                graph-slug="hca_permit_application"
-                node-alias="proponent_company"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'proponent_company',
-                        'application_contacts',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.application_contacts?.aliased_data
-                        ?.proponent_email
-                "
-                graph-slug="hca_permit_application"
-                node-alias="proponent_email"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'proponent_email',
-                        'application_contacts',
-                    )
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.application_contacts?.aliased_data
-                        ?.proponent_phone
-                "
-                graph-slug="hca_permit_application"
-                node-alias="proponent_phone"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'proponent_phone',
-                        'application_contacts',
-                    )
+                    updateValue($event, 'proponent', 'application_contacts')
                 "
             />
         </FieldSet>

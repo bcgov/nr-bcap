@@ -2941,26 +2941,7 @@ export type HcaPermitApplicationApplicationContactsAliasedData = {
      */
     archaeologist?: ResourceInstanceAliasedNodeData | null;
     is_first_permit_application: BooleanAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    proponent_name?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    proponent_company?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    proponent_address?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    proponent_phone?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    proponent_email?: StringAliasedNodeData | null;
+    proponent: ResourceInstanceAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationApplicationContactsTile = {
@@ -10156,26 +10137,7 @@ export type HcaPermitApplicationApplicationContactsAliasedDataWritable = {
      */
     archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
     is_first_permit_application: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    proponent_name?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    proponent_company?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    proponent_address?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    proponent_phone?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    proponent_email?: StringAliasedNodeDataWritable | null;
+    proponent: ResourceInstanceAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationApplicationContactsTileWritable = {

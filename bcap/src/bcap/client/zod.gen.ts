@@ -847,6 +847,29 @@ export const zHcaPermitApplicationAdditionalRepositoryTile = z.object({
     })).nullish()
 });
 
+export const zHcaPermitApplicationApplicationContactsAliasedData = z.object({
+    archaeologist: zResourceInstanceAliasedNodeData.nullish(),
+    is_first_permit_application: zBooleanAliasedNodeData.nullable(),
+    proponent: zResourceInstanceAliasedNodeData.nullable()
+});
+
+export const zHcaPermitApplicationApplicationContactsTile = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zHcaPermitApplicationApplicationContactsAliasedData.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAssessmentOversightResponsibilityAliasedData = z.object({
     cultural_area: zReferenceAliasedNodeData.nullish(),
     responsible_person: zResourceInstanceAliasedNodeData.nullish(),
@@ -2139,33 +2162,6 @@ export const zHcaPermitApplicationAncestralRemainsTile = z.object({
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
     aliased_data: zHcaPermitApplicationAncestralRemainsAliasedData.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zHcaPermitApplicationApplicationContactsAliasedData = z.object({
-    archaeologist: zResourceInstanceAliasedNodeData.nullish(),
-    is_first_permit_application: zBooleanAliasedNodeData.nullable(),
-    proponent_name: zStringAliasedNodeData.nullish(),
-    proponent_company: zStringAliasedNodeData.nullish(),
-    proponent_address: zStringAliasedNodeData.nullish(),
-    proponent_phone: zStringAliasedNodeData.nullish(),
-    proponent_email: zStringAliasedNodeData.nullish()
-});
-
-export const zHcaPermitApplicationApplicationContactsTile = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zHcaPermitApplicationApplicationContactsAliasedData.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),
@@ -5981,6 +5977,29 @@ export const zHcaPermitApplicationAdditionalRepositoryTileWritable = z.object({
     })).nullish()
 });
 
+export const zHcaPermitApplicationApplicationContactsAliasedDataWritable = z.object({
+    archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    is_first_permit_application: zBooleanAliasedNodeDataWritable.nullable(),
+    proponent: zResourceInstanceAliasedNodeDataWritable.nullable()
+});
+
+export const zHcaPermitApplicationApplicationContactsTileWritable = z.object({
+    tileid: z.uuid().nullish(),
+    resourceinstance: z.uuid().nullish(),
+    nodegroup: z.uuid().nullish(),
+    parenttile: z.uuid().nullish(),
+    aliased_data: zHcaPermitApplicationApplicationContactsAliasedDataWritable.optional(),
+    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
+    provisionaledits: z.record(z.string(), z.object({
+        value: z.record(z.string(), z.unknown()).optional(),
+        status: z.string().optional(),
+        action: z.string().optional(),
+        reviewer: z.int().nullish(),
+        timestamp: z.string().nullish(),
+        reviewtimestamp: z.string().nullish()
+    })).nullish()
+});
+
 export const zHcaPermitApplicationAssessmentOversightResponsibilityAliasedDataWritable = z.object({
     cultural_area: zReferenceAliasedNodeDataWritable.nullish(),
     responsible_person: zResourceInstanceAliasedNodeDataWritable.nullish(),
@@ -7197,33 +7216,6 @@ export const zHcaPermitApplicationAncestralRemainsTileWritable = z.object({
     nodegroup: z.uuid().nullish(),
     parenttile: z.uuid().nullish(),
     aliased_data: zHcaPermitApplicationAncestralRemainsAliasedDataWritable.optional(),
-    sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
-    provisionaledits: z.record(z.string(), z.object({
-        value: z.record(z.string(), z.unknown()).optional(),
-        status: z.string().optional(),
-        action: z.string().optional(),
-        reviewer: z.int().nullish(),
-        timestamp: z.string().nullish(),
-        reviewtimestamp: z.string().nullish()
-    })).nullish()
-});
-
-export const zHcaPermitApplicationApplicationContactsAliasedDataWritable = z.object({
-    archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
-    is_first_permit_application: zBooleanAliasedNodeDataWritable.nullable(),
-    proponent_name: zStringAliasedNodeDataWritable.nullish(),
-    proponent_company: zStringAliasedNodeDataWritable.nullish(),
-    proponent_address: zStringAliasedNodeDataWritable.nullish(),
-    proponent_phone: zStringAliasedNodeDataWritable.nullish(),
-    proponent_email: zStringAliasedNodeDataWritable.nullish()
-});
-
-export const zHcaPermitApplicationApplicationContactsTileWritable = z.object({
-    tileid: z.uuid().nullish(),
-    resourceinstance: z.uuid().nullish(),
-    nodegroup: z.uuid().nullish(),
-    parenttile: z.uuid().nullish(),
-    aliased_data: zHcaPermitApplicationApplicationContactsAliasedDataWritable.optional(),
     sortorder: z.int().gte(-2147483648).lte(2147483647).nullish(),
     provisionaledits: z.record(z.string(), z.object({
         value: z.record(z.string(), z.unknown()).optional(),

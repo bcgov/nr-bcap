@@ -8483,33 +8483,13 @@ components:
           title: 'This is the archaeologist''s first permit issued under the HCA,
             or the applicant has been informed they are subject to first-time permit
             holder conditions.  '
-        proponent_name:
+        proponent:
           allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
           nullable: true
-          description: Enter text
-        proponent_company:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Enter text
-        proponent_address:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Enter text
-        proponent_phone:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Enter text
-        proponent_email:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Enter text
       required:
       - is_first_permit_application
+      - proponent
     Hca_Permit_Application_Application_Contacts_Tile:
       type: object
       properties:
