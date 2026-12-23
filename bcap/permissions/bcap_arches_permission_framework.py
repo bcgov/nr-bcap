@@ -6,7 +6,7 @@ separately again, by the user-owned queryset filter.
 An instance check arrives here from a route: a view asks the arches permission
 backend, which dispatches to this class. The stock policy answers first, then
 an applicant's answer is narrowed by the permit reach check in
-permit_access. That module also holds the helpers views call directly,
+applicant_access. That module also holds the helpers views call directly,
 and those do ask the policy, so the narrowing here must use the reach check
 rather than a helper or it would arrive back at this method and recurse.
 """
@@ -21,7 +21,7 @@ from bcap.permissions.groups import (
     is_anonymous_user,
     is_internal_user,
 )
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 
 
 class BcapArchesPermissionFramework(ArchesDefaultDenyPermissionFramework):
@@ -36,7 +36,7 @@ class BcapArchesPermissionFramework(ArchesDefaultDenyPermissionFramework):
             user, resourceid, permission, resource=resource
         )
         if result.get("permitted") and not is_internal_user(user):
-            result["permitted"] = PermitAccess.on_visible_permit_or_draft(
+            result["permitted"] = ApplicantAccess.on_visible_permit_or_draft(
                 user, result["resource"].pk
             )
         return result

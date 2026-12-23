@@ -19,6 +19,7 @@ import {
     patchThread,
     createBcapMessage,
     getSubmissionModulesUnresolvedCounts,
+    clearReferencesCertificationDraft,
 } from './api';
 import { GraphSlug } from './graphSlug.ts';
 import { ThreadSide } from '@/bcap/types.ts';
@@ -63,7 +64,10 @@ describe('Permit API', () => {
         it('fetches every graph in one call', async () => {
             const drafts = [
                 { id: 'permit-1', graph_slug: GraphSlug.PermitApplication },
-                { id: 'investigation-1', graph_slug: GraphSlug.Investigation },
+                {
+                    id: 'document-1',
+                    graph_slug: GraphSlug.DocumentSubmission,
+                },
             ];
             apiFetchJson.mockResolvedValue(drafts);
 
@@ -97,10 +101,10 @@ describe('Permit API', () => {
             const draft = { id: 'draft-1', data: {} };
             apiFetchJson.mockResolvedValue(draft);
 
-            const result = await fetchDraft('investigation', 'draft-1');
+            const result = await fetchDraft('document_submission', 'draft-1');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-1',
+                '/bcap/api/workflow_draft/document_submission/draft-1',
             );
             expect(result).toEqual(draft);
         });
@@ -111,10 +115,10 @@ describe('Permit API', () => {
             const draft = { id: 'draft-new', data: {} };
             apiFetchJson.mockResolvedValue(draft);
 
-            const result = await createDraft('investigation');
+            const result = await createDraft('document_submission');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation',
+                '/bcap/api/workflow_draft/document_submission',
                 {
                     method: 'POST',
                     body: { data: {} },
@@ -126,10 +130,10 @@ describe('Permit API', () => {
         it('sends the parent resource id alongside the blob when given', async () => {
             apiFetchJson.mockResolvedValue({ id: 'draft-new', data: {} });
 
-            await createDraft('investigation', 'permit-1');
+            await createDraft('document_submission', 'permit-1');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation',
+                '/bcap/api/workflow_draft/document_submission',
                 {
                     method: 'POST',
                     body: { data: {}, parent_resource_id: 'permit-1' },
@@ -306,10 +310,10 @@ describe('Permit API', () => {
         it('DELETEs the draft for its graph', async () => {
             apiFetch.mockResolvedValue(okResponse(undefined));
 
-            await deleteDraft('investigation', 'draft-9');
+            await deleteDraft('document_submission', 'draft-9');
 
             expect(apiFetch).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-9',
+                '/bcap/api/workflow_draft/document_submission/draft-9',
                 { method: 'DELETE' },
             );
         });
@@ -324,19 +328,19 @@ describe('Permit API', () => {
             const result = await submitModule(
                 'permit-1',
                 'draft-7',
-                GraphSlug.Investigation,
+                GraphSlug.DocumentSubmission,
                 { a: 1 } as never,
             );
 
             expect(apiFetchJson).toHaveBeenCalledWith(
-                '/bcap/api/permit_application/permit-1/process_requirement/investigation',
+                '/bcap/api/permit_application/permit-1/process_requirement/document_submission',
                 {
                     method: 'POST',
                     body: { aliased_data: { a: 1 } },
                 },
             );
             expect(apiFetch).toHaveBeenCalledWith(
-                '/bcap/api/workflow_draft/investigation/draft-7',
+                '/bcap/api/workflow_draft/document_submission/draft-7',
                 { method: 'DELETE' },
             );
             expect(result).toEqual(finalResource);
@@ -345,26 +349,31 @@ describe('Permit API', () => {
         it('skips the draft delete for a staff quick-add (no draft id)', async () => {
             apiFetchJson.mockResolvedValue({ resourceinstanceid: 'inv-1' });
 
-            await submitModule('permit-1', undefined, GraphSlug.Investigation, {
-                a: 1,
-            } as never);
+            await submitModule(
+                'permit-1',
+                undefined,
+                GraphSlug.DocumentSubmission,
+                {
+                    a: 1,
+                } as never,
+            );
 
             expect(apiFetchJson).toHaveBeenCalledOnce();
             expect(apiFetch).not.toHaveBeenCalled();
         });
 
         it('re-throws when the POST fails, for the page to report inline', async () => {
-            const failure = new Error('POST investigation failed');
+            const failure = new Error('POST document_submission failed');
             apiFetchJson.mockRejectedValue(failure);
 
             await expect(
                 submitModule(
                     'permit-1',
                     'draft-7',
-                    GraphSlug.Investigation,
+                    GraphSlug.DocumentSubmission,
                     {} as never,
                 ),
-            ).rejects.toThrow('POST investigation failed');
+            ).rejects.toThrow('POST document_submission failed');
             // The draft is only deleted once the module has landed.
             expect(apiFetch).not.toHaveBeenCalled();
         });
@@ -717,6 +726,87 @@ describe('Permit API', () => {
         expect(apiFetch).toHaveBeenCalledWith('/bcap/api/bcap_message/m1', {
             method: 'PATCH',
             body: { resolved: false },
+        });
+    });
+
+    describe('clearReferencesCertificationDraft', () => {
+        const rcDraft = (aliasedData?: Record<string, unknown>) => ({
+            id: 'draft-rc-1',
+            section: 'references_certification',
+            data: {
+                references_certification: {
+                    aliased_data: aliasedData ?? {
+                        archaeologist_certification_name: 'Alice',
+                        archaeologist_certification_date: '2026-01-01',
+                        proponent_certification_name: 'Bob',
+                        proponent_certification_date: '2026-01-02',
+                        proponent_certification_affiliation: 'Acme',
+                    },
+                },
+            },
+        });
+
+        const session = (drafts: object[]) => ({ drafts });
+
+        it('silently returns when the session fetch fails', async () => {
+            apiFetchJson.mockRejectedValue(new Error('403'));
+            await expect(
+                clearReferencesCertificationDraft('session-1'),
+            ).resolves.toBeUndefined();
+            expect(apiFetch).not.toHaveBeenCalled();
+        });
+
+        it('does nothing when no references_certification draft exists', async () => {
+            apiFetchJson.mockResolvedValue(
+                session([
+                    { id: 'draft-other', section: 'site_recording', data: {} },
+                ]),
+            );
+            await clearReferencesCertificationDraft('session-1');
+            expect(apiFetch).not.toHaveBeenCalled();
+        });
+
+        it('nulls out the five certification fields and PATCHes the draft', async () => {
+            apiFetchJson.mockResolvedValue(session([rcDraft()]));
+            apiFetch.mockResolvedValue(okResponse(undefined));
+
+            await clearReferencesCertificationDraft('session-1');
+
+            expect(apiFetchJson).toHaveBeenCalledWith(
+                '/bcap/api/workflow_session/hca_permit_application/session-1',
+            );
+            expect(apiFetch).toHaveBeenCalledOnce();
+            const [url, opts] = apiFetch.mock.calls[0];
+            expect(url).toBe(
+                '/bcap/api/workflow_draft/hca_permit_application/draft-rc-1',
+            );
+            expect(opts.method).toBe('PATCH');
+            const patchedData =
+                opts.body.data.references_certification.aliased_data;
+            expect(patchedData.archaeologist_certification_name).toBeNull();
+            expect(patchedData.archaeologist_certification_date).toBeNull();
+            expect(patchedData.proponent_certification_name).toBeNull();
+            expect(patchedData.proponent_certification_date).toBeNull();
+            expect(patchedData.proponent_certification_affiliation).toBeNull();
+        });
+
+        it('does nothing when the draft has no aliased_data to clear', async () => {
+            apiFetchJson.mockResolvedValue(
+                session([
+                    {
+                        id: 'draft-rc-1',
+                        section: 'references_certification',
+                        data: { references_certification: {} },
+                    },
+                ]),
+            );
+            apiFetch.mockResolvedValue(okResponse(undefined));
+
+            await clearReferencesCertificationDraft('session-1');
+
+            // saveDraftFieldToBackend is still called — there is a draft to PATCH,
+            // the fields just happen to already be absent.
+            expect(apiFetch).toHaveBeenCalledOnce();
         });
     });
 });

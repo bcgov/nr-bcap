@@ -12,6 +12,7 @@ import {
     editChecklistHref,
     hasSubmission,
     isChecklist,
+    isComplete,
     isDirectEntry,
     withPermitContext,
     type RequirementItem,
@@ -27,6 +28,11 @@ const props = defineProps<{
     canViewSubmission?: boolean;
     assignees?: ContributorSummary[];
     position?: number;
+    completeDisabled?: boolean;
+    /** Hide the Edit link on completed workflow steps (prior steps locked by R&C). */
+    editLocked?: boolean;
+    /** Show "Edit Application" action button (R&C row) instead of the Edit link. */
+    editIsApplication?: boolean;
 }>();
 
 const STATUS_MAP: Record<string, { label: string; tone: string }> = {
@@ -44,10 +50,10 @@ const status = computed(() => {
     return STATUS_MAP[s] ?? { label: s || 'Unknown', tone: 'is-unknown' };
 });
 
-const isComplete = (s: string | null) => s === 'Completed' || s === 'Submitted';
-
 const emit = defineEmits<{
     (event: 'toggle'): void;
+    (event: 'edit-application'): void;
+    (event: 'edit'): void;
     (event: 'remove'): void;
     (event: 'view-submission'): void;
     (event: 'assign', contributorId: string | null): void;
@@ -108,6 +114,13 @@ const assigneeName = (id: string) =>
 const selectedAssignee = (id: string) =>
     (id && (assigneeName(id) || props.requirement.ministryAssignee)) || '';
 
+const showMessageDialog = computed(
+    () =>
+        (props.requirement.type === 'Checklist' &&
+            props.requirement.ministryAssignee) ||
+        (props.requirement.title === 'Submit Permit Application' &&
+            props.requirement.processStatus === 'Submitted'),
+);
 // The secondary actions; the destructive one is separated and styled by class.
 const moreItems = computed(() => [
     {
@@ -255,6 +268,7 @@ const moreItems = computed(() => [
                 class="req-messages"
             >
                 <MessageDialog
+                    v-if="showMessageDialog"
                     :key="requirement.resourceId"
                     :application-id="applicationId"
                     :resource-id="requirement.resourceId"
@@ -281,26 +295,40 @@ const moreItems = computed(() => [
                         <i class="fa-solid fa-eye"></i>
                         View Section
                     </a>
-                    <a
-                        v-if="!props.isStaff"
+                    <Button
+                        v-if="!props.isStaff && editIsApplication"
+                        type="button"
+                        class="req-action req-primary"
+                        @click="$emit('edit-application')"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Application
+                    </Button>
+                    <Button
+                        v-else-if="!props.isStaff && !editLocked"
+                        type="button"
                         class="req-action req-primary req-enter-submission"
-                        :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                        target="_blank"
-                        rel="noopener"
+                        @click="$emit('edit')"
                     >
                         <i class="fa-solid fa-pen"></i>
                         Edit
-                    </a>
+                    </Button>
                 </template>
                 <a
                     v-else-if="showEnterSubmission"
                     class="req-action req-primary req-enter-submission"
-                    :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                    target="_blank"
-                    rel="noopener"
+                    :class="{ 'is-complete-disabled': completeDisabled }"
+                    :href="
+                        completeDisabled
+                            ? undefined
+                            : `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`
+                    "
+                    :aria-disabled="completeDisabled || undefined"
+                    :target="completeDisabled ? undefined : '_blank'"
+                    :rel="completeDisabled ? undefined : 'noopener'"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
-                    Complete Module
+                    {{ requirement.completeLabel || 'Start Section' }}
                 </a>
                 <Button
                     v-else-if="showViewSubmission"
@@ -718,6 +746,18 @@ const moreItems = computed(() => [
 .req-satisfy:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 /* The shared Messages trigger is footer-sized and navy-filled; on the row it

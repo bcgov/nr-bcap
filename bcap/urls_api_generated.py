@@ -28,6 +28,8 @@ from bcap.views.generated import (
     DocumentView,
     DocumentSubmissionListView,
     DocumentSubmissionView,
+    EmailSubmissionListView,
+    EmailSubmissionView,
     HcaPermitListView,
     HcaPermitView,
     HcaPermitApplicationListView,
@@ -50,8 +52,6 @@ from bcap.views.generated import (
     ProjectEngagementView,
     RepositoryListView,
     RepositoryView,
-    SiteSubmissionListView,
-    SiteSubmissionView,
     SiteVisitListView,
     SiteVisitView,
 )
@@ -116,6 +116,16 @@ urlpatterns = [
         "api/document_submission/<uuid:pk>/",
         DocumentSubmissionView.as_view(),
         name="api_document_submission",
+    ),
+    path(
+        "api/email_submission",
+        EmailSubmissionListView.as_view(),
+        name="api_email_submission_list",
+    ),
+    path(
+        "api/email_submission/<uuid:pk>/",
+        EmailSubmissionView.as_view(),
+        name="api_email_submission",
     ),
     path(
         "api/hca_permit",
@@ -226,16 +236,6 @@ urlpatterns = [
         "api/repository/<uuid:pk>/",
         RepositoryView.as_view(),
         name="api_repository",
-    ),
-    path(
-        "api/site_submission",
-        SiteSubmissionListView.as_view(),
-        name="api_site_submission_list",
-    ),
-    path(
-        "api/site_submission/<uuid:pk>/",
-        SiteSubmissionView.as_view(),
-        name="api_site_submission",
     ),
     path(
         "api/site_visit",

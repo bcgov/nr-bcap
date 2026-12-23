@@ -10,24 +10,26 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_SignificanceImpacts from './steps/Step1_SignificanceImpacts.vue';
-import Step2_SampleMaterialAnalysis from './steps/Step2_SampleMaterialAnalysis.vue';
-import Step3_CollectionOfMaterials from './steps/Step3_CollectionOfMaterials.vue';
-import Step4_SampledMaterial from './steps/Step4_SampledMaterial.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_CollectionOfMaterials from './steps/Step2_CollectionOfMaterials.vue';
+import Step3_SampledMaterial from './steps/Step3_SampledMaterial.vue';
+import Step4_SampleMaterialAnalysis from './steps/Step4_SampleMaterialAnalysis.vue';
+import Step5_SignificanceImpacts from './steps/Step5_SignificanceImpacts.vue';
 
 const SECTION = 'material_collection';
 
 const steps = [
-    { label: 'Significance & Impacts', component: Step1_SignificanceImpacts },
-    {
-        label: 'Sample & Material Analysis',
-        component: Step2_SampleMaterialAnalysis,
-    },
+    { label: 'About This Section', component: Step1_About },
     {
         label: 'Collection of Materials',
-        component: Step3_CollectionOfMaterials,
+        component: Step2_CollectionOfMaterials,
     },
-    { label: 'Sampled Material', component: Step4_SampledMaterial },
+    { label: 'Sampled Material', component: Step3_SampledMaterial },
+    {
+        label: 'Sample & Material Analysis',
+        component: Step4_SampleMaterialAnalysis,
+    },
+    { label: 'Significance & Impacts', component: Step5_SignificanceImpacts },
 ];
 
 const draft = useDraftStore();

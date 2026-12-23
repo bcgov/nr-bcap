@@ -131,6 +131,24 @@
     outline: none !important;
 }
 
+/* FieldSet: draw a full enclosing border. Aura resolves {content.border.color}
+   to a near-invisible surface tint; this override uses the shared form border. */
+.p-fieldset {
+    border: 1px solid var(--bc-border);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+.p-fieldset-legend {
+    border-bottom: none;
+    margin-bottom: 0;
+    width: unset;
+}
+
+fieldset.review-fieldset > legend {
+    padding: 0;
+}
 /* --------------------------- end PrimeVue overrides --------------------- */
 
 /* Buttons read at one size across the app; a component that needs another size

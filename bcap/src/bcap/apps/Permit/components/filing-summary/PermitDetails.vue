@@ -23,7 +23,6 @@ import {
 import type {
     BcapServiceRequestResourceAliasedData,
     PermitApplicationResourceAliasedData,
-    StringAliasedNodeData,
 } from '@/bcap/client/types.gen.ts';
 import {
     fetchServiceRequestDetails,
@@ -59,26 +58,16 @@ const isStaff = computed(
     () => Boolean(route.meta.requiresInternal) && userStore.isInternal,
 );
 
-type PermitDraft =
-    DraftOf<GraphSlug.Investigation> | DraftOf<GraphSlug.DocumentSubmission>;
+type PermitDraft = DraftOf<GraphSlug.DocumentSubmission>;
 
 // A draft resumes into its own module's workflow, chosen by its graph slug.
 const draftRouteName = (draft: PermitDraft): string =>
     permitModuleCatalogue.find((mod) => mod.id === draft.graph_slug)
-        ?.routeName || routeNames.investigationModule;
+        ?.routeName || routeNames.documentSubmission;
 
 const draftTitle = (draft: PermitDraft) => {
     if (draft.graph_slug === GraphSlug.DocumentSubmission) {
         return 'Document Submission Draft';
-    }
-
-    if (draft.graph_slug === GraphSlug.Investigation) {
-        const ident = draft.data?.investigation_identification?.aliased_data
-            ?.investigation_identification as StringAliasedNodeData | undefined;
-
-        const name = ident?.node_value?.en?.value || ident?.display_value;
-
-        return name ? `Investigation - ${name}` : 'Untitled Investigation';
     }
 
     return 'Untitled Draft';
@@ -112,8 +101,6 @@ const state = reactive({
     rawPermitData: null as PermitApplicationResourceAliasedData | null,
     rawSrData: null as BcapServiceRequestResourceAliasedData | null,
     permitDrafts: [] as PermitDraft[],
-    // Completed/existing investigations have no endpoint yet; wired in later.
-    completedInvestigations: [] as DraftOf<GraphSlug.Investigation>[],
 });
 
 const bandHeader = computed(() => headerStore.state.header);
@@ -217,10 +204,6 @@ const loadPermitDetails = async () => {
         );
         state.fetchedModuleData = {
             [GraphSlug.BcapServiceRequest]: { status: 'completed' },
-            // TODO fix in a bit
-            inspection: { status: 'unstarted' },
-            investigation: { status: 'unstarted' },
-            alteration: { status: 'unstarted' },
         };
 
         // Fetch WFS Crown Tenure intersects in the background; failures are
@@ -282,12 +265,9 @@ const loadDraftsForPermitApp = async () => {
         return;
     }
 
-    const isInv = isDraftOf(GraphSlug.Investigation);
     const isDoc = isDraftOf(GraphSlug.DocumentSubmission);
 
-    state.permitDrafts = drafts.filter(
-        (d): d is PermitDraft => isInv(d) || isDoc(d),
-    );
+    state.permitDrafts = drafts.filter((d): d is PermitDraft => isDoc(d));
 };
 
 onMounted(() => {

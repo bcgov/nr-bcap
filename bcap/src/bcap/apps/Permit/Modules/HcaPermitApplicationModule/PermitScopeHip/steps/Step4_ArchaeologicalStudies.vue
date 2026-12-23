@@ -174,6 +174,7 @@ defineExpose({ isValid });
                     "
                 />
             </template>
+            <hr />
             <GenericWidget
                 :mode="EDIT"
                 :aliased-node-data="
@@ -189,6 +190,7 @@ defineExpose({ isValid });
                     ])
                 "
             />
+            <hr />
             <GenericWidget
                 :mode="EDIT"
                 :aliased-node-data="
@@ -206,7 +208,7 @@ defineExpose({ isValid });
             />
         </FieldSet>
 
-        <FieldSet legend="Previous Studies (Table 2)">
+        <FieldSet legend="Previous Studies">
             <div
                 v-for="(_, index) in previousStudiesTiles"
                 :key="index"
@@ -302,7 +304,7 @@ defineExpose({ isValid });
             </button>
         </FieldSet>
 
-        <FieldSet legend="Previously Recorded Archaeological Sites (Table 3)">
+        <FieldSet legend="Previously Recorded Archaeological Sites">
             <div
                 v-for="(_, index) in recordedSitesTiles"
                 :key="index"

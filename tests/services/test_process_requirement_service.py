@@ -84,15 +84,19 @@ class TemplateSpecTests(SimpleTestCase):
         # The permit group names the bcap_service_request graph; the rest are
         # their own type.
         self.assertEqual(module_graph("permit"), GraphSlugs.BCAP_SERVICE_REQUEST)
-        self.assertEqual(module_graph("investigation"), GraphSlugs.INVESTIGATION)
+        self.assertEqual(
+            module_graph("document_submission"), GraphSlugs.DOCUMENT_SUBMISSION
+        )
 
     def test_host_graph_is_the_child_matching_the_modules_graph(self):
         # The permit module's workflows all target permit_application, not the
         # module's own bcap_service_request graph, so there is no matching
         # own-submission child and host_graph returns None.
-        # Investigation has an explicit own-submission child (REQ-INV-TEMPLATE-001).
+        # document_submission has an explicit own-submission child.
         self.assertIsNone(host_graph("permit"))
-        self.assertEqual(host_graph("investigation"), GraphSlugs.INVESTIGATION)
+        self.assertEqual(
+            host_graph("document_submission"), GraphSlugs.DOCUMENT_SUBMISSION
+        )
 
     def test_an_unsupported_permit_type_has_no_host_graph(self):
         self.assertNotIn("nonsense", supported_permit_types())
@@ -167,13 +171,12 @@ class ProcessRequirementServiceTests(TestCase):
         self.assertIn(str(self.templates[0].pk), value_pks)
 
     def test_clone_module_links_submission_hosts(self):
-        # A module with resource-bearing children (investigation) links each
-        # child's submission without failing on the clone's existing
-        # requirement_data tile.
-        host = ProcessRequirementBuilder().make_resource(GraphSlugs.INVESTIGATION)
-        children = self.service._clone_module("investigation", host).requirements
+        # A module with resource-bearing children links each child's submission
+        # without failing on the clone's existing requirement_data tile.
+        host = ProcessRequirementBuilder().make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
+        children = self.service._clone_module("document_submission", host).requirements
 
-        expected = load("investigation")["requirements"]
+        expected = load("document_submission")["requirements"]
         self.assertEqual(len(children), len(expected))
         for tree in self._trees(*children):
             self.assertFalse(self._is_template(tree))
@@ -182,8 +185,8 @@ class ProcessRequirementServiceTests(TestCase):
         """The link has to reach resource_x_resource, not just the tile: that
         table is what the permit reach check walks, so a tile-only link leaves
         the host unreachable by the applicant who filed it."""
-        host = ProcessRequirementBuilder().make_resource(GraphSlugs.INVESTIGATION)
-        children = self.service._clone_module("investigation", host).requirements
+        host = ProcessRequirementBuilder().make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
+        children = self.service._clone_module("document_submission", host).requirements
 
         self.assertTrue(
             ResourceXResource.objects.filter(

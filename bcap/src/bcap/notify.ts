@@ -26,6 +26,11 @@ export const inlineMessage = (error: unknown): string => {
     return message ?? TRY_AGAIN;
 };
 
+export const notifyWarn = (summary: string, detail?: string): void => {
+    if (!toast) return;
+    toast.add({ severity: 'warn', life: ERROR_TOAST_LIFE, summary, detail });
+};
+
 export const notifyError = (summary: string, error?: unknown): void => {
     console.error(`${summary}:`, error);
     if (!toast) return;

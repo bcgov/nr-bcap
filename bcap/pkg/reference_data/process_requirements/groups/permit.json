@@ -142,6 +142,20 @@
             "graph_slug": "hca_permit_application"
         },
         {
+            "id": "REQ-CERTIFICATION-011",
+            "name": "Submit Permit Application",
+            "type": "Workflow",
+            "complete_label": "Submit",
+            "internal": false,
+            "due": null,
+            "notes": "",
+            "satisfied": false,
+            "process_status": "Required",
+            "sub_requirements": [],
+            "workflow_slug": "submissions/hcaPermitApplication/referencesCertification",
+            "graph_slug": "hca_permit_application"
+        },
+        {
             "id": "REQ-2026-001",
             "name": "Recommend Referral",
             "type": "Checklist",

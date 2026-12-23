@@ -111,7 +111,7 @@ class TestArchesDefaultDenyApplicantGate(AuthTestHelper, TestCase):
         permit = builder.make_resource(GraphSlugs.PERMIT_APPLICATION)
         relation = ResourceXResource.objects.create(
             from_resource=permit,
-            to_resource=builder.make_resource(GraphSlugs.INVESTIGATION),
+            to_resource=builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION),
         )
         self.idir_login_simulate()
         url = reverse("related_resources", kwargs={"resourceid": ""})
@@ -148,7 +148,7 @@ class TestRelatableResourcePicker(AuthTestHelper, TestCase):
         ControlledListFixtures.seed()
         builder = FixtureBuilder()
         cls.contributor = make_contributor(builder, "Acme Corp")
-        cls.off_graph = builder.make_resource(GraphSlugs.INVESTIGATION)
+        cls.off_graph = builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
 
     def picker(self, graph, node_alias, **params):
         return self.client.get(

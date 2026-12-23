@@ -7,7 +7,6 @@ describe('Permit routes', () => {
         expect(Object.keys(byName).sort()).toEqual([
             'Checklist',
             'EditChecklist',
-            'alterationsModule',
             'baseModule',
             'collectionModule',
             'documentSubmission',
@@ -21,7 +20,6 @@ describe('Permit routes', () => {
             'hcaPermitScopeAlteration',
             'hcaPermitScopeHip',
             'hcaPermitSiteRecording',
-            'inspectionModule',
             'internal-root',
             'internalHcaPermitAncestralRemains',
             'internalHcaPermitInfo',
@@ -34,7 +32,6 @@ describe('Permit routes', () => {
             'internalHcaPermitScopeHip',
             'internalHcaPermitSiteRecording',
             'internalPermitDetails',
-            'investigationModule',
             'methodsModule',
             'moduleReview',
             'permitDetails',

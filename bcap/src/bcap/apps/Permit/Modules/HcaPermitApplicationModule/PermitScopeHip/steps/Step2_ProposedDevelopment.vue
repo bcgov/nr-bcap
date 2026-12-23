@@ -43,91 +43,85 @@ defineExpose({ isValid });
         :validate-on-value-update="true"
         :validate-on-mount="false"
     >
-        <FieldSet legend="Project Type">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_project_type_ref
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_project_type_ref"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_project_type_ref', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_project_type_ref
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_project_type_ref"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_project_type_ref', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
 
-        <FieldSet legend="Goals and Objectives">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_goals_and_objectives
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_goals_and_objectives"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_goals_and_objectives', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_goals_and_objectives
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_goals_and_objectives"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_goals_and_objectives', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
 
-        <FieldSet legend="Assessment Area">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_application_area_type
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_application_area_type"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_application_area_type', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-            <GenericWidget
-                v-if="isSingleDevelopment"
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_assessment_area_size_ha
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_assessment_area_size_ha"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_assessment_area_size_ha', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-            <GenericWidget
-                v-if="isMapApplication"
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.permit_scope?.aliased_data?.permit_scope_hip
-                        ?.aliased_data?.hip_development_selection
-                "
-                graph-slug="hca_permit_application"
-                node-alias="hip_development_selection"
-                @update:aliased-node-data="
-                    updateValue($event, 'hip_development_selection', [
-                        'permit_scope',
-                        'permit_scope_hip',
-                    ])
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_application_area_type
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_application_area_type"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_application_area_type', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
+        <GenericWidget
+            v-if="isSingleDevelopment"
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_assessment_area_size_ha
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_assessment_area_size_ha"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_assessment_area_size_ha', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
+        <GenericWidget
+            v-if="isMapApplication"
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.permit_scope?.aliased_data?.permit_scope_hip
+                    ?.aliased_data?.hip_development_selection
+            "
+            graph-slug="hca_permit_application"
+            node-alias="hip_development_selection"
+            @update:aliased-node-data="
+                updateValue($event, 'hip_development_selection', [
+                    'permit_scope',
+                    'permit_scope_hip',
+                ])
+            "
+        />
 
         <FieldSet legend="Chance Finds">
             <GenericWidget

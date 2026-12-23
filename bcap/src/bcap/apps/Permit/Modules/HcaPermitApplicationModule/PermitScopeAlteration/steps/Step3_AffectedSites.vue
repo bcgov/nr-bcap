@@ -57,7 +57,7 @@ defineExpose({ isValid });
         :validate-on-value-update="true"
         :validate-on-mount="false"
     >
-        <FieldSet legend="Affected Archaeological Sites (Table 1)">
+        <FieldSet legend="Affected Archaeological Sites">
             <div
                 v-for="(_, index) in affectedSitesTiles"
                 :key="index"

@@ -10,21 +10,23 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_RepositoryDetails from './steps/Step1_RepositoryDetails.vue';
-import Step2_AdditionalRepositories from './steps/Step2_AdditionalRepositories.vue';
-import Step3_MaterialsDisposition from './steps/Step3_MaterialsDisposition.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_RepositoryDetails from './steps/Step2_RepositoryDetails.vue';
+import Step3_AdditionalRepositories from './steps/Step3_AdditionalRepositories.vue';
+import Step4_MaterialsDisposition from './steps/Step4_MaterialsDisposition.vue';
 
 const SECTION = 'repository_curation';
 
 const steps = [
-    { label: 'Repository Details', component: Step1_RepositoryDetails },
+    { label: 'About This Section', component: Step1_About },
+    { label: 'Repository Details', component: Step2_RepositoryDetails },
     {
         label: 'Additional Repositories',
-        component: Step2_AdditionalRepositories,
+        component: Step3_AdditionalRepositories,
     },
     {
         label: 'Materials & Disposition',
-        component: Step3_MaterialsDisposition,
+        component: Step4_MaterialsDisposition,
     },
 ];
 

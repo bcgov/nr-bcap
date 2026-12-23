@@ -9,6 +9,7 @@ class ProcessRequirementAliases(AbstractAliases):
     CHECKLIST_ITEM_MANDATORY = "checklist_item_mandatory"
     CHECKLIST_ITEM_NAME = "checklist_item_name"
     CHECKLIST_ITEM_SORT_ORDER = "checklist_item_sort_order"
+    COMPLETE_LABEL = "complete_label"
     DEFAULT_TARGET_PROCESSING_TIME = "default_target_processing_time"
     GRAPH_SLUG = "graph_slug"
     IS_INTERNAL_REQUIREMENT = "is_internal_requirement"

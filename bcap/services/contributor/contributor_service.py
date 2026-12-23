@@ -182,10 +182,13 @@ class ContributorService(AliasedDataReader):
         someone to address. for_staff adds whoever filed the permit and flags
         the options a staff writer would start an internal thread with."""
         # A requirement resource references nobody; its assignees are on the
-        # permit application pointing at it.
+        # permit application or service request pointing at it.
         permits = ResourceXResource.objects.filter(
             to_resource_id=resource_id,
-            from_resource__graph__slug=GraphSlugs.PERMIT_APPLICATION,
+            from_resource__graph__slug__in=[
+                GraphSlugs.PERMIT_APPLICATION,
+                GraphSlugs.BCAP_SERVICE_REQUEST,
+            ],
         ).values_list("from_resource_id", flat=True)
         ids = self.login_linked_contributor_ids(
             all_referenced_resource_ids(resource_id, *permits)

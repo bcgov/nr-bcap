@@ -25,7 +25,7 @@ from bcap.util.bcap_aliases import ALIASED_DATA, GraphSlugs
 from bcap.builders.process_requirement_builder import ProcessRequirementBuilder
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import RequirementRow, build_permit
+from tests.permit_fixtures import RequirementRow, build_service_request
 from bcap.util.graph import node_id
 from tests.views.helpers import AuthTestHelper
 
@@ -71,14 +71,16 @@ class ProcessRequirementViewTests(AuthTestHelper, TestCase):
         )
         cls.editor.groups.add(Group.objects.get(name=Groups.ARCHAEOLOGY_BRANCH))
 
-        # An applicant reaches a requirement through the permit application it
+        # An applicant reaches a requirement through the service request it
         # hangs off, never by owning it: the working copies are made for them.
         ControlledListFixtures.seed()
         cls.submitter = get_user_model().objects.create_user(
             username="pr-submitter", password="pass"
         )
         cls.submitter.groups.add(Group.objects.get(name=Groups.SUBMITTER))
-        permit = build_permit(FixtureBuilder(), "Mine", [RequirementRow(requirement)])
+        permit = build_service_request(
+            FixtureBuilder(), "Mine", [RequirementRow(requirement)]
+        )
         ResourceInstance.objects.filter(pk=permit.pk).update(
             principaluser=cls.submitter
         )
@@ -245,7 +247,7 @@ class ProcessRequirementViewTests(AuthTestHelper, TestCase):
         response = self.client.get(
             reverse(
                 "seed_process_requirements",
-                kwargs={"pk": self.permit_id, "permit_type": "inspection"},
+                kwargs={"pk": self.permit_id, "permit_type": "document_submission"},
             )
         )
         self.assertEqual(response.status_code, 403)
@@ -259,7 +261,7 @@ class ProcessRequirementViewTests(AuthTestHelper, TestCase):
         response = self.client.post(
             reverse(
                 "seed_process_requirements",
-                kwargs={"pk": self.permit_id, "permit_type": "inspection"},
+                kwargs={"pk": self.permit_id, "permit_type": "document_submission"},
             ),
             data=json.dumps({ALIASED_DATA: {}}),
             content_type="application/json",

@@ -352,7 +352,7 @@ class WorkflowDraftApiTests(AuthTestHelper, TestCase):
         investigation = WorkflowDraftService.record(
             self.svc.create(
                 request_as(self.lister),
-                GraphSlugs.INVESTIGATION,
+                GraphSlugs.DOCUMENT_SUBMISSION,
                 {"step1": {"x": 1}},
             )
         )
@@ -368,7 +368,7 @@ class WorkflowDraftApiTests(AuthTestHelper, TestCase):
         on_permit = WorkflowDraftService.record(
             self.svc.create(
                 request_as(self.editor),
-                GraphSlugs.INVESTIGATION,
+                GraphSlugs.DOCUMENT_SUBMISSION,
                 {},
                 parent_resource_id=str(permit.pk),
             )

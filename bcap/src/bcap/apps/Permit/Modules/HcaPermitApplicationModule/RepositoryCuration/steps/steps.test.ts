@@ -3,9 +3,10 @@ import { ref } from 'vue';
 import type { Ref } from 'vue';
 import { shallowMount, config } from '@vue/test-utils';
 
-import Step1 from './Step1_RepositoryDetails.vue';
-import Step2 from './Step2_AdditionalRepositories.vue';
-import Step3 from './Step3_MaterialsDisposition.vue';
+import Step1 from './Step1_About.vue';
+import Step2 from './Step2_RepositoryDetails.vue';
+import Step3 from './Step3_AdditionalRepositories.vue';
+import Step4 from './Step4_MaterialsDisposition.vue';
 
 config.global.renderStubDefaultSlot = true;
 
@@ -55,7 +56,7 @@ const widgetAliases = (wrapper: ReturnType<typeof shallowMount>): string[] =>
         .findAllComponents({ name: 'GenericWidget' })
         .map((w) => w.props('nodeAlias') as string);
 
-const steps = { Step1, Step2, Step3 };
+const steps = { Step1, Step2, Step3, Step4 };
 
 describe('RepositoryCuration steps', () => {
     beforeEach(() => {
@@ -75,7 +76,7 @@ describe('RepositoryCuration steps', () => {
         });
     }
 
-    describe('Step2 AdditionalRepositories conditionals', () => {
+    describe('Step3 AdditionalRepositories conditionals', () => {
         it('shows additional repository fields when has_multiple_repositories is true', () => {
             draftStepContainer.typedDraftData.value = {
                 repository_curation: {
@@ -84,7 +85,7 @@ describe('RepositoryCuration steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             const aliases = widgetAliases(wrapper);
             expect(aliases).toContain('additional_repository_rationale');
             expect(aliases).toContain('additional_repository');
@@ -98,14 +99,14 @@ describe('RepositoryCuration steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             const aliases = widgetAliases(wrapper);
             expect(aliases).not.toContain('additional_repository_rationale');
             expect(aliases).not.toContain('additional_repository');
         });
     });
 
-    describe('Step3 MaterialsDisposition conditionals', () => {
+    describe('Step4 MaterialsDisposition conditionals', () => {
         it('shows repository_materials_non_alignment when does_repository_materials_align is false', () => {
             draftStepContainer.typedDraftData.value = {
                 repository_curation: {
@@ -114,7 +115,7 @@ describe('RepositoryCuration steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'repository_materials_non_alignment',
             );
@@ -128,7 +129,7 @@ describe('RepositoryCuration steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'repository_materials_non_alignment',
             );

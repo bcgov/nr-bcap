@@ -1169,6 +1169,25 @@
                     "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
+                    "card_id": "2ab5d389-1512-4b50-943a-2b5c8a0e0145",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "15b02784-a4f5-46bb-a8ff-7b05e3e8f998",
+                    "label": {
+                        "en": "Additional Resources"
+                    },
+                    "node_id": "44927d7a-e3b4-4e61-90e8-f090d2b1eccf",
+                    "sortorder": 5,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "ff3c400a-76ec-11e7-a793-784f435179ea"
+                },
+                {
                     "card_id": "4a316e71-bf6a-40a4-9aa9-17af84ebb00f",
                     "config": {
                         "defaultValue": {
@@ -1490,6 +1509,16 @@
                     "name": null,
                     "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L54_is_same-as",
                     "rangenode_id": "b5a701dd-3bf0-465a-8a40-b56898e1f29b",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
+                    "domainnode_id": "ec5e9ca4-0921-41b0-ad70-edaf80989db1",
+                    "edgeid": "238bdb7d-93ba-4dbe-befc-2367abd4cf70",
+                    "graph_id": "1bdd68a1-feb6-475b-9811-4185f16cb627",
+                    "name": null,
+                    "ontologyproperty": "http://www.ics.forth.gr/isl/CRMdig/L54_is_same-as",
+                    "rangenode_id": "44927d7a-e3b4-4e61-90e8-f090d2b1eccf",
                     "source_identifier_id": null
                 },
                 {
@@ -2028,7 +2057,7 @@
                                                                             "should": [
                                                                                 {
                                                                                     "term": {
-                                                                                        "tiles.data.009ba8da-faf6-11ed-ac37-5254004d77d3.resourceId.keyword": "a9bde656-dcab-4036-a26b-dac676a7c0b5"
+                                                                                        "tiles.data.009ba8da-faf6-11ed-ac37-5254004d77d3.resourceId.keyword": "bc0fdb4b-b93f-58c7-b452-0692c264c621"
                                                                                     }
                                                                                 }
                                                                             ]
@@ -2057,7 +2086,7 @@
                                 "should": []
                             }
                         },
-                        "searchString": "/bcap/search?sort-by=resource_name&sort-order=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%22b53edc04-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%2C%22009ba8da-faf6-11ed-ac37-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%5B%22a9bde656-dcab-4036-a26b-dac676a7c0b5%22%5D%7D%2C%22e0ba796a-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%7D%5D"
+                        "searchString": "/bcap/search?sort-by=resource_name&sort-order=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%22b53edc04-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%2C%22009ba8da-faf6-11ed-ac37-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%5B%22bc0fdb4b-b93f-58c7-b452-0692c264c621%22%5D%7D%2C%22e0ba796a-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%7D%5D"
                     },
                     "datatype": "resource-instance",
                     "description": "Do we need this? Should ministry assignee only be done at the module level? This was the Project Officer for a Permit Application.",
@@ -2798,6 +2827,38 @@
                     "sourcebranchpublication_id": null
                 },
                 {
+                    "alias": "additional_resources",
+                    "config": {
+                        "graphs": [
+                            {
+                                "graphid": "605b0bbc-8661-4cf2-b340-df743a8c5f89",
+                                "name": "Contributor"
+                            }
+                        ],
+                        "searchDsl": "",
+                        "searchString": ""
+                    },
+                    "datatype": "resource-instance-list",
+                    "description": null,
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "1bdd68a1-feb6-475b-9811-4185f16cb627",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Additional Resources",
+                    "nodegroup_id": "ec5e9ca4-0921-41b0-ad70-edaf80989db1",
+                    "nodeid": "44927d7a-e3b4-4e61-90e8-f090d2b1eccf",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E39_Actor",
+                    "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L54_is_same-as",
+                    "sortorder": 4,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
                     "alias": "project_name",
                     "config": {},
                     "datatype": "string",
@@ -2958,7 +3019,7 @@
                             }
                         ],
                         "searchDsl": "",
-                        "searchString": "/bcap/search?sort-by=resource_name&sort-order=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%22b53edc04-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%2C%22009ba8da-faf6-11ed-ac37-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%5B%22a9bde656-dcab-4036-a26b-dac676a7c0b5%22%5D%7D%2C%22e0ba796a-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%7D%5D"
+                        "searchString": "/bcap/search?sort-by=resource_name&sort-order=asc&advanced-search=%5B%7B%22op%22%3A%22and%22%2C%22b53edc04-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%2C%22009ba8da-faf6-11ed-ac37-5254004d77d3%22%3A%7B%22op%22%3A%22%22%2C%22val%22%3A%5B%22bc0fdb4b-b93f-58c7-b452-0692c264c621%22%5D%7D%2C%22e0ba796a-de6f-11ef-be29-0242ac170009%22%3A%7B%22op%22%3A%22eq%22%2C%22val%22%3A%22%22%7D%7D%5D"
                     },
                     "datatype": "resource-instance",
                     "description": null,

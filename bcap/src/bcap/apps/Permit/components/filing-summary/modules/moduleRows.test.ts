@@ -80,6 +80,21 @@ describe('type predicates', () => {
         expect(rows.isChecklist('Site Visit Checklist')).toBe(true);
         expect(rows.isChecklist('Workflow')).toBe(false);
     });
+
+    it('isComplete returns true for Completed and Submitted only', () => {
+        expect(rows.isComplete('Completed')).toBe(true);
+        expect(rows.isComplete('Submitted')).toBe(true);
+        expect(rows.isComplete('Required')).toBe(false);
+        expect(rows.isComplete('')).toBe(false);
+        expect(rows.isComplete(null)).toBe(false);
+    });
+
+    it('isDirectEntry matches the exact type name case-insensitively', () => {
+        expect(rows.isDirectEntry('Direct Resource Entry')).toBe(true);
+        expect(rows.isDirectEntry('direct resource entry')).toBe(true);
+        expect(rows.isDirectEntry('Workflow')).toBe(false);
+        expect(rows.isDirectEntry('Checklist')).toBe(false);
+    });
 });
 
 describe('checklist links', () => {
