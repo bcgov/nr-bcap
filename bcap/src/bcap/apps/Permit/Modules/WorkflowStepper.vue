@@ -452,7 +452,7 @@ onMounted(async () => {
                             <StepperNavigation
                                 :step-number="currentStep"
                                 :is-valid="currentStepIsValid"
-                                :show-previous="false"
+                                :show-previous="showPrevious"
                                 :show-next="showNextButton"
                                 :next-label="nextLabel"
                                 @next-click="activateNextStep"

@@ -280,6 +280,7 @@
 .bc-step-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 1rem;
     margin-top: 2rem;
     padding-top: 1.75rem;

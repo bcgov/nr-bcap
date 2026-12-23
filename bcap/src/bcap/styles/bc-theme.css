@@ -145,6 +145,10 @@
     margin-bottom: 0;
     width: unset;
 }
+
+fieldset.review-fieldset > legend {
+    padding: 0;
+}
 /* --------------------------- end PrimeVue overrides --------------------- */
 
 /* Buttons read at one size across the app; a component that needs another size

@@ -2936,11 +2936,11 @@ export type HcaPermitApplicationAncestralRemainsTile = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedData = {
+    is_first_permit_application: BooleanAliasedNodeData | null;
     /**
      * Select the Archaeologist Responsible for the Permit Application
      */
     archaeologist?: ResourceInstanceAliasedNodeData | null;
-    is_first_permit_application: BooleanAliasedNodeData | null;
     proponent: ResourceInstanceAliasedNodeData | null;
 };
 
@@ -3102,9 +3102,15 @@ export type HcaPermitApplicationHipRecordedArchaeologicalSitesTile = {
 
 export type HcaPermitApplicationMaterialCollectionAliasedData = {
     collection_approach?: ReferenceAliasedNodeData | null;
+    /**
+     * Provide additional details about the collection approach.
+     */
     collection_approach_details?: StringAliasedNodeData | null;
     collection_additional_comments?: StringAliasedNodeData | null;
     sampled_material_type?: ReferenceAliasedNodeData | null;
+    /**
+     * Describe the approach to collecting and handling sampled material.
+     */
     sampled_material_approach?: StringAliasedNodeData | null;
     does_sampling_align?: BooleanAliasedNodeData | null;
     sampling_non_alignment?: StringAliasedNodeData | null;
@@ -3143,21 +3149,45 @@ export type HcaPermitApplicationMaterialCollectionTile = {
 
 export type HcaPermitApplicationMethodologyAliasedData = {
     confirms_methods_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     methods_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the research design and overall field methods to be employed.
+     */
     research_design?: StringAliasedNodeData | null;
     confirms_pre_field_research_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate pre-field research approach(es) to be used.
+     */
     pre_field_research_non_alignment?: StringAliasedNodeData | null;
     confirms_survey_coverage_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate survey coverage approach(es) to be used.
+     */
     survey_coverage_non_alignment?: StringAliasedNodeData | null;
     confirms_arch_potential_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate archaeological potential assessment approach(es) to be used.
+     */
     arch_potential_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the approach to sites with archaeological bearing sediments, including testing methods.
+     */
     arch_bearing_sediment_approach?: StringAliasedNodeData | null;
     confirms_subsurface_testing_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate subsurface testing approach(es) to be used.
+     */
     subsurface_testing_non_alignment?: StringAliasedNodeData | null;
     has_machine_assisted_methods?: BooleanAliasedNodeData | null;
     machine_assisted_methods?: ReferenceAliasedNodeData | null;
+    /**
+     * Describe the machine-assisted survey methods, equipment, operator qualifications, and monitoring protocols.
+     */
     machine_assisted_approach?: StringAliasedNodeData | null;
-    machine_assested_methods_align_with_appendix_a?: BooleanAliasedNodeData | null;
+    machine_assisted_methods_align?: BooleanAliasedNodeData | null;
     /**
      * Enter text
      */
@@ -3180,8 +3210,17 @@ export type HcaPermitApplicationMethodologyAliasedData = {
     other_machine_methods_approach?: StringAliasedNodeData | null;
     has_winter_methods?: BooleanAliasedNodeData | null;
     winter_methods_align?: BooleanAliasedNodeData | null;
+    /**
+     * Describe the specific winter field methods to be used.
+     */
     winter_methods_description?: StringAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate winter methods approach(es) to be used.
+     */
     winter_methods_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe any other field methods not covered in the previous sections.
+     */
     other_field_methods?: StringAliasedNodeData | null;
 };
 
@@ -3435,9 +3474,18 @@ export type HcaPermitApplicationRepositoryCurationAliasedData = {
     repository_written_confirmation?: BooleanAliasedNodeData | null;
     repository?: ResourceInstanceAliasedNodeData | null;
     has_multiple_repositories?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale for using multiple repositories.
+     */
     additional_repository_rationale?: StringAliasedNodeData | null;
     does_repository_materials_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate repository materials approach.
+     */
     repository_materials_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the alternate materials disposition plan.
+     */
     alternate_disposition?: StringAliasedNodeData | null;
     repository_additional_comments?: StringAliasedNodeData | null;
 };
@@ -3478,25 +3526,55 @@ export type HcaPermitApplicationResourceAliasedData = {
 
 export type HcaPermitApplicationSiteRecordingAliasedData = {
     does_site_recording_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     site_recording_alternate_approach?: StringAliasedNodeData | null;
+    /**
+     * Describe any other approaches or investigations to be utilized (optional).
+     */
     site_recording_other_approach_rationale?: StringAliasedNodeData | null;
+    /**
+     * Describe the scope and approach for archaeological excavation, including dimensions, unit count, and documentation methods.
+     */
     excavation_description?: StringAliasedNodeData | null;
     does_excavation_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     excavation_alternate_approach?: StringAliasedNodeData | null;
     /**
-     * Enter text
+     * Describe any other approaches or investigations to be used and provide a rationale.
      */
     excavation_alternate_approach_rationale?: StringAliasedNodeData | null;
     has_cmt_survey?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     cmt_non_alignment?: StringAliasedNodeData | null;
     does_rock_art_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     rock_art_alternate_approach?: StringAliasedNodeData | null;
     does_wet_site_approach_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     wet_sites_alternate_approach?: StringAliasedNodeData | null;
     has_historical_site?: BooleanAliasedNodeData | null;
+    /**
+     * Describe the approach to historical sites, including artifact collection and analysis methods.
+     */
     historical_site_approach?: StringAliasedNodeData | null;
     has_site_flagging?: BooleanAliasedNodeData | null;
+    /**
+     * If boundaries will be flagged, describe the approach. If not, provide a rationale.
+     */
     site_flagging_approach?: StringAliasedNodeData | null;
+    /**
+     * Include any additional discussion not covered above (optional).
+     */
     site_recording_additional_discussion?: StringAliasedNodeData | null;
 };
 
@@ -10153,11 +10231,11 @@ export type HcaPermitApplicationAncestralRemainsTileWritable = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedDataWritable = {
+    is_first_permit_application: BooleanAliasedNodeDataWritable | null;
     /**
      * Select the Archaeologist Responsible for the Permit Application
      */
     archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
-    is_first_permit_application: BooleanAliasedNodeDataWritable | null;
     proponent: ResourceInstanceAliasedNodeDataWritable | null;
 };
 
@@ -10322,9 +10400,15 @@ export type HcaPermitApplicationHipRecordedArchaeologicalSitesTileWritable = {
 
 export type HcaPermitApplicationMaterialCollectionAliasedDataWritable = {
     collection_approach?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Provide additional details about the collection approach.
+     */
     collection_approach_details?: StringAliasedNodeDataWritable | null;
     collection_additional_comments?: StringAliasedNodeDataWritable | null;
     sampled_material_type?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to collecting and handling sampled material.
+     */
     sampled_material_approach?: StringAliasedNodeDataWritable | null;
     does_sampling_align?: BooleanAliasedNodeDataWritable | null;
     sampling_non_alignment?: StringAliasedNodeDataWritable | null;
@@ -10363,21 +10447,45 @@ export type HcaPermitApplicationMaterialCollectionTileWritable = {
 
 export type HcaPermitApplicationMethodologyAliasedDataWritable = {
     confirms_methods_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     methods_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the research design and overall field methods to be employed.
+     */
     research_design?: StringAliasedNodeDataWritable | null;
     confirms_pre_field_research_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate pre-field research approach(es) to be used.
+     */
     pre_field_research_non_alignment?: StringAliasedNodeDataWritable | null;
     confirms_survey_coverage_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate survey coverage approach(es) to be used.
+     */
     survey_coverage_non_alignment?: StringAliasedNodeDataWritable | null;
     confirms_arch_potential_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate archaeological potential assessment approach(es) to be used.
+     */
     arch_potential_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to sites with archaeological bearing sediments, including testing methods.
+     */
     arch_bearing_sediment_approach?: StringAliasedNodeDataWritable | null;
     confirms_subsurface_testing_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate subsurface testing approach(es) to be used.
+     */
     subsurface_testing_non_alignment?: StringAliasedNodeDataWritable | null;
     has_machine_assisted_methods?: BooleanAliasedNodeDataWritable | null;
     machine_assisted_methods?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Describe the machine-assisted survey methods, equipment, operator qualifications, and monitoring protocols.
+     */
     machine_assisted_approach?: StringAliasedNodeDataWritable | null;
-    machine_assested_methods_align_with_appendix_a?: BooleanAliasedNodeDataWritable | null;
+    machine_assisted_methods_align?: BooleanAliasedNodeDataWritable | null;
     /**
      * Enter text
      */
@@ -10400,8 +10508,17 @@ export type HcaPermitApplicationMethodologyAliasedDataWritable = {
     other_machine_methods_approach?: StringAliasedNodeDataWritable | null;
     has_winter_methods?: BooleanAliasedNodeDataWritable | null;
     winter_methods_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Describe the specific winter field methods to be used.
+     */
     winter_methods_description?: StringAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate winter methods approach(es) to be used.
+     */
     winter_methods_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe any other field methods not covered in the previous sections.
+     */
     other_field_methods?: StringAliasedNodeDataWritable | null;
 };
 
@@ -10655,9 +10772,18 @@ export type HcaPermitApplicationRepositoryCurationAliasedDataWritable = {
     repository_written_confirmation?: BooleanAliasedNodeDataWritable | null;
     repository?: ResourceInstanceAliasedNodeDataWritable | null;
     has_multiple_repositories?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale for using multiple repositories.
+     */
     additional_repository_rationale?: StringAliasedNodeDataWritable | null;
     does_repository_materials_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate repository materials approach.
+     */
     repository_materials_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the alternate materials disposition plan.
+     */
     alternate_disposition?: StringAliasedNodeDataWritable | null;
     repository_additional_comments?: StringAliasedNodeDataWritable | null;
 };
@@ -10698,25 +10824,55 @@ export type HcaPermitApplicationResourceAliasedDataWritable = {
 
 export type HcaPermitApplicationSiteRecordingAliasedDataWritable = {
     does_site_recording_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     site_recording_alternate_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe any other approaches or investigations to be utilized (optional).
+     */
     site_recording_other_approach_rationale?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the scope and approach for archaeological excavation, including dimensions, unit count, and documentation methods.
+     */
     excavation_description?: StringAliasedNodeDataWritable | null;
     does_excavation_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     excavation_alternate_approach?: StringAliasedNodeDataWritable | null;
     /**
-     * Enter text
+     * Describe any other approaches or investigations to be used and provide a rationale.
      */
     excavation_alternate_approach_rationale?: StringAliasedNodeDataWritable | null;
     has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     cmt_non_alignment?: StringAliasedNodeDataWritable | null;
     does_rock_art_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     rock_art_alternate_approach?: StringAliasedNodeDataWritable | null;
     does_wet_site_approach_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
     wet_sites_alternate_approach?: StringAliasedNodeDataWritable | null;
     has_historical_site?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to historical sites, including artifact collection and analysis methods.
+     */
     historical_site_approach?: StringAliasedNodeDataWritable | null;
     has_site_flagging?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * If boundaries will be flagged, describe the approach. If not, provide a rationale.
+     */
     site_flagging_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Include any additional discussion not covered above (optional).
+     */
     site_recording_additional_discussion?: StringAliasedNodeDataWritable | null;
 };
 

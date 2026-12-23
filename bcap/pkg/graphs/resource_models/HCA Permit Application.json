@@ -577,7 +577,7 @@
                         "label": "Archaeological Bearing Sediment Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the approach to sites with archaeological bearing sediments, including testing methods."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -597,14 +597,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Confirm that the approach will follow Bulletin 28: Wet Site Guidelines",
+                        "label": "Follows Wet Site Guidelines (Bulletin 28)",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "0d111c8e-49ea-430f-b6ed-191cc3fa3aee",
                     "label": {
-                        "en": "Confirm that the approach will follow Bulletin 28: Wet Site Guidelines"
+                        "en": "Follows Wet Site Guidelines (Bulletin 28)"
                     },
                     "node_id": "0c79b673-8ccf-44cc-87d6-ebd38c261555",
                     "sortorder": 11,
@@ -625,7 +625,7 @@
                         "label": "Other Field Methods",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe any other field methods not covered in the previous sections."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -794,7 +794,7 @@
                         "label": "Alternate Disposition",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the alternate materials disposition plan."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -822,7 +822,7 @@
                         "label": "Winter Methods Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate winter methods approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -869,14 +869,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Confirm that site recording and evaluation approaches will align with those described in Appendix A: Supplemental Information",
+                        "label": "Site Recording Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "240a994e-105e-483a-8c28-05f42d06fbd9",
                     "label": {
-                        "en": "Confirm that site recording and evaluation approaches will align with those described in Appendix A: Supplemental Information"
+                        "en": "Site Recording Aligns with Appendix A"
                     },
                     "node_id": "19b4e572-1d88-40bf-85d7-4265381cb67a",
                     "sortorder": 0,
@@ -925,7 +925,7 @@
                         "label": "Repository Materials Non Alignment",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate repository materials approach."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -1044,17 +1044,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If other approaches or Investigations will be also utilized, please describe and provide a rationale (optional) :",
+                        "label": "Other Approach Rationale (optional)",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe any other approaches or investigations to be utilized (optional)."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "2c1189d4-fd2c-4b8a-a032-a3790d9d454e",
                     "label": {
-                        "en": "If other approaches or Investigations will be also utilized, please describe and provide a rationale (optional) :"
+                        "en": "Other Approach Rationale (optional)"
                     },
                     "node_id": "b0b76eb6-e932-4f42-8b05-8a6ef6a0e1d9",
                     "sortorder": 2,
@@ -1142,7 +1142,7 @@
                         "label": "Methods Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -1574,7 +1574,7 @@
                         "label": "Archaeological Potential Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate archaeological potential assessment approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -1695,14 +1695,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Confirm that excavation approaches will align with those described in Appendix A: Supplemental Information",
+                        "label": "Excavation Aligns with Appendix A",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "6024190e-20c8-420d-b913-d0f3c8e37e83",
                     "label": {
-                        "en": "Confirm that excavation approaches will align with those described in Appendix A: Supplemental Information"
+                        "en": "Excavation Aligns with Appendix A"
                     },
                     "node_id": "cb701958-d561-466e-b8c7-159c08961834",
                     "sortorder": 4,
@@ -1720,17 +1720,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If No, please provide a rationale and describe the alternate approach(es)",
+                        "label": "Alternate Approach Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "60f2db4b-91f4-452b-a74b-d377aa1e95d5",
                     "label": {
-                        "en": "If No, please provide a rationale and describe the alternate approach(es)"
+                        "en": "Alternate Approach Rationale"
                     },
                     "node_id": "ce7dc629-0272-483d-b040-aab949593295",
                     "sortorder": 10,
@@ -1775,17 +1775,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If Yes, describe approach. If No, provide a rationale",
+                        "label": "Site Flagging Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "If boundaries will be flagged, describe the approach. If not, provide a rationale."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "61c011b1-573a-4b79-a635-654c7d17cc89",
                     "label": {
-                        "en": "If Yes, describe approach. If No, provide a rationale"
+                        "en": "Site Flagging Approach"
                     },
                     "node_id": "1aa7a308-cd9e-4fbf-a219-a72ecfd99fce",
                     "sortorder": 16,
@@ -1951,7 +1951,7 @@
                         "label": "Research Design and Methods",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the research design and overall field methods to be employed."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -2015,17 +2015,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "This application requires further discussion not outlined in this section. Describe (optional)",
+                        "label": "Additional Discussion (optional)",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Include any additional discussion not covered above (optional)."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "76ec874b-50fd-4d61-bb1c-3d9353764a70",
                     "label": {
-                        "en": "This application requires further discussion not outlined in this section. Describe (optional)"
+                        "en": "Additional Discussion (optional)"
                     },
                     "node_id": "91544751-cdae-4404-aa7e-698c9ad755bd",
                     "sortorder": 17,
@@ -2038,14 +2038,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Confirm that the approach will follow Bulletin 27: CMT Guidelines and Appendix A: Supplemental Information",
+                        "label": "Follows CMT Guidelines (Bulletin 27 & Appendix A)",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "7a92ad67-504a-437c-bf14-51f4bbcaba2c",
                     "label": {
-                        "en": "Confirm that the approach will follow Bulletin 27: CMT Guidelines and Appendix A: Supplemental Information"
+                        "en": "Follows CMT Guidelines (Bulletin 27 & Appendix A)"
                     },
                     "node_id": "423ba296-174e-43f8-94b2-d13f689bc66a",
                     "sortorder": 7,
@@ -2141,14 +2141,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Is this permit related to any known concurrent HCA permits or pending applications? ",
+                        "label": "Concurrent HCA Permits or Applications",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "80eb5cd9-d414-48f4-8ca9-72ad9576ce15",
                     "label": {
-                        "en": "Is this permit related to any known concurrent HCA permits or pending applications? "
+                        "en": "Concurrent HCA Permits or Applications"
                     },
                     "node_id": "2bc516bc-7b27-4888-8421-50cfa1b9d909",
                     "sortorder": 5,
@@ -2166,17 +2166,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If No, please provide a rationale and describe the alternate approach(es)",
+                        "label": "Alternate Approach Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "83547985-82ab-4105-aa32-ab8d376bc9da",
                     "label": {
-                        "en": "If No, please provide a rationale and describe the alternate approach(es)"
+                        "en": "Alternate Approach Rationale"
                     },
                     "node_id": "401a72dc-9bcf-411d-8c67-1486045336ac",
                     "sortorder": 1,
@@ -2197,7 +2197,7 @@
                         "label": "Subsurface Testing Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate subsurface testing approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -2276,17 +2276,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If No, please provide a rationale and describe the alternate approach(es)",
+                        "label": "Alternate Approach Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "87342f2d-8821-4f86-9546-0089310b585c",
                     "label": {
-                        "en": "If No, please provide a rationale and describe the alternate approach(es)"
+                        "en": "Alternate Approach Rationale"
                     },
                     "node_id": "131efaf3-1573-470d-b8c7-61abe63c267a",
                     "sortorder": 5,
@@ -2380,17 +2380,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If No, please provide a rationale and describe the alternate approach(es)",
+                        "label": "Non-Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "94496562-095a-4d7b-9e0c-1aa547ea8439",
                     "label": {
-                        "en": "If No, please provide a rationale and describe the alternate approach(es)"
+                        "en": "Non-Alignment Rationale"
                     },
                     "node_id": "c8ae442e-c09d-4b27-8d09-c7dc631d77e4",
                     "sortorder": 8,
@@ -2483,17 +2483,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If Yes, please describe approach, including artifact collection and analysis",
+                        "label": "Historical Site Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the approach to historical sites, including artifact collection and analysis methods."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "9bd9b54a-1d7c-44e1-9e1f-5612bbc85ce7",
                     "label": {
-                        "en": "If Yes, please describe approach, including artifact collection and analysis"
+                        "en": "Historical Site Approach"
                     },
                     "node_id": "d1f074e6-6e36-4b66-9d34-1fb4de4fe5bb",
                     "sortorder": 14,
@@ -2531,17 +2531,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If No, please provide a rationale and describe the alternate approach(es)",
+                        "label": "Alternate Approach Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "a09f9b3c-15e3-43d2-b067-09414cbca653",
                     "label": {
-                        "en": "If No, please provide a rationale and describe the alternate approach(es)"
+                        "en": "Alternate Approach Rationale"
                     },
                     "node_id": "aefbd604-c298-473f-b2ac-dff0a94d750b",
                     "sortorder": 12,
@@ -2675,11 +2675,11 @@
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": null,
-                        "label": "Machine Assested Methods Align with Appendix A"
+                        "label": "Machine Assisted Methods Align"
                     },
                     "id": "ad9ba0c2-64be-4c5a-abe7-cd76fe788b6b",
                     "label": {
-                        "en": "Machine Assested Methods Align with Appendix A"
+                        "en": "Machine Assisted Methods Align"
                     },
                     "node_id": "63c35798-88fb-4840-9e58-7c1b72f26455",
                     "sortorder": 15,
@@ -2928,17 +2928,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "If other approach(es) or Investigations will be used, please describe and provide a rationale",
+                        "label": "Other Investigation Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": "Enter text"
+                            "en": "Describe any other approaches or investigations to be used and provide a rationale."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "c12d3b85-4158-452c-8bda-2b38f5182624",
                     "label": {
-                        "en": "If other approach(es) or Investigations will be used, please describe and provide a rationale"
+                        "en": "Other Investigation Approach"
                     },
                     "node_id": "455a3182-309e-45b6-9f11-a14d937d7667",
                     "sortorder": 6,
@@ -2959,7 +2959,7 @@
                         "label": "Survey Coverage Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate survey coverage approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3062,7 +3062,7 @@
                         "label": "Winter Methods Description",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the specific winter field methods to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3129,7 +3129,7 @@
                         "label": "Machine-Assisted Approach Details",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the machine-assisted survey methods, equipment, operator qualifications, and monitoring protocols."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3157,7 +3157,7 @@
                         "label": "Sampled Material Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the approach to collecting and handling sampled material."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3626,7 +3626,7 @@
                         "label": "Collection Approach Details",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide additional details about the collection approach."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3746,17 +3746,17 @@
                             }
                         },
                         "i18n_properties": ["placeholder"],
-                        "label": "Describe scope and approach for archaeological excavation",
+                        "label": "Excavation Scope & Approach",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Describe the scope and approach for archaeological excavation, including dimensions, unit count, and documentation methods."
                         },
                         "uneditable": false,
                         "width": "100%"
                     },
                     "id": "e935bd09-3774-4654-883d-2bb6b1b596b0",
                     "label": {
-                        "en": "Describe scope and approach for archaeological excavation"
+                        "en": "Excavation Scope & Approach"
                     },
                     "node_id": "9ea4ce04-c169-4db8-a49e-bc0c29cbcc4c",
                     "sortorder": 3,
@@ -3769,14 +3769,14 @@
                     "config": {
                         "defaultValue": null,
                         "i18n_properties": ["placeholder"],
-                        "label": "Confirm that the approach will follow Recording petroglyphs policy (per Bulletin 26)",
+                        "label": "Follows Petroglyph Recording Policy (Bulletin 26)",
                         "placeholder": {
                             "en": ""
                         }
                     },
                     "id": "eb12cf7d-ce93-41ed-a49e-526d21df84b1",
                     "label": {
-                        "en": "Confirm that the approach will follow Recording petroglyphs policy (per Bulletin 26)"
+                        "en": "Follows Petroglyph Recording Policy (Bulletin 26)"
                     },
                     "node_id": "bcf51d04-d253-4877-a16a-d7cb720b2459",
                     "sortorder": 9,
@@ -3836,7 +3836,7 @@
                         "label": "Pre-Field Research Non Alignment Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale and describe the alternate pre-field research approach(es) to be used."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -3912,7 +3912,7 @@
                         "label": "Additional Repository Rationale",
                         "maxLength": null,
                         "placeholder": {
-                            "en": ""
+                            "en": "Provide a rationale for using multiple repositories."
                         },
                         "uneditable": false,
                         "width": "100%"
@@ -7473,7 +7473,7 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "machine_assested_methods_align_with_appendix_a",
+                    "alias": "machine_assisted_methods_align",
                     "config": {
                         "falseLabel": {
                             "en": "No"
@@ -7494,7 +7494,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Machine Assested Methods Align with Appendix A",
+                    "name": "Machine Assisted Methods Align",
                     "nodegroup_id": "bb0582e8-f072-42f0-8bb6-c73c53ac485e",
                     "nodeid": "63c35798-88fb-4840-9e58-7c1b72f26455",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",

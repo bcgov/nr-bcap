@@ -848,8 +848,8 @@ export const zHcaPermitApplicationAdditionalRepositoryTile = z.object({
 });
 
 export const zHcaPermitApplicationApplicationContactsAliasedData = z.object({
-    archaeologist: zResourceInstanceAliasedNodeData.nullish(),
     is_first_permit_application: zBooleanAliasedNodeData.nullable(),
+    archaeologist: zResourceInstanceAliasedNodeData.nullish(),
     proponent: zResourceInstanceAliasedNodeData.nullable()
 });
 
@@ -2280,7 +2280,7 @@ export const zHcaPermitApplicationMethodologyAliasedData = z.object({
     has_machine_assisted_methods: zBooleanAliasedNodeData.nullish(),
     machine_assisted_methods: zReferenceAliasedNodeData.nullish(),
     machine_assisted_approach: zStringAliasedNodeData.nullish(),
-    machine_assested_methods_align_with_appendix_a: zBooleanAliasedNodeData.nullish(),
+    machine_assisted_methods_align: zBooleanAliasedNodeData.nullish(),
     intact_site_sediment_approach: zStringAliasedNodeData.nullish(),
     disturbed_site_sediment_approach: zStringAliasedNodeData.nullish(),
     site_sediment_with_potential_approach: zStringAliasedNodeData.nullish(),
@@ -5984,8 +5984,8 @@ export const zHcaPermitApplicationAdditionalRepositoryTileWritable = z.object({
 });
 
 export const zHcaPermitApplicationApplicationContactsAliasedDataWritable = z.object({
-    archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
     is_first_permit_application: zBooleanAliasedNodeDataWritable.nullable(),
+    archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
     proponent: zResourceInstanceAliasedNodeDataWritable.nullable()
 });
 
@@ -7340,7 +7340,7 @@ export const zHcaPermitApplicationMethodologyAliasedDataWritable = z.object({
     has_machine_assisted_methods: zBooleanAliasedNodeDataWritable.nullish(),
     machine_assisted_methods: zReferenceAliasedNodeDataWritable.nullish(),
     machine_assisted_approach: zStringAliasedNodeDataWritable.nullish(),
-    machine_assested_methods_align_with_appendix_a: zBooleanAliasedNodeDataWritable.nullish(),
+    machine_assisted_methods_align: zBooleanAliasedNodeDataWritable.nullish(),
     intact_site_sediment_approach: zStringAliasedNodeDataWritable.nullish(),
     disturbed_site_sediment_approach: zStringAliasedNodeDataWritable.nullish(),
     site_sediment_with_potential_approach: zStringAliasedNodeDataWritable.nullish(),

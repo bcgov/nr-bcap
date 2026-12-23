@@ -108,13 +108,39 @@ describe('SiteRecording steps', () => {
         });
     });
 
-    describe('Step3 Excavation fields', () => {
-        it('always renders excavation alternate fields', () => {
+    describe('Step3 Excavation conditionals', () => {
+        it('always renders excavation_alternate_approach_rationale', () => {
             const wrapper = shallowMount(Step3, globalMountOptions);
-            const aliases = widgetAliases(wrapper);
-            expect(aliases).toContain('excavation_alternate_approach');
-            expect(aliases).toContain(
+            expect(widgetAliases(wrapper)).toContain(
                 'excavation_alternate_approach_rationale',
+            );
+        });
+
+        it('shows excavation_alternate_approach when does_excavation_align is false', () => {
+            draftStepContainer.typedDraftData.value = {
+                site_recording: {
+                    aliased_data: {
+                        does_excavation_align: { node_value: false },
+                    },
+                },
+            };
+            const wrapper = shallowMount(Step3, globalMountOptions);
+            expect(widgetAliases(wrapper)).toContain(
+                'excavation_alternate_approach',
+            );
+        });
+
+        it('hides excavation_alternate_approach when does_excavation_align is true', () => {
+            draftStepContainer.typedDraftData.value = {
+                site_recording: {
+                    aliased_data: {
+                        does_excavation_align: { node_value: true },
+                    },
+                },
+            };
+            const wrapper = shallowMount(Step3, globalMountOptions);
+            expect(widgetAliases(wrapper)).not.toContain(
+                'excavation_alternate_approach',
             );
         });
     });

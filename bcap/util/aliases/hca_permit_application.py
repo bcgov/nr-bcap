@@ -97,11 +97,9 @@ class HCAPermitApplicationAliases(AbstractAliases):
     INTACT_SITE_SEDIMENT_APPROACH = "intact_site_sediment_approach"
     IS_FIRST_PERMIT_APPLICATION = "is_first_permit_application"
     IS_REPLACEMENT_PERMIT = "is_replacement_permit"
-    MACHINE_ASSESTED_METHODS_ALIGN_WITH_APPENDIX_A = (
-        "machine_assested_methods_align_with_appendix_a"
-    )
     MACHINE_ASSISTED_APPROACH = "machine_assisted_approach"
     MACHINE_ASSISTED_METHODS = "machine_assisted_methods"
+    MACHINE_ASSISTED_METHODS_ALIGN = "machine_assisted_methods_align"
     MATERIAL_ANALYSIS_NON_ALIGNMENT = "material_analysis_non_alignment"
     METHODS_NON_ALIGNMENT = "methods_non_alignment"
     OTHER_FIELD_METHODS = "other_field_methods"

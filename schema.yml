@@ -8471,11 +8471,6 @@ components:
     Hca_Permit_Application_Application_Contacts_Aliased_Data:
       type: object
       properties:
-        archaeologist:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-          description: Select the Archaeologist Responsible for the Permit Application
         is_first_permit_application:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -8483,6 +8478,11 @@ components:
           title: 'This is the archaeologist''s first permit issued under the HCA,
             or the applicant has been informed they are subject to first-time permit
             holder conditions.  '
+        archaeologist:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+          description: Select the Archaeologist Responsible for the Permit Application
         proponent:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
@@ -8568,8 +8568,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: 'Is this permit related to any known concurrent HCA permits or pending
-            applications? '
+          title: Concurrent HCA Permits or Applications
         concurrent_permit_numbers:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceListAliasedNodeData'
@@ -8844,6 +8843,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Provide additional details about the collection approach.
         collection_additional_comments:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
@@ -8856,6 +8856,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Describe the approach to collecting and handling sampled material.
         does_sampling_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -8976,11 +8977,15 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Methods Non Alignment Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         research_design:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Research Design and Methods
+          description: Describe the research design and overall field methods to be
+            employed.
         confirms_pre_field_research_aligns:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -8991,6 +8996,8 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Pre-Field Research Non Alignment Rationale
+          description: Provide a rationale and describe the alternate pre-field research
+            approach(es) to be used.
         confirms_survey_coverage_aligns:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9001,6 +9008,8 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Survey Coverage Non Alignment Rationale
+          description: Provide a rationale and describe the alternate survey coverage
+            approach(es) to be used.
         confirms_arch_potential_aligns:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9011,11 +9020,15 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Archaeological Potential Non Alignment Rationale
+          description: Provide a rationale and describe the alternate archaeological
+            potential assessment approach(es) to be used.
         arch_bearing_sediment_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Archaeological Bearing Sediment Approach
+          description: Describe the approach to sites with archaeological bearing
+            sediments, including testing methods.
         confirms_subsurface_testing_aligns:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9026,6 +9039,8 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Subsurface Testing Non Alignment Rationale
+          description: Provide a rationale and describe the alternate subsurface testing
+            approach(es) to be used.
         has_machine_assisted_methods:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9041,7 +9056,9 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Machine-Assisted Approach Details
-        machine_assested_methods_align_with_appendix_a:
+          description: Describe the machine-assisted survey methods, equipment, operator
+            qualifications, and monitoring protocols.
+        machine_assisted_methods_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
@@ -9083,15 +9100,20 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Describe the specific winter field methods to be used.
         winter_methods_non_alignment:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           title: Winter Methods Non Alignment Rationale
+          description: Provide a rationale and describe the alternate winter methods
+            approach(es) to be used.
         other_field_methods:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Describe any other field methods not covered in the previous
+            sections.
     Hca_Permit_Application_Methodology_Tile:
       type: object
       properties:
@@ -9745,6 +9767,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Provide a rationale for using multiple repositories.
         does_repository_materials_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9754,10 +9777,13 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Provide a rationale and describe the alternate repository materials
+            approach.
         alternate_disposition:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
+          description: Describe the alternate materials disposition plan.
         repository_additional_comments:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
@@ -9860,74 +9886,83 @@ components:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: 'Confirm that site recording and evaluation approaches will align
-            with those described in Appendix A: Supplemental Information'
+          title: Site Recording Aligns with Appendix A
         site_recording_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If No, please provide a rationale and describe the alternate approach(es)
+          title: Alternate Approach Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         site_recording_other_approach_rationale:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: 'If other approaches or Investigations will be also utilized, please
-            describe and provide a rationale (optional) :'
+          title: Other Approach Rationale (optional)
+          description: Describe any other approaches or investigations to be utilized
+            (optional).
         excavation_description:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: Describe scope and approach for archaeological excavation
+          title: Excavation Scope & Approach
+          description: Describe the scope and approach for archaeological excavation,
+            including dimensions, unit count, and documentation methods.
         does_excavation_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: 'Confirm that excavation approaches will align with those described
-            in Appendix A: Supplemental Information'
+          title: Excavation Aligns with Appendix A
         excavation_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If No, please provide a rationale and describe the alternate approach(es)
+          title: Alternate Approach Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         excavation_alternate_approach_rationale:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If other approach(es) or Investigations will be used, please describe
-            and provide a rationale
-          description: Enter text
+          title: Other Investigation Approach
+          description: Describe any other approaches or investigations to be used
+            and provide a rationale.
         has_cmt_survey:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: 'Confirm that the approach will follow Bulletin 27: CMT Guidelines
-            and Appendix A: Supplemental Information'
+          title: Follows CMT Guidelines (Bulletin 27 & Appendix A)
         cmt_non_alignment:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If No, please provide a rationale and describe the alternate approach(es)
+          title: Non-Alignment Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         does_rock_art_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: Confirm that the approach will follow Recording petroglyphs policy
-            (per Bulletin 26)
+          title: Follows Petroglyph Recording Policy (Bulletin 26)
         rock_art_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If No, please provide a rationale and describe the alternate approach(es)
+          title: Alternate Approach Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         does_wet_site_approach_align:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
           nullable: true
-          title: 'Confirm that the approach will follow Bulletin 28: Wet Site Guidelines'
+          title: Follows Wet Site Guidelines (Bulletin 28)
         wet_sites_alternate_approach:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If No, please provide a rationale and describe the alternate approach(es)
+          title: Alternate Approach Rationale
+          description: Provide a rationale and describe the alternate approach(es)
+            to be used.
         has_historical_site:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9938,8 +9973,8 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If Yes, please describe approach, including artifact collection and
-            analysis
+          description: Describe the approach to historical sites, including artifact
+            collection and analysis methods.
         has_site_flagging:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -9949,13 +9984,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: If Yes, describe approach. If No, provide a rationale
+          description: If boundaries will be flagged, describe the approach. If not,
+            provide a rationale.
         site_recording_additional_discussion:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
-          title: This application requires further discussion not outlined in this
-            section. Describe (optional)
+          title: Additional Discussion (optional)
+          description: Include any additional discussion not covered above (optional).
     Hca_Permit_Application_Site_Recording_Tile:
       type: object
       properties:

@@ -75,14 +75,14 @@ defineExpose({ isValid });
             :mode="EDIT"
             :aliased-node-data="
                 draftData?.methodology?.aliased_data
-                    ?.machine_assested_methods_align_with_appendix_a
+                    ?.machine_assisted_methods_align
             "
             graph-slug="hca_permit_application"
-            node-alias="machine_assested_methods_align_with_appendix_a"
+            node-alias="machine_assisted_methods_align"
             @update:aliased-node-data="
                 updateValue(
                     $event,
-                    'machine_assested_methods_align_with_appendix_a',
+                    'machine_assisted_methods_align',
                     'methodology',
                 )
             "
