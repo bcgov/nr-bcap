@@ -1,5 +1,6 @@
 import { computed, onScopeDispose, reactive, watch } from 'vue';
 import { inlineMessage, notifyError } from '@/bcap/notify.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 import {
     patchModuleOrder,
     removeModuleAndRequirements,
@@ -16,6 +17,7 @@ import {
     cacheProcessStatus,
     clearRequirementCache,
     hydrateRows,
+    isComplete,
     rowsNeedingDetails,
     toRow,
     type ModuleRow,
@@ -131,15 +133,34 @@ export const useModuleActions = (options: {
         }
     };
 
+    // When a completed requirement is re-opened for editing, reset its status
+    // back to 'In Progress' so the UI reflects work in progress again.
+    const onEditRequirement = async (requirement: RequirementItem) => {
+        if (!isComplete(requirement.processStatus)) return;
+        try {
+            await setRequirementStatus(
+                requirement.resourceId,
+                ProcessStatus.InProgress,
+            );
+            requirement.processStatus = ProcessStatus.InProgress;
+            cacheProcessStatus(
+                requirement.resourceId,
+                ProcessStatus.InProgress,
+            );
+        } catch (error) {
+            notifyError('Failed to update requirement status', error);
+        }
+    };
+
     // Toggle a non-checklist requirement's process status. Updates the row and
     // the detail cache in place so the status icon flips without a full reload.
     const onToggleRequirement = async (requirement: RequirementItem) => {
         if (ui.togglingRequirement) return;
         ui.togglingRequirement = requirement.resourceId;
         const next =
-            requirement.processStatus === 'Completed'
-                ? 'In Progress'
-                : 'Completed';
+            requirement.processStatus === ProcessStatus.Completed
+                ? ProcessStatus.InProgress
+                : ProcessStatus.Completed;
         try {
             await setRequirementStatus(requirement.resourceId, next);
             requirement.processStatus = next;
@@ -253,6 +274,7 @@ export const useModuleActions = (options: {
         onAddRequirement,
         onToggleCompleted,
         onToggleRequirement,
+        onEditRequirement,
         onAssignRequirement,
         loadAssignees,
         moduleRemove,

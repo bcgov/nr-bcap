@@ -32,6 +32,7 @@ import {
     type ModuleRow,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
+import { statusOverrideForModule } from '@/bcap/apps/Permit/components/filing-summary/modules/permitTypeOverrides.ts';
 
 const props = defineProps<{
     modules: PermitApplicationProcessModuleTile[];
@@ -40,6 +41,7 @@ const props = defineProps<{
     isStaff?: boolean;
     applicationId?: string;
     summaryFields?: ReviewField[];
+    permitTypes?: string[];
 }>();
 
 const emit = defineEmits<{
@@ -61,6 +63,7 @@ const {
     onAddRequirement,
     onToggleCompleted,
     onToggleRequirement,
+    onEditRequirement,
     onAssignRequirement,
     loadAssignees,
     moduleRemove,
@@ -220,6 +223,7 @@ const onEditPriorStep = async (requirement: RequirementItem) => {
     const url = `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${props.permitId}`;
 
     if (!rcRequirement.value?.resourceId) {
+        await onEditRequirement(requirement);
         window.open(url, '_blank');
         return;
     }
@@ -253,11 +257,15 @@ const onEditPriorStep = async (requirement: RequirementItem) => {
         return;
     }
 
+    await onEditRequirement(requirement);
     window.open(url, '_blank');
 };
 
 const archesResourceId = (row: ModuleRow, index: number): string =>
     row.hostResourceId || (index === 0 ? props.permitId : '');
+
+const rowStatusOverride = (row: ModuleRow) =>
+    statusOverrideForModule(row.name, props.permitTypes ?? []);
 </script>
 
 <template>
@@ -405,6 +413,9 @@ const archesResourceId = (row: ModuleRow, index: number): string =>
                                         :edit-locked="editLocked(requirement)"
                                         :edit-is-application="
                                             isRAndC(requirement)
+                                        "
+                                        :status-override="
+                                            rowStatusOverride(row)
                                         "
                                         @toggle="
                                             onToggleRequirement(requirement)

@@ -75,6 +75,9 @@ export const useDraftStore = defineStore('draft', () => {
         // Autosave runs while the user types, so a failure has no button to sit
         // beside; the workflow shell reads this and shows it under its header.
         saveError: '',
+        // Flips to true the first time the user edits a field in this workflow
+        // session. Consumers can watch this to react to the first real save.
+        savedOnce: false,
     });
 
     let draftCreation: Promise<string> | null = null;
@@ -88,6 +91,7 @@ export const useDraftStore = defineStore('draft', () => {
         state.draftId = null;
         state.draftData = {};
         state.currentStep = '';
+        state.savedOnce = false;
         draftCreation = null;
     }
 
@@ -95,6 +99,7 @@ export const useDraftStore = defineStore('draft', () => {
         state.draftId = id;
         state.draftData = data;
         state.currentStep = step;
+        state.savedOnce = false;
         draftCreation = null;
     }
 
@@ -174,6 +179,7 @@ export const useDraftStore = defineStore('draft', () => {
             attribute_name,
             node_group_alias,
         );
+        state.savedOnce = true;
         debouncedSave();
     }
 

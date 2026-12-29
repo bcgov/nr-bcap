@@ -27,7 +27,9 @@ import {
     submitModule,
     fetchDraft,
     fetchRequirementDetails,
+    setRequirementStatus,
 } from '@/bcap/apps/Permit/api.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 import { routeNames } from '@/bcap/apps/Permit/routes.ts';
 import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 import { UserFacingError } from '@/bcap/api.ts';
@@ -276,6 +278,23 @@ const currentStepName = computed(
 
 watch(currentStepName, (name) => name && draft.setCurrentStep(name));
 
+// Mark the linked requirement as In Progress the first time the user saves
+// data. Fires once per session (savedOnce resets on initDraft/loadDraft).
+// Skipped in view-only mode and when no requirementId is present.
+watch(
+    () => draft.savedOnce,
+    async (fired) => {
+        if (!fired) return;
+        const requirementId = route.query.requirementId as string | undefined;
+        if (!requirementId || props.viewOnly || route.query.view) return;
+        try {
+            await setRequirementStatus(requirementId, ProcessStatus.InProgress);
+        } catch {
+            // Non-fatal: status update failure should not block the workflow.
+        }
+    },
+);
+
 const stepNumberOf = (name: string) =>
     Math.max(1, resumableStepNames.value.indexOf(name) + 1);
 
@@ -303,8 +322,8 @@ onMounted(async () => {
                         details[0]?.aliased_data?.sub_requirement_assessment_n1
                             ?.aliased_data?.process_status?.display_value ?? '';
                     if (
-                        freshStatus === 'Completed' ||
-                        freshStatus === 'Submitted'
+                        freshStatus === ProcessStatus.Completed ||
+                        freshStatus === ProcessStatus.Submitted
                     ) {
                         await router.replace({
                             query: { ...route.query, view: '1' },

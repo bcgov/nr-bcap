@@ -58,14 +58,15 @@ const isStaff = computed(
     () => Boolean(route.meta.requiresInternal) && userStore.isInternal,
 );
 
-type PermitDraft = DraftOf<GraphSlug.DocumentSubmission>;
+type DocumentSubmissionDraft = DraftOf<GraphSlug.DocumentSubmission>;
+type HcaPermitApplicationDraft = DraftOf<GraphSlug.HcaPermitApplication>;
 
 // A draft resumes into its own module's workflow, chosen by its graph slug.
-const draftRouteName = (draft: PermitDraft): string =>
+const draftRouteName = (draft: DocumentSubmissionDraft): string =>
     permitModuleCatalogue.find((mod) => mod.id === draft.graph_slug)
         ?.routeName || routeNames.documentSubmission;
 
-const draftTitle = (draft: PermitDraft) => {
+const draftTitle = (draft: DocumentSubmissionDraft) => {
     if (draft.graph_slug === GraphSlug.DocumentSubmission) {
         return 'Document Submission Draft';
     }
@@ -100,7 +101,8 @@ const state = reactive({
     fetchedModuleData: {} as Record<string, ModuleResponse>,
     rawPermitData: null as PermitApplicationResourceAliasedData | null,
     rawSrData: null as BcapServiceRequestResourceAliasedData | null,
-    permitDrafts: [] as PermitDraft[],
+    documentSubmissionDrafts: [] as DocumentSubmissionDraft[],
+    permitTypes: [] as string[],
 });
 
 const bandHeader = computed(() => headerStore.state.header);
@@ -246,7 +248,7 @@ const {
     state: deleteState,
     open: confirmDelete,
     confirm: performDelete,
-} = useConfirmAction<PermitDraft>(async (draft) => {
+} = useConfirmAction<DocumentSubmissionDraft>(async (draft) => {
     await deleteDraft(draft.graph_slug, draft.id);
     await loadDraftsForPermitApp();
 });
@@ -266,8 +268,20 @@ const loadDraftsForPermitApp = async () => {
     }
 
     const isDoc = isDraftOf(GraphSlug.DocumentSubmission);
+    const isHcaPA = isDraftOf(GraphSlug.HcaPermitApplication);
 
-    state.permitDrafts = drafts.filter((d): d is PermitDraft => isDoc(d));
+    state.documentSubmissionDrafts = drafts.filter((d): d is DocumentSubmissionDraft => isDoc(d));
+
+    const hcaDraft = drafts.find((d): d is HcaPermitApplicationDraft => isHcaPA(d));
+    state.permitTypes = (
+        hcaDraft?.data?.application_overview?.aliased_data?.permit_type
+            ?.node_value ?? []
+    )
+        .map(
+            (item) =>
+                item.labels?.find((l) => l.language_id === 'en')?.value ?? '',
+        )
+        .filter(Boolean);
 };
 
 onMounted(() => {
@@ -415,7 +429,7 @@ watch(activeModuleId, (id) => {
                         class="investigation-lists"
                     >
                         <section
-                            v-if="state.permitDrafts.length > 0"
+                            v-if="state.documentSubmissionDrafts.length > 0"
                             class="draft-modules"
                         >
                             <h2 class="list-heading">Draft modules</h2>
@@ -425,7 +439,7 @@ watch(activeModuleId, (id) => {
                                 class="draft-accordion"
                             >
                                 <AccordionPanel
-                                    v-for="draft in state.permitDrafts"
+                                    v-for="draft in state.documentSubmissionDrafts"
                                     :key="draft.id"
                                     :value="draft.id"
                                     class="draft-panel"
@@ -494,6 +508,7 @@ watch(activeModuleId, (id) => {
                             :is-staff="isStaff"
                             :summary-fields="basicInfoFields"
                             :application-id="state.permitData.applicationNumber"
+                            :permit-types="state.permitTypes"
                             @changed="loadPermitDetails"
                         />
                     </div>

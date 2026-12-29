@@ -1,5 +1,6 @@
 import arches from 'arches';
 import { fetchRequirementDetails } from '@/bcap/apps/Permit/api.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 import type {
     ProcessRequirement,
     PermitApplicationProcessModuleTile,
@@ -55,7 +56,7 @@ export const isDirectEntry = (type: string): boolean =>
     type.toLowerCase() === 'direct resource entry';
 
 export const isComplete = (s: string | null): boolean =>
-    s === 'Completed' || s === 'Submitted';
+    s === ProcessStatus.Completed || s === ProcessStatus.Submitted;
 
 export const checklistHref = (id: string): string =>
     `${arches.urls.plugin('internal-permit-dashboard')}/checklist?id=${id}`;

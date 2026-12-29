@@ -9,6 +9,7 @@ import type {
     PermitApplicationResourceAliasedDataWritable,
     ReferenceAliasedNodeDataWritable,
     DocumentSubmissionResourceAliasedDataWritable,
+    HcaPermitApplicationResourceAliasedDataWritable,
 } from '@/bcap/client/types.gen.ts';
 
 export type DraftNode = AliasedNodeData & {
@@ -45,6 +46,10 @@ export type WorkflowDraft =
     | Draft<
           GraphSlug.DocumentSubmission,
           DocumentSubmissionResourceAliasedDataWritable
+      >
+    | Draft<
+          GraphSlug.HcaPermitApplication,
+          HcaPermitApplicationResourceAliasedDataWritable
       >;
 
 export type DraftOf<S extends WorkflowDraft['graph_slug']> = Extract<

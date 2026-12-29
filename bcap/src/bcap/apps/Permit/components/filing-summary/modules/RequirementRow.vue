@@ -17,6 +17,8 @@ import {
     withPermitContext,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
+import type { StatusOverride } from '@/bcap/apps/Permit/components/filing-summary/modules/permitTypeOverrides.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 
 const props = defineProps<{
     requirement: RequirementItem;
@@ -33,18 +35,33 @@ const props = defineProps<{
     editLocked?: boolean;
     /** Show "Edit Application" action button (R&C row) instead of the Edit link. */
     editIsApplication?: boolean;
+    /** Display-side override driven by selected permit types. */
+    statusOverride?: StatusOverride | null;
 }>();
 
 const STATUS_MAP: Record<string, { label: string; tone: string }> = {
-    Future: { label: 'Future', tone: 'is-future' },
-    Required: { label: 'Required', tone: 'is-required' },
-    'In Progress': { label: 'In progress', tone: 'is-in-progress' },
-    Incomplete: { label: 'Incomplete', tone: 'is-incomplete' },
-    Submitted: { label: 'Submitted', tone: 'is-submitted' },
-    Completed: { label: 'Complete', tone: 'is-complete' },
+    [ProcessStatus.Future]: { label: 'Future', tone: 'is-future' },
+    [ProcessStatus.Required]: { label: 'Required', tone: 'is-required' },
+    [ProcessStatus.InProgress]: {
+        label: 'In progress',
+        tone: 'is-in-progress',
+    },
+    [ProcessStatus.Incomplete]: { label: 'Incomplete', tone: 'is-incomplete' },
+    [ProcessStatus.Submitted]: { label: 'Submitted', tone: 'is-submitted' },
+    [ProcessStatus.Completed]: { label: 'Complete', tone: 'is-complete' },
+    Optional: { label: 'Optional', tone: 'is-optional' },
+    'N/A': { label: 'N/A for selected permit type(s)', tone: 'is-na' },
 };
 
 const status = computed(() => {
+    if (props.statusOverride) {
+        return (
+            STATUS_MAP[props.statusOverride] ?? {
+                label: props.statusOverride,
+                tone: 'is-unknown',
+            }
+        );
+    }
     const s = props.requirement.processStatus;
     if (s === null) return { label: 'Loading', tone: 'is-unknown' };
     return STATUS_MAP[s] ?? { label: s || 'Unknown', tone: 'is-unknown' };
@@ -99,6 +116,7 @@ const showViewSubmission = computed(
 
 const showEnterSubmission = computed(
     () =>
+        props.statusOverride !== 'N/A' &&
         props.requirement.processStatus !== null &&
         hasSubmission(props.requirement.type) &&
         !isComplete(props.requirement.processStatus) &&
@@ -328,7 +346,11 @@ const moreItems = computed(() => [
                     :rel="completeDisabled ? undefined : 'noopener'"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
-                    {{ requirement.completeLabel || 'Start Section' }}
+                    {{
+                        requirement.processStatus === ProcessStatus.InProgress
+                            ? 'Continue Section'
+                            : requirement.completeLabel || 'Start Section'
+                    }}
                 </a>
                 <Button
                     v-else-if="showViewSubmission"
@@ -408,13 +430,15 @@ const moreItems = computed(() => [
                             :class="
                                 toggling === requirement.resourceId
                                     ? 'fa-circle-notch fa-spin'
-                                    : requirement.processStatus === 'Completed'
+                                    : requirement.processStatus ===
+                                        ProcessStatus.Completed
                                       ? 'fa-rotate-left'
                                       : 'fa-check'
                             "
                         ></i>
                         {{
-                            requirement.processStatus === 'Completed'
+                            requirement.processStatus ===
+                            ProcessStatus.Completed
                                 ? 'Mark in progress'
                                 : 'Mark complete'
                         }}
@@ -566,6 +590,24 @@ const moreItems = computed(() => [
 }
 .requirement-status.is-submitted .status-dot {
     background: #3b82f6;
+}
+
+/* Optional: muted, accessible but not mandatory. */
+.req-position.is-optional,
+.requirement-status.is-optional {
+    color: #6b7280;
+}
+.requirement-status.is-optional .status-dot {
+    background: #9ca3af;
+}
+
+/* N/A: lightest grey — not applicable for selected permit types. */
+.req-position.is-na,
+.requirement-status.is-na {
+    color: #94a3b8;
+}
+.requirement-status.is-na .status-dot {
+    background: #cbd5e1;
 }
 
 /* The assignee holds a fixed column so the names line up down the list; the
