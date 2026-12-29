@@ -7977,6 +7977,9 @@ components:
         project_name:
           type: string
           description: Permit application's project name.
+        project_description:
+          type: string
+          description: Service request's project description.
         application_number:
           type: string
           description: Permit application's human-readable application reference;
@@ -11034,9 +11037,14 @@ components:
         requirement_due_date:
           type: string
           description: Process due date of the chosen requirement.
+        submission_date:
+          type: string
         project_name:
           type: string
           description: Permit application's project name.
+        project_description:
+          type: string
+          description: Service request's project description.
         application_number:
           type: string
           description: Permit application's human-readable application reference (e.g.

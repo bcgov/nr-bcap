@@ -315,6 +315,10 @@ const openResourceReport = (resourceId: string) => {
                                 :body-subtitle2="project.industrial_sector"
                                 :body="[
                                     labelled('Type', project.submission_type),
+                                    labelled(
+                                        'Description',
+                                        project.project_description,
+                                    ),
                                     labelled('Permit', project.permit_number),
                                     buildModuleSummary(project.module_progress),
                                     labelled(
