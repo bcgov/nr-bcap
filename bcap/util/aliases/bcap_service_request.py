@@ -39,8 +39,7 @@ class BcapServiceRequestAliases(AbstractAliases):
     SERVICE_REQUEST_ID = "service_request_id"
     SERVICE_REQUEST_MESSAGES = "service_request_messages"
     SERVICE_REQUEST_TYPE = "service_request_type"
-    STREET_NAME = "street_name"
-    STREET_NUMBER = "street_number"
+    STREET_ADDRESS = "street_address"
     TENURE_DESCRIPTION = "tenure_description"
 
     @staticmethod

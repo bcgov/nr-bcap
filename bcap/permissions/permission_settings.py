@@ -34,8 +34,15 @@ APPLICANT_ACCESS = [
     "add_resourceinstance",
 ]
 
+APPLICANT_READONLY_ACCESS = [
+    "view_resourceinstance",
+    "change_resourceinstance",
+    "add_resourceinstance",
+]
+
 STAFF = (ARCHAEOLOGY_BRANCH_GROUP_ID, FULL_ACCESS)
 APPLICANT = (SUBMITTER_GROUP_ID, APPLICANT_ACCESS)
+APPLICANT_READONLY = (SUBMITTER_GROUP_ID, APPLICANT_READONLY_ACCESS)
 APPLICANT_OWNS = (SUBMITTER_GROUP_ID, FULL_ACCESS)
 
 
@@ -50,8 +57,8 @@ def grants(*roles):
 PERMISSION_DEFAULTS = {
     # The inventory and the reference data behind it: staff record it, an
     # applicant never files one.
-    GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF),
-    GraphIds.DOCUMENT: grants(STAFF),
+    GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF, APPLICANT_READONLY),
+    GraphIds.DOCUMENT: grants(STAFF, APPLICANT),
     GraphIds.SITE_VISIT: grants(STAFF),
     GraphIds.EMAIL_SUBMISSION: grants(STAFF),
     GraphIds.LEGISLATIVE_ACT: grants(STAFF),
@@ -61,7 +68,7 @@ PERMISSION_DEFAULTS = {
     GraphIds.HRIA_DISCONTINUED_DATA: grants(STAFF),
     GraphIds.REPOSITORY: grants(STAFF),
     # The issued permit, written by staff once a decision is made.
-    GraphIds.HCA_PERMIT: grants(STAFF),
+    GraphIds.HCA_PERMIT: grants(STAFF, APPLICANT_READONLY),
     GraphIds.HCA_PERMIT_APPLICATION: grants(STAFF),
     # An applicant's unsubmitted work, and staff filling one in for them.
     GraphIds.WORKFLOW_DRAFTS: grants(STAFF, APPLICANT_OWNS),

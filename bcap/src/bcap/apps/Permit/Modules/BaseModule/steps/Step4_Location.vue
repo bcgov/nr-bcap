@@ -8,6 +8,13 @@ import { EDIT } from '@/arches_vue_components/widgets/constants.ts';
 import FieldSet from 'primevue/fieldset';
 import { useDraftStep } from '@/bcap/composables/useDraftStep.ts';
 import type { BcapServiceRequestResourceAliasedData } from '@/bcap/client/types.gen.ts';
+import type { AliasedNodeData } from '@/arches_vue_components/types.ts';
+import BCGeocoderPopup from '@/bcgov_arches_common/components/BCGeocoderPopup/BCGeocoderPopup.vue';
+import {
+    useBCGeocoder,
+    type GeocoderFeature,
+} from '@/bcgov_arches_common/composables/useBCGeocoder.ts';
+import { localized, readString } from '@/bcap/util.ts';
 
 const emit = defineEmits(['update:step-is-valid']);
 
@@ -21,6 +28,50 @@ const { draftData, typedDraftData, resolver, isValid, updateValue } =
         'service_request_location',
         emit,
     );
+
+const geocoder = useBCGeocoder();
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
+
+function onStreetAddressUpdate(data: AliasedNodeData) {
+    updateValue(data, 'street_address', [
+        'service_request_location',
+        'bc_property_address[0]',
+    ]);
+    const typed = readString(data);
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => geocoder.search(typed), 300);
+}
+
+function onGeocoderSelect(feature: GeocoderFeature) {
+    const p = feature.properties;
+    const streetAddr = [
+        p.civicNumber,
+        p.streetName,
+        p.streetType,
+        p.streetDirection,
+    ]
+        .filter(Boolean)
+        .join(' ');
+    const city = String(p.localityName ?? '');
+    const path = ['service_request_location', 'bc_property_address[0]'];
+
+    updateValue(
+        {
+            display_value: streetAddr,
+            node_value: localized(streetAddr),
+            details: [],
+        },
+        'street_address',
+        path,
+    );
+    updateValue(
+        { display_value: city, node_value: localized(city), details: [] },
+        'city',
+        path,
+    );
+
+    geocoder.clear();
+}
 
 const propertyTypeLabel = computed(
     () =>
@@ -80,36 +131,24 @@ defineExpose({ isValid });
             v-if="showPrivateProperty"
             legend="BC Property Address"
         >
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.service_request_location?.aliased_data
-                        ?.bc_property_address?.[0]?.aliased_data?.street_number
-                "
-                graph-slug="bcap_service_request"
-                node-alias="street_number"
-                @update:aliased-node-data="
-                    updateValue($event, 'street_number', [
-                        'service_request_location',
-                        'bc_property_address[0]',
-                    ])
-                "
-            />
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.service_request_location?.aliased_data
-                        ?.bc_property_address?.[0]?.aliased_data?.street_name
-                "
-                graph-slug="bcap_service_request"
-                node-alias="street_name"
-                @update:aliased-node-data="
-                    updateValue($event, 'street_name', [
-                        'service_request_location',
-                        'bc_property_address[0]',
-                    ])
-                "
-            />
+            <BCGeocoderPopup
+                :results="geocoder.results.value"
+                :loading="geocoder.isLoading.value"
+                @select="onGeocoderSelect"
+                @dismiss="geocoder.clear()"
+            >
+                <GenericWidget
+                    :mode="EDIT"
+                    :aliased-node-data="
+                        draftData?.service_request_location?.aliased_data
+                            ?.bc_property_address?.[0]?.aliased_data
+                            ?.street_address
+                    "
+                    graph-slug="bcap_service_request"
+                    node-alias="street_address"
+                    @update:aliased-node-data="onStreetAddressUpdate($event)"
+                />
+            </BCGeocoderPopup>
             <GenericWidget
                 :mode="EDIT"
                 :aliased-node-data="

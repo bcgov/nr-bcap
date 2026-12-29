@@ -1361,11 +1361,7 @@ export type BcapServiceRequestBcPropertyAddressAliasedData = {
     /**
      * Enter text
      */
-    street_number?: StringAliasedNodeData | null;
-    /**
-     * Enter text
-     */
-    street_name?: StringAliasedNodeData | null;
+    street_address?: StringAliasedNodeData | null;
 };
 
 export type BcapServiceRequestBcPropertyAddressTile = {
@@ -8894,11 +8890,7 @@ export type BcapServiceRequestBcPropertyAddressAliasedDataWritable = {
     /**
      * Enter text
      */
-    street_number?: StringAliasedNodeDataWritable | null;
-    /**
-     * Enter text
-     */
-    street_name?: StringAliasedNodeDataWritable | null;
+    street_address?: StringAliasedNodeDataWritable | null;
 };
 
 export type BcapServiceRequestBcPropertyAddressTileWritable = {

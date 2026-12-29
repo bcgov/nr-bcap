@@ -280,12 +280,12 @@ const openResourceReport = (resourceId: string) => {
                     style="width: 50px; height: 50px"
                     stroke-width="4"
                 />
-                <p>Loading submissions...</p>
+                <p>Loading requests...</p>
             </div>
 
             <InlineError
                 v-else-if="loadError"
-                title="Your submissions could not be loaded."
+                title="Your requests could not be loaded."
                 :detail="loadError"
             />
 

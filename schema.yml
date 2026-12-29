@@ -5206,12 +5206,7 @@ components:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true
           description: Enter text
-        street_number:
-          allOf:
-          - $ref: '#/components/schemas/StringAliasedNodeData'
-          nullable: true
-          description: Enter text
-        street_name:
+        street_address:
           allOf:
           - $ref: '#/components/schemas/StringAliasedNodeData'
           nullable: true

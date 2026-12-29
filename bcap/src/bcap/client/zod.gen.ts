@@ -1681,8 +1681,7 @@ export const zBcapServiceRequestBcPropertyAddressAliasedData = z.object({
     city: zStringAliasedNodeData.nullish(),
     postal_code: zStringAliasedNodeData.nullish(),
     address_remarks: zStringAliasedNodeData.nullish(),
-    street_number: zStringAliasedNodeData.nullish(),
-    street_name: zStringAliasedNodeData.nullish()
+    street_address: zStringAliasedNodeData.nullish()
 });
 
 export const zBcapServiceRequestBcPropertyAddressTile = z.object({
@@ -6783,8 +6782,7 @@ export const zBcapServiceRequestBcPropertyAddressAliasedDataWritable = z.object(
     city: zStringAliasedNodeDataWritable.nullish(),
     postal_code: zStringAliasedNodeDataWritable.nullish(),
     address_remarks: zStringAliasedNodeDataWritable.nullish(),
-    street_number: zStringAliasedNodeDataWritable.nullish(),
-    street_name: zStringAliasedNodeDataWritable.nullish()
+    street_address: zStringAliasedNodeDataWritable.nullish()
 });
 
 export const zBcapServiceRequestBcPropertyAddressTileWritable = z.object({

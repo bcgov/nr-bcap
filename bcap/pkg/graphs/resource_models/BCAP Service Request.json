@@ -462,37 +462,10 @@
                     },
                     "id": "288ad044-403f-47f5-9281-00ca2bce8a6c",
                     "label": {
-                        "en": "Street Number"
+                        "en": "Street Address"
                     },
                     "node_id": "4bf7f66c-a779-42a4-9e61-32a202bd9e59",
                     "sortorder": 3,
-                    "source_identifier_id": null,
-                    "visible": true,
-                    "widget_id": "10000000-0000-0000-0000-000000000001"
-                },
-                {
-                    "card_id": "89a1cc30-4cd8-499d-9578-c822bd9a9610",
-                    "config": {
-                        "defaultValue": {
-                            "en": {
-                                "direction": "ltr",
-                                "value": ""
-                            }
-                        },
-                        "i18n_properties": ["placeholder"],
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": "Enter text"
-                        },
-                        "uneditable": false,
-                        "width": "100%"
-                    },
-                    "id": "2b0f28ce-84d9-448d-a28f-2e16a48c8654",
-                    "label": {
-                        "en": "Street Name"
-                    },
-                    "node_id": "9668eae4-c8e8-4ef2-8e16-75f596ade00d",
-                    "sortorder": 4,
                     "source_identifier_id": null,
                     "visible": true,
                     "widget_id": "10000000-0000-0000-0000-000000000001"
@@ -1434,16 +1407,6 @@
                 {
                     "description": null,
                     "domainnode_id": "f7a47245-fdf8-48cf-bb58-0f42f618fc9e",
-                    "edgeid": "2e8baaaa-5939-4d16-84c2-b5d12744459c",
-                    "graph_id": "1bdd68a1-feb6-475b-9811-4185f16cb627",
-                    "name": null,
-                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
-                    "rangenode_id": "9668eae4-c8e8-4ef2-8e16-75f596ade00d",
-                    "source_identifier_id": null
-                },
-                {
-                    "description": null,
-                    "domainnode_id": "f7a47245-fdf8-48cf-bb58-0f42f618fc9e",
                     "edgeid": "31949df4-7294-41b6-adc8-59acd94d1fbf",
                     "graph_id": "1bdd68a1-feb6-475b-9811-4185f16cb627",
                     "name": null,
@@ -2377,7 +2340,7 @@
                     "sourcebranchpublication_id": null
                 },
                 {
-                    "alias": "street_number",
+                    "alias": "street_address",
                     "config": {
                         "en": ""
                     },
@@ -2392,7 +2355,7 @@
                     "isrequired": false,
                     "issearchable": true,
                     "istopnode": false,
-                    "name": "Street Number",
+                    "name": "Street Address",
                     "nodegroup_id": "f7a47245-fdf8-48cf-bb58-0f42f618fc9e",
                     "nodeid": "4bf7f66c-a779-42a4-9e61-32a202bd9e59",
                     "ontologyclass": "http://www.ics.forth.gr/isl/CRMgeo/SP6_Declarative_Place",
@@ -2694,31 +2657,6 @@
                     "nodeid": "8ad3ef68-1f93-4fe1-b875-e503e4815f53",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.ics.forth.gr/isl/CRMdig/L47_has_comment",
-                    "sortorder": 0,
-                    "source_identifier_id": null,
-                    "sourcebranchpublication_id": null
-                },
-                {
-                    "alias": "street_name",
-                    "config": {
-                        "en": ""
-                    },
-                    "datatype": "string",
-                    "description": "The numeric part of the Street Address. Eg 1283, 11b.",
-                    "exportable": true,
-                    "fieldname": "AD_STR_NAM",
-                    "graph_id": "1bdd68a1-feb6-475b-9811-4185f16cb627",
-                    "hascustomalias": false,
-                    "is_collector": false,
-                    "is_immutable": false,
-                    "isrequired": false,
-                    "issearchable": true,
-                    "istopnode": false,
-                    "name": "Street Name",
-                    "nodegroup_id": "f7a47245-fdf8-48cf-bb58-0f42f618fc9e",
-                    "nodeid": "9668eae4-c8e8-4ef2-8e16-75f596ade00d",
-                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
-                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P140i_was_attributed_by",
                     "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null

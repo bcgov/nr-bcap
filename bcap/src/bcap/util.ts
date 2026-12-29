@@ -269,12 +269,8 @@ export const getServiceRequestInfoFields = (
         if (addr) {
             fields.push(
                 {
-                    label: 'Street Number',
-                    value: addr.street_number?.display_value,
-                },
-                {
-                    label: 'Street Name',
-                    value: addr.street_name?.display_value,
+                    label: 'Street Address',
+                    value: addr.street_address?.display_value,
                 },
                 { label: 'City', value: addr.city?.display_value },
                 {
