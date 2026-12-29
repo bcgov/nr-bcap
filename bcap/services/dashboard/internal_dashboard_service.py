@@ -48,8 +48,7 @@ class InternalDashboardService(BaseDashboardService):
     CARD_NODES = [
         SR.PROJECT_NAME,
         SR.PROJECT_DESCRIPTION,
-        SR.STREET_NUMBER,
-        SR.STREET_NAME,
+        SR.STREET_ADDRESS,
         SR.SERVICE_REQUEST_ID,
         SR.SERVICE_REQUEST_TYPE,
         SR.APPLICATION_SUBMISSION_DATE,
@@ -343,14 +342,7 @@ class InternalDashboardService(BaseDashboardService):
         def display(alias):
             return self.node_value(aliased, alias).get("display_value", "") or ""
 
-        street_address = " ".join(
-            part
-            for part in (
-                display(self.SR.STREET_NUMBER),
-                display(self.SR.STREET_NAME),
-            )
-            if part
-        )
+        street_address = display(self.SR.STREET_ADDRESS)
 
         return ApplicationCore(
             project_name=display(self.SR.PROJECT_NAME) or street_address,
