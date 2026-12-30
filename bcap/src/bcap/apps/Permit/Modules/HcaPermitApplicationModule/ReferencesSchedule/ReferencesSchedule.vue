@@ -10,12 +10,14 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_ReferencesSchedule from './steps/Step1_ReferencesSchedule.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_ReferencesSchedule from './steps/Step2_ReferencesSchedule.vue';
 
 const SECTION = 'references_certification';
 
 const steps = [
-    { label: 'References & Schedule', component: Step1_ReferencesSchedule },
+    { label: 'About This Section', component: Step1_About },
+    { label: 'References & Schedule', component: Step2_ReferencesSchedule },
 ];
 
 const draft = useDraftStore();

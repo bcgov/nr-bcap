@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import Checkbox from 'primevue/checkbox';
 import { useDraftStep } from '@/bcap/composables/useDraftStep.ts';
@@ -37,17 +37,19 @@ const isValid = () => certified.value;
 
 defineExpose({ isValid });
 
+watch(certified, (val) => emit('update:step-is-valid', val));
+
 const certLabel = computed(() => (certified.value ? 'Certified' : 'I certify'));
 </script>
 
 <template>
     <div class="cert-step">
-        <section
-            v-if="sectionSummary.length"
-            class="cert-section-summary"
-        >
+        <section class="cert-section-summary">
             <h3>Application section summary</h3>
-            <ul class="cert-summary-list">
+            <ul
+                v-if="sectionSummary.length"
+                class="cert-summary-list"
+            >
                 <li
                     v-for="item in sectionSummary"
                     :key="item.name"
@@ -57,28 +59,34 @@ const certLabel = computed(() => (certified.value ? 'Certified' : 'I certify'));
                     <span class="cert-summary-status">{{ item.status }}</span>
                 </li>
             </ul>
+            <p
+                v-else
+                class="cert-summary-placeholder"
+            >
+                Section summary will appear here once available.
+            </p>
         </section>
 
         <section class="cert-declaration">
-            <h3>Proponent Certification</h3>
+            <h3>Archaeologist Certification</h3>
             <p>
-                I, the proponent or authorized representative, hereby certify
-                that the information provided in this Heritage Conservation Act
-                Permit Application is accurate and complete to the best of my
-                knowledge. I certify that I have reviewed the proposed work
-                described herein and that it will be conducted in accordance
-                with the requirements of the Heritage Conservation Act and
-                applicable standards and guidelines. I understand that providing
-                false or misleading information may result in permit revocation
-                and other consequences under applicable legislation.
+                I, the responsible archaeologist, hereby certify that the
+                information provided in this Heritage Conservation Act Permit
+                Application is accurate and complete to the best of my
+                knowledge. I certify that the proposed work described herein
+                will be conducted in accordance with the requirements of the
+                Heritage Conservation Act and applicable standards and
+                guidelines. I understand that providing false or misleading
+                information may result in permit revocation and other
+                consequences under applicable legislation.
             </p>
             <div class="cert-checkbox-row">
                 <Checkbox
                     v-model="certified"
                     :binary="true"
-                    input-id="proponent-certify"
+                    input-id="archaeologist-certify"
                 />
-                <label for="proponent-certify">
+                <label for="archaeologist-certify">
                     {{ certLabel }} that the information in this application is
                     accurate and complete.
                 </label>
@@ -92,6 +100,14 @@ const certLabel = computed(() => (certified.value ? 'Certified' : 'I certify'));
     display: flex;
     flex-direction: column;
     gap: 2rem;
+}
+
+.cert-section-summary {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1rem;
 }
 
 .cert-section-summary h3,
@@ -136,6 +152,13 @@ const certLabel = computed(() => (certified.value ? 'Certified' : 'I certify'));
     line-height: 1.6;
     color: #374151;
     margin-bottom: 1.25rem;
+}
+
+.cert-summary-placeholder {
+    font-size: 14px;
+    color: #94a3b8;
+    font-style: italic;
+    margin: 0;
 }
 
 .cert-checkbox-row {

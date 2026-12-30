@@ -11,12 +11,16 @@ import {
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_Certify from './steps/Step1_Certify.vue';
+import Step1_About from './steps/Step1_About.vue';
+import Step2_Certify from './steps/Step2_Certify.vue';
 import StepReview_Certify from '../StepReview_Certify.vue';
 
 const SECTION = 'references_certification';
 
-const steps = [{ label: 'Proponent Certification', component: Step1_Certify }];
+const steps = [
+    { label: 'About This Section', component: Step1_About },
+    { label: 'Certification Statement', component: Step2_Certify },
+];
 
 const draft = useDraftStore();
 const route = useRoute();

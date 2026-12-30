@@ -334,7 +334,12 @@ const openResourceReport = (resourceId: string, windowName?: string) => {
                                     project.unresolved_messages || 0
                                 "
                                 :search-query="ui.searchQuery"
-                                @click="openResourceReport(project.id, project.application_number)"
+                                @click="
+                                    openResourceReport(
+                                        project.id,
+                                        project.application_number,
+                                    )
+                                "
                             />
                         </div>
                     </Fluid>

@@ -2,9 +2,11 @@ import { defineComponent, type Component } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 
 const push = vi.fn();
-const resolve = vi.fn((location: { name: string; params: Record<string, string> }) => ({
-    href: `/plugins/submissions/permitDetails/${location.params.id}`,
-}));
+const resolve = vi.fn(
+    (location: { name: string; params: Record<string, string> }) => ({
+        href: `/plugins/submissions/permitDetails/${location.params.id}`,
+    }),
+);
 vi.mock('vue-router', () => ({
     useRouter: () => ({ push, resolve }),
 }));
@@ -208,7 +210,9 @@ describe('project cards', () => {
 
     it('opens the permit details in a named window on click', async () => {
         fetchMyProjects.mockResolvedValue([makeProject()]);
-        const windowOpen = vi.spyOn(window, 'open').mockImplementation(() => null);
+        const windowOpen = vi
+            .spyOn(window, 'open')
+            .mockImplementation(() => null);
         const wrapper = await mountDashboard();
         await switchTab(wrapper, 'filings');
 

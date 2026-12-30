@@ -278,7 +278,11 @@ describe('WorkflowStepper.vue', () => {
 
             expect(fetchRequirementDetails).toHaveBeenCalledWith(['rc-req-1']);
             expect(routerReplace).toHaveBeenCalledWith({
-                query: { permitId: 'permit-1', requirementId: 'rc-req-1', view: '1' },
+                query: {
+                    permitId: 'permit-1',
+                    requirementId: 'rc-req-1',
+                    view: '1',
+                },
             });
         });
 
@@ -291,7 +295,9 @@ describe('WorkflowStepper.vue', () => {
                 permitId: 'permit-1',
                 requirementId: 'rc-req-1',
             };
-            fetchRequirementDetails.mockResolvedValue([certDetail('Submitted')]);
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Submitted'),
+            ]);
 
             mountStepper();
             await flushPromises();

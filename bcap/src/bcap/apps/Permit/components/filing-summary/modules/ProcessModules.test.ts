@@ -918,7 +918,11 @@ describe('ProcessModules certification gate', () => {
                     name: 'Application',
                     order: 1,
                     requirements: [
-                        { name: 'Site Info', resourceId: 'prior-req', order: 1 },
+                        {
+                            name: 'Site Info',
+                            resourceId: 'prior-req',
+                            order: 1,
+                        },
                         { name: 'Arch Cert', resourceId: 'rc-req', order: 2 },
                         {
                             name: 'Prop Cert',
