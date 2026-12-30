@@ -57,7 +57,7 @@ def grants(*roles):
 PERMISSION_DEFAULTS = {
     # The inventory and the reference data behind it: staff record it, an
     # applicant never files one.
-    GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF, APPLICANT_READONLY),
+    GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF),
     GraphIds.DOCUMENT: grants(STAFF, APPLICANT),
     GraphIds.SITE_VISIT: grants(STAFF),
     GraphIds.EMAIL_SUBMISSION: grants(STAFF),
@@ -68,7 +68,7 @@ PERMISSION_DEFAULTS = {
     GraphIds.HRIA_DISCONTINUED_DATA: grants(STAFF),
     GraphIds.REPOSITORY: grants(STAFF),
     # The issued permit, written by staff once a decision is made.
-    GraphIds.HCA_PERMIT: grants(STAFF, APPLICANT_READONLY),
+    GraphIds.HCA_PERMIT: grants(STAFF),
     GraphIds.HCA_PERMIT_APPLICATION: grants(STAFF),
     # An applicant's unsubmitted work, and staff filling one in for them.
     GraphIds.WORKFLOW_DRAFTS: grants(STAFF, APPLICANT_OWNS),

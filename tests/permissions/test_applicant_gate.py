@@ -178,8 +178,8 @@ class TestRelatableResourcePicker(AuthTestHelper, TestCase):
                 proponent,
                 {"initialValue": str(self.off_graph.pk)},
             ),
-            ("a permit", False, ("permit_application", "concurrent_permits_list"), {}),
-            ("a site", False, ("archaeological_site", "parent_site"), {}),
+            ("a permit", True, ("permit_application", "concurrent_permits_list"), {}),
+            ("a site", True, ("archaeological_site", "parent_site"), {}),
         ):
             with self.subTest(name):
                 status = self.picker(*args, **params).status_code

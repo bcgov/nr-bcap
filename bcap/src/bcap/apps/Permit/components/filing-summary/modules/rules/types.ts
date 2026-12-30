@@ -5,7 +5,9 @@ export type StatusOverride = 'Optional' | 'N/A';
 export interface RuleContext {
     self: RequirementItem;
     flatRequirements: RequirementItem[];
-    permitTypes: string[];
+    /** Submission-specific attributes. Each module's rule file declares
+     *  and reads its own keys (e.g. 'permitTypes' for HCA PA). */
+    context: Record<string, unknown>;
 }
 
 export interface RequirementRule {

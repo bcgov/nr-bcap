@@ -53,6 +53,7 @@ class ArchesDefaultDenyApplicantGate:
         "bcgov_arches_common.views.api.controlled_list_options",
         "bcgov_arches_common.views.api.map",
         "bcgov_arches_common.views.auth",
+        "bcgov_arches_common.views.api.bc_geocoder",
         "bcgov_arches_common.views.map",
         "bcgov_arches_common.views.api.pmbc",
     )
@@ -67,7 +68,14 @@ class ArchesDefaultDenyApplicantGate:
     # arches-vue-components should check the page of candidates it is about to
     # return, one user_can_read_resource each. Belongs upstream.
     PICKER_VIEW = "arches_vue_components.views.api.relatable_resources"
-    PICKER_GRAPHS = frozenset({GraphSlugs.CONTRIBUTOR, GraphSlugs.REPOSITORY})
+    PICKER_GRAPHS = frozenset(
+        {
+            GraphSlugs.ARCHAEOLOGICAL_SITE,
+            GraphSlugs.CONTRIBUTOR,
+            GraphSlugs.HCA_PERMIT,
+            GraphSlugs.REPOSITORY,
+        }
+    )
 
     def __init__(self, get_response):
         self.get_response = get_response

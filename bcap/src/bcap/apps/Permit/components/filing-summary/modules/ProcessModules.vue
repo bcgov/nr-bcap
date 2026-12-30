@@ -177,7 +177,7 @@ watch(
 const makeRuleCtx = (requirement: RequirementItem): RuleContext => ({
     self: requirement,
     flatRequirements: flatRequirements.value,
-    permitTypes: resolvedPermitTypes.value,
+    context: { permitTypes: resolvedPermitTypes.value },
 });
 
 const requirementStatusOverride = (

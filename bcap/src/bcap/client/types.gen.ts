@@ -2936,11 +2936,11 @@ export type HcaPermitApplicationAncestralRemainsTile = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedData = {
-    is_first_permit_application: BooleanAliasedNodeData | null;
     /**
      * Select the Archaeologist Responsible for the Permit Application
      */
     archaeologist?: ResourceInstanceAliasedNodeData | null;
+    is_first_permit_application: BooleanAliasedNodeData | null;
     proponent: ResourceInstanceAliasedNodeData | null;
 };
 
@@ -10232,11 +10232,11 @@ export type HcaPermitApplicationAncestralRemainsTileWritable = {
 };
 
 export type HcaPermitApplicationApplicationContactsAliasedDataWritable = {
-    is_first_permit_application: BooleanAliasedNodeDataWritable | null;
     /**
      * Select the Archaeologist Responsible for the Permit Application
      */
     archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
+    is_first_permit_application: BooleanAliasedNodeDataWritable | null;
     proponent: ResourceInstanceAliasedNodeDataWritable | null;
 };
 

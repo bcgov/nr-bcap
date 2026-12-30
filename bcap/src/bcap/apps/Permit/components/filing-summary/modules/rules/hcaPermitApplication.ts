@@ -81,16 +81,24 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
 
     [HCA_STEP.hipScope]: {
         // HIP Scope is not applicable for Alteration-only applications.
-        statusOverride: ({ permitTypes }) =>
-            isAlterationOnly(permitTypes) ? 'N/A' : null,
+        statusOverride: ({ context }) =>
+            isAlterationOnly(
+                (context.permitTypes as string[] | undefined) ?? [],
+            )
+                ? 'N/A'
+                : null,
         completeDisabled: gatedByPermitInfo,
         editLocked: lockedByRC,
     },
 
     [HCA_STEP.alterationScope]: {
         // Alteration Scope is not applicable for HIP-only applications.
-        statusOverride: ({ permitTypes }) =>
-            !isAlterationOnly(permitTypes) ? 'N/A' : null,
+        statusOverride: ({ context }) =>
+            !isAlterationOnly(
+                (context.permitTypes as string[] | undefined) ?? [],
+            )
+                ? 'N/A'
+                : null,
         completeDisabled: gatedByPermitInfo,
         editLocked: lockedByRC,
     },
@@ -101,24 +109,36 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
 
     [HCA_STEP.siteRecording]: {
         // Site Recording is not applicable for Alteration-only applications.
-        statusOverride: ({ permitTypes }) =>
-            isAlterationOnly(permitTypes) ? 'N/A' : null,
+        statusOverride: ({ context }) =>
+            isAlterationOnly(
+                (context.permitTypes as string[] | undefined) ?? [],
+            )
+                ? 'N/A'
+                : null,
         completeDisabled: gatedByPermitInfo,
         editLocked: lockedByRC,
     },
 
     [HCA_STEP.ancestralRemains]: {
         // Ancestral Remains is optional for Alteration-only applications.
-        statusOverride: ({ permitTypes }) =>
-            isAlterationOnly(permitTypes) ? 'Optional' : null,
+        statusOverride: ({ context }) =>
+            isAlterationOnly(
+                (context.permitTypes as string[] | undefined) ?? [],
+            )
+                ? 'Optional'
+                : null,
         completeDisabled: gatedByPermitInfo,
         editLocked: lockedByRC,
     },
 
     [HCA_STEP.repositoryCuration]: {
         // Repository & Curation is optional for Alteration-only applications.
-        statusOverride: ({ permitTypes }) =>
-            isAlterationOnly(permitTypes) ? 'Optional' : null,
+        statusOverride: ({ context }) =>
+            isAlterationOnly(
+                (context.permitTypes as string[] | undefined) ?? [],
+            )
+                ? 'Optional'
+                : null,
         completeDisabled: gatedByPermitInfo,
         editLocked: lockedByRC,
     },

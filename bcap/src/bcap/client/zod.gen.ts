@@ -851,8 +851,8 @@ export const zHcaPermitApplicationAdditionalRepositoryTile = z.object({
 });
 
 export const zHcaPermitApplicationApplicationContactsAliasedData = z.object({
-    is_first_permit_application: zBooleanAliasedNodeData.nullable(),
     archaeologist: zResourceInstanceAliasedNodeData.nullish(),
+    is_first_permit_application: zBooleanAliasedNodeData.nullable(),
     proponent: zResourceInstanceAliasedNodeData.nullable()
 });
 
@@ -5986,8 +5986,8 @@ export const zHcaPermitApplicationAdditionalRepositoryTileWritable = z.object({
 });
 
 export const zHcaPermitApplicationApplicationContactsAliasedDataWritable = z.object({
-    is_first_permit_application: zBooleanAliasedNodeDataWritable.nullable(),
     archaeologist: zResourceInstanceAliasedNodeDataWritable.nullish(),
+    is_first_permit_application: zBooleanAliasedNodeDataWritable.nullable(),
     proponent: zResourceInstanceAliasedNodeDataWritable.nullable()
 });
 

@@ -8469,6 +8469,11 @@ components:
     Hca_Permit_Application_Application_Contacts_Aliased_Data:
       type: object
       properties:
+        archaeologist:
+          allOf:
+          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
+          nullable: true
+          description: Select the Archaeologist Responsible for the Permit Application
         is_first_permit_application:
           allOf:
           - $ref: '#/components/schemas/BooleanAliasedNodeData'
@@ -8476,11 +8481,6 @@ components:
           title: 'This is the archaeologist''s first permit issued under the HCA,
             or the applicant has been informed they are subject to first-time permit
             holder conditions.  '
-        archaeologist:
-          allOf:
-          - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
-          nullable: true
-          description: Select the Archaeologist Responsible for the Permit Application
         proponent:
           allOf:
           - $ref: '#/components/schemas/ResourceInstanceAliasedNodeData'
