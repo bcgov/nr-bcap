@@ -10,7 +10,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from arches_querysets.rest_framework.view_mixins import ArchesModelAPIMixin
-from arches_zod_validation.views.mixins import AppResourceSerializer, ArchesResourceViewMixin
+from arches_zod_validation.views.mixins import (
+    AppResourceSerializer,
+    ArchesResourceViewMixin,
+)
 
 from bcap.permissions.route_guards import Internal
 from bcap.serializers.contributor_serializers import ContributorSummarySerializer
@@ -27,7 +30,9 @@ class _ContributorViewMixin(ArchesResourceViewMixin):
 
 
 @extend_schema(tags=["External: contributor"])
-class CurrentUserContributorView(_ContributorViewMixin, ArchesModelAPIMixin, RetrieveAPIView):
+class CurrentUserContributorView(
+    _ContributorViewMixin, ArchesModelAPIMixin, RetrieveAPIView
+):
     """Return the Contributor linked to the authenticated user's account."""
 
     permission_classes = [IsAuthenticated]
