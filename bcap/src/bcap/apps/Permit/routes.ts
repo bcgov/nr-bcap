@@ -141,6 +141,12 @@ const routes = [
         () =>
             import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ProponentCertification/ProponentCertification.vue'),
     ),
+    ...dualRoute(
+        'hcaPermitApplication/submitApplication',
+        'hcaPermitSubmitApplication',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/SubmitApplication/SubmitApplication.vue'),
+    ),
     {
         path: arches.urls.plugin('submissions/collectionModule'),
         name: 'collectionModule',
@@ -229,6 +235,8 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     internalHcaPermitArchaeologistCertification: string;
     hcaPermitProponentCertification: string;
     internalHcaPermitProponentCertification: string;
+    hcaPermitSubmitApplication: string;
+    internalHcaPermitSubmitApplication: string;
     collectionModule: string;
     methodsModule: string;
     recordingsModule: string;
@@ -270,6 +278,8 @@ const routeNames: ExternalPermitRouteNamesType = {
     hcaPermitProponentCertification: 'hcaPermitProponentCertification',
     internalHcaPermitProponentCertification:
         'internalHcaPermitProponentCertification',
+    hcaPermitSubmitApplication: 'hcaPermitSubmitApplication',
+    internalHcaPermitSubmitApplication: 'internalHcaPermitSubmitApplication',
     collectionModule: 'collectionModule',
     methodsModule: 'methodsModule',
     recordingsModule: 'recordingsModule',

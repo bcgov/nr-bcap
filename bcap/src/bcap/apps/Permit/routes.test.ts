@@ -22,6 +22,7 @@ describe('Permit routes', () => {
             'hcaPermitScopeAlteration',
             'hcaPermitScopeHip',
             'hcaPermitSiteRecording',
+            'hcaPermitSubmitApplication',
             'internal-root',
             'internalHcaPermitAncestralRemains',
             'internalHcaPermitArchaeologistCertification',
@@ -35,6 +36,7 @@ describe('Permit routes', () => {
             'internalHcaPermitScopeAlteration',
             'internalHcaPermitScopeHip',
             'internalHcaPermitSiteRecording',
+            'internalHcaPermitSubmitApplication',
             'internalPermitDetails',
             'methodsModule',
             'moduleReview',
@@ -100,6 +102,7 @@ describe('Permit routes', () => {
             'internalHcaPermitScopeAlteration',
             'internalHcaPermitScopeHip',
             'internalHcaPermitSiteRecording',
+            'internalHcaPermitSubmitApplication',
             'internalPermitDetails',
         ]);
         expect(byName['root'].meta?.requiresInternal).toBeUndefined();

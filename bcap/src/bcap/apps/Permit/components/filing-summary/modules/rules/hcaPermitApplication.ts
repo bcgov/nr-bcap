@@ -60,6 +60,11 @@ function gatedByPermitInfo({ flatRequirements }: RuleContext): boolean {
     return !isStepComplete(HCA_STEP.permitInfo, flatRequirements);
 }
 
+/** True when the Submit Application step is Completed or Submitted. */
+function lockedBySubmission({ flatRequirements }: RuleContext): boolean {
+    return isStepComplete(HCA_STEP.submitApplication, flatRequirements);
+}
+
 /** True when either certification is complete and this step appears before the
  *  first cert. The two certifications are independent — completing one is
  *  enough to lock the application for editing. */
@@ -79,11 +84,12 @@ function lockedByCertification({
 }
 
 /** Common shape for steps that are gated by Permit Info and locked by either
- *  certification completing. */
+ *  certification completing or submission. */
 function standardStep(): RequirementRule {
     return {
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     };
 }
 
@@ -131,7 +137,8 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     },
 
     [HCA_STEP.alterationScope]: {
@@ -143,7 +150,8 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     },
 
     [HCA_STEP.personnel]: standardStep(),
@@ -159,7 +167,8 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     },
 
     [HCA_STEP.ancestralRemains]: {
@@ -171,7 +180,8 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'Optional'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     },
 
     [HCA_STEP.repositoryCuration]: {
@@ -183,7 +193,8 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'Optional'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByCertification,
+        editLocked: (ctx) =>
+            lockedByCertification(ctx) || lockedBySubmission(ctx),
     },
 
     [HCA_STEP.referencesSchedule]: standardStep(),
@@ -195,6 +206,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
         // Fresh status is fetched before allowing prior steps to be edited,
         // to catch either certification having been completed concurrently.
         prefetchStatusBeforeEdit: true,
+        editLocked: lockedBySubmission,
     },
 
     [HCA_STEP.proponentCertification]: {
@@ -203,6 +215,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
         editIsApplication: () => true,
         // Fresh status is fetched before allowing prior steps to be edited.
         prefetchStatusBeforeEdit: true,
+        editLocked: lockedBySubmission,
     },
 
     [HCA_STEP.submitApplication]: {

@@ -21,6 +21,7 @@ import type { ArchesDraftData } from '@/bcap/types.ts';
 import type {
     BcapServiceRequest,
     DraftPayloadWritable,
+    HcaPermitApplication,
     PermitApplication,
 } from '@/bcap/client/types.gen.ts';
 import {
@@ -56,7 +57,9 @@ const props = withDefaults(
         // How to persist on the final step. Defaults to the module-filing flow
         // (submitModule against the parent permit). The base permit application
         // has no parent, so it passes its own that calls submitApplication.
-        submit?: () => Promise<PermitApplication | BcapServiceRequest | null>;
+        submit?: () => Promise<
+            PermitApplication | BcapServiceRequest | HcaPermitApplication | null
+        >;
         // The Review/Submitted step body. Defaults to the generic summary of
         // every filled node; the base permit passes a curated version.
         reviewComponent?: Component;
@@ -112,7 +115,7 @@ const state = reactive({
     confirmingExit: false,
     isDataLoaded: false,
     finalizedResourceData: null as
-        PermitApplication | BcapServiceRequest | null,
+        PermitApplication | BcapServiceRequest | HcaPermitApplication | null,
     // Shown under the header, beside the button that failed, until the next try.
     submissionError: '',
     loadError: '',

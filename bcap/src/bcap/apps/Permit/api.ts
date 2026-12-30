@@ -26,6 +26,7 @@ import type {
     ContributorSummary,
     ExternalDashboardCard,
     ExternalDashboardPage,
+    HcaPermitApplication,
     InternalDashboardCard,
     PatchedRequirementAssignee,
     DraftPayloadWritable,
@@ -211,6 +212,21 @@ export const getProcessRequirementData = async (
         console.warn('ProcessRequirement failed validation:', result.error);
     }
     return json;
+};
+
+export const submitHcaPermitApplication = async (
+    permitId: string,
+    sessionId: string,
+    requirementId: string,
+): Promise<HcaPermitApplication> => {
+    const _urls = arches.urls as Record<string, (a: string) => string>;
+    return apiFetchJson<HcaPermitApplication>(
+        _urls.submit_hca_permit_application(permitId),
+        {
+            method: HttpMethod.Post,
+            body: { session_id: sessionId, requirement_id: requirementId },
+        },
+    );
 };
 
 export const submitApplication = async (

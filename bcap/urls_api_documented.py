@@ -60,6 +60,9 @@ from bcap.views.registration_link_api import (
     AssignableGroupsView,
     RegistrationLinkView,
 )
+from bcap.views.submit_hca_permit_application_api import (
+    SubmitHcaPermitApplicationView,
+)
 
 # Hand-written routes that belong in the OpenAPI schema. Declared WITHOUT the
 # proxy prefix; the prefix is applied once at each urlconf entrypoint (here for
@@ -205,6 +208,12 @@ documented_api_patterns = [
         "api/process_requirement/<uuid:requirement_id>/status",
         RequirementStatusView.as_view(),
         name="requirement_status",
+    ),
+    # Submit the assembled HCA Permit Application from all section drafts.
+    path(
+        "api/bcap_service_request/<uuid:pk>/submit_hca_permit_application",
+        SubmitHcaPermitApplicationView.as_view(),
+        name="submit_hca_permit_application",
     ),
     path(
         "api/bcap_message/threads",
