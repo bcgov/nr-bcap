@@ -19,6 +19,7 @@ export interface RequirementItem {
     hostResourceId: string;
     hostGraphSlug: string;
     workflowUrl: string;
+    workflowSlug: string;
     graphSlug: string;
     completeLabel: string;
 }
@@ -84,6 +85,7 @@ interface RequirementMeta {
     hostResourceId: string;
     hostGraphSlug: string;
     workflowUrl: string;
+    workflowSlug: string;
     graphSlug: string;
     completeLabel: string;
 }
@@ -128,12 +130,15 @@ const requirementCompleteLabel = (requirement: ProcessRequirement): string =>
         ?.is_template_requirement?.aliased_data?.complete_label?.node_value ??
     '';
 
+const requirementWorkflowSlug = (requirement: ProcessRequirement): string =>
+    requirement.aliased_data?.requirement_identification?.aliased_data
+        ?.is_template_requirement?.aliased_data?.workflow_slug?.node_value ??
+    '';
+
 const requirementWorkflowUrl = (requirement: ProcessRequirement): string => {
     // workflow_slug stores a route slug (e.g. "submissions/baseModule"); build
     // the full path via arches.urls.plugin so host/prefix are always correct.
-    const slug =
-        requirement.aliased_data?.requirement_identification?.aliased_data
-            ?.is_template_requirement?.aliased_data?.workflow_slug?.node_value;
+    const slug = requirementWorkflowSlug(requirement);
     return slug ? arches.urls.plugin(slug) : '';
 };
 
@@ -183,6 +188,7 @@ const requirementItems = (
                 hostResourceId: meta?.hostResourceId ?? '',
                 hostGraphSlug: meta?.hostGraphSlug ?? '',
                 workflowUrl: meta?.workflowUrl ?? '',
+                workflowSlug: meta?.workflowSlug ?? '',
                 graphSlug: meta?.graphSlug ?? '',
                 completeLabel: meta?.completeLabel || 'Start Section',
             };
@@ -238,6 +244,7 @@ export const hydrateRows = async (rows: ModuleRow[]) => {
             hostResourceId: requirementHost(detail),
             hostGraphSlug: requirementHostGraph(detail),
             workflowUrl: requirementWorkflowUrl(detail),
+            workflowSlug: requirementWorkflowSlug(detail),
             graphSlug: requirementGraphSlug(detail),
             completeLabel: requirementCompleteLabel(detail),
         });
@@ -254,6 +261,7 @@ export const hydrateRows = async (rows: ModuleRow[]) => {
             requirement.hostResourceId = meta.hostResourceId;
             requirement.hostGraphSlug = meta.hostGraphSlug;
             requirement.workflowUrl = meta.workflowUrl;
+            requirement.workflowSlug = meta.workflowSlug;
             requirement.graphSlug = meta.graphSlug;
             requirement.completeLabel = meta.completeLabel || 'Start Section';
         }

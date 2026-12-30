@@ -152,7 +152,7 @@
             "satisfied": false,
             "process_status": "Required",
             "sub_requirements": [],
-            "workflow_slug": "submissions/hcaPermitApplication/referencesCertification",
+            "workflow_slug": "submissions/hcaPermitApplication/submitApplication",
             "graph_slug": "hca_permit_application"
         },
         {

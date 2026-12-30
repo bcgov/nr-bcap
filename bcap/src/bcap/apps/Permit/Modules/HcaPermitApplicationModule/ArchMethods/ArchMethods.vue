@@ -69,6 +69,7 @@ const beforeRender = async () => {
                 GraphSlug.HcaPermitApplication,
                 SECTION,
                 sessionId,
+                route.query.permit as string | undefined,
             );
         }
         draft.loadDraft(

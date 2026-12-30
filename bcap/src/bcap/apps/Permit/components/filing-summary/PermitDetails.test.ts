@@ -177,9 +177,9 @@ describe('PermitDetails.vue', () => {
         expect(fetchDrafts).toHaveBeenCalledWith('mock-permit-123');
 
         const vm = wrapper.vm as unknown as {
-            state: { permitDrafts: unknown[] };
+            state: { documentSubmissionDrafts: unknown[] };
         };
-        expect(vm.state.permitDrafts).toHaveLength(1);
+        expect(vm.state.documentSubmissionDrafts).toHaveLength(1);
     });
 
     it('switches the content when a different module is selected', async () => {

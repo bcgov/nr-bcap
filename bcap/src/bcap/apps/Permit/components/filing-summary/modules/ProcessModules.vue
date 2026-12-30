@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Accordion from 'primevue/accordion';
 import AccordionPanel from 'primevue/accordionpanel';
@@ -32,7 +32,17 @@ import {
     type ModuleRow,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
-import { statusOverrideForModule } from '@/bcap/apps/Permit/components/filing-summary/modules/permitTypeOverrides.ts';
+import {
+    statusOverrideFor,
+    completeDisabledFor,
+    editLockedFor,
+    editIsApplicationFor,
+    requiresFreshStatusCheck,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/rules/index.ts';
+import type {
+    RuleContext,
+    StatusOverride,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/rules/index.ts';
 
 const props = defineProps<{
     modules: PermitApplicationProcessModuleTile[];
@@ -146,53 +156,50 @@ const onViewSubmission = (
 const visibleRequirements = (row: ModuleRow): RequirementItem[] =>
     row.requirements;
 
-const isRAndC = (r: RequirementItem): boolean =>
-    (r.workflowUrl.split('/').at(-1) ?? '') === 'referencesCertification';
-
-const isSubmitPA = (r: RequirementItem): boolean =>
-    r.title === 'Submit Permit Application';
-
 // Flat ordered list of all requirements across all module rows.
 const flatRequirements = computed((): RequirementItem[] =>
     state.rows.flatMap((row) => row.requirements),
 );
 
-const rcIndex = computed((): number =>
-    flatRequirements.value.findIndex(isRAndC),
+// Permit types are populated from the HCA PA section draft (application_contacts),
+// which persists for the lifetime of the in-progress application.
+const resolvedPermitTypes = ref<string[]>(props.permitTypes ?? []);
+
+watch(
+    () => props.permitTypes,
+    (types) => {
+        if (types?.length) resolvedPermitTypes.value = types;
+    },
 );
 
-const rcRequirement = computed((): RequirementItem | undefined =>
-    rcIndex.value >= 0 ? flatRequirements.value[rcIndex.value] : undefined,
-);
-
-// True once the R&C step itself is marked complete/submitted.
-const rcIsComplete = computed(
-    (): boolean =>
-        !!rcRequirement.value && isComplete(rcRequirement.value.processStatus),
-);
-
-// R&C is unavailable while any prior requirement is not yet complete.
-const isRAndCDisabled = computed((): boolean => {
-    if (rcIndex.value === -1) return false;
-    return flatRequirements.value
-        .slice(0, rcIndex.value)
-        .some((r) => !isComplete(r.processStatus));
+// Build a RuleContext for a single requirement. All rule calls share the same
+// flat list and permit types so they reason over the same snapshot.
+const makeRuleCtx = (requirement: RequirementItem): RuleContext => ({
+    self: requirement,
+    flatRequirements: flatRequirements.value,
+    permitTypes: resolvedPermitTypes.value,
 });
 
-// R&C being complete disables further editing of its action link; Submit PA
-// is disabled until R&C is complete.
-const isCompleteDisabled = (requirement: RequirementItem): boolean => {
-    if (isRAndC(requirement)) return isRAndCDisabled.value;
-    if (isSubmitPA(requirement)) return !rcIsComplete.value;
-    return false;
-};
+const requirementStatusOverride = (
+    requirement: RequirementItem,
+): StatusOverride | null => statusOverrideFor(makeRuleCtx(requirement));
 
-// Prior steps lose their Edit link once R&C is marked complete.
-const editLocked = (requirement: RequirementItem): boolean => {
-    if (!rcIsComplete.value) return false;
-    const idx = flatRequirements.value.indexOf(requirement);
-    return idx >= 0 && idx < rcIndex.value;
-};
+const isCompleteDisabled = (requirement: RequirementItem): boolean =>
+    completeDisabledFor(makeRuleCtx(requirement));
+
+const editLocked = (requirement: RequirementItem): boolean =>
+    editLockedFor(makeRuleCtx(requirement));
+
+const isRAndC = (requirement: RequirementItem): boolean =>
+    editIsApplicationFor(makeRuleCtx(requirement));
+
+// The step whose fresh status must be checked before prior steps can be
+// edited (R&C). Derived from the rule so ProcessModules stays slug-agnostic.
+const rcRequirement = computed((): RequirementItem | undefined =>
+    flatRequirements.value.find((r) =>
+        requiresFreshStatusCheck(r.workflowSlug),
+    ),
+);
 
 // Reset R&C: toggle its status back to in-progress and clear the certification
 // fields from the section draft so the applicant must re-certify.
@@ -263,9 +270,6 @@ const onEditPriorStep = async (requirement: RequirementItem) => {
 
 const archesResourceId = (row: ModuleRow, index: number): string =>
     row.hostResourceId || (index === 0 ? props.permitId : '');
-
-const rowStatusOverride = (row: ModuleRow) =>
-    statusOverrideForModule(row.name, props.permitTypes ?? []);
 </script>
 
 <template>
@@ -415,7 +419,9 @@ const rowStatusOverride = (row: ModuleRow) =>
                                             isRAndC(requirement)
                                         "
                                         :status-override="
-                                            rowStatusOverride(row)
+                                            requirementStatusOverride(
+                                                requirement,
+                                            )
                                         "
                                         @toggle="
                                             onToggleRequirement(requirement)

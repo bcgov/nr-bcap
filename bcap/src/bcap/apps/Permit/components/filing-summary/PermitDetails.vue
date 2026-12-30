@@ -270,9 +270,14 @@ const loadDraftsForPermitApp = async () => {
     const isDoc = isDraftOf(GraphSlug.DocumentSubmission);
     const isHcaPA = isDraftOf(GraphSlug.HcaPermitApplication);
 
-    state.documentSubmissionDrafts = drafts.filter((d): d is DocumentSubmissionDraft => isDoc(d));
+    state.documentSubmissionDrafts = drafts.filter(
+        (d): d is DocumentSubmissionDraft => isDoc(d),
+    );
 
-    const hcaDraft = drafts.find((d): d is HcaPermitApplicationDraft => isHcaPA(d));
+    const hcaDraft = drafts.find(
+        (d): d is HcaPermitApplicationDraft =>
+            isHcaPA(d) && d.section === 'application_contacts',
+    );
     state.permitTypes = (
         hcaDraft?.data?.application_overview?.aliased_data?.permit_type
             ?.node_value ?? []

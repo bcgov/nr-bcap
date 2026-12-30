@@ -17,7 +17,7 @@ import {
     withPermitContext,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
-import type { StatusOverride } from '@/bcap/apps/Permit/components/filing-summary/modules/permitTypeOverrides.ts';
+import type { StatusOverride } from '@/bcap/apps/Permit/components/filing-summary/modules/rules/types.ts';
 import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 
 const props = defineProps<{

@@ -39,7 +39,7 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('@/bcap/apps/Permit/api.ts', () => api);
 
-import ProcessModules from './ProcessModules.vue';
+import ProcessModules from '@/bcap/apps/Permit/components/filing-summary/modules/ProcessModules.vue';
 
 // PrimeVue accordion/dialog stubs that always render their slots, so content is
 // asserted without driving the real open/close behavior.
@@ -104,8 +104,11 @@ const moduleTile = (opts: {
         },
     }) as unknown as PermitApplicationProcessModuleTile;
 
-import { requirementDetail } from './testFixtures.ts';
-import { clearRequirementCache, type RequirementItem } from './moduleRows.ts';
+import { requirementDetail } from '@/bcap/apps/Permit/components/filing-summary/modules/testFixtures.ts';
+import {
+    clearRequirementCache,
+    type RequirementItem,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
 
 function mountModules(props: Record<string, unknown>) {
     return mount(ProcessModules, {
@@ -741,18 +744,21 @@ describe('ProcessModules in-flight guards', () => {
 });
 
 describe('ProcessModules R&C gate', () => {
-    // R&C requirement identified by workflowUrl slug ending in
-    // 'referencesCertification'. Prior steps must be complete for it to be
-    // enabled; once complete, prior steps are locked.
+    // R&C is identified by its full workflow slug via the rule registry.
+    // Prior steps must be complete for it to be enabled; once complete,
+    // prior steps that carry an HCA PA rule are locked.
+    const RC_SLUG = 'submissions/hcaPermitApplication/referencesCertification';
+    const PRIOR_SLUG = 'submissions/hcaPermitApplication/personnel';
+
     const rcDetail = (status: string) =>
         requirementDetail({
             id: 'rc-req',
-            workflowUrl: 'submissions/referencesCertification',
+            workflowUrl: RC_SLUG,
             processStatus: status,
         });
 
-    const priorDetail = (id: string, status: string) =>
-        requirementDetail({ id, processStatus: status });
+    const priorDetail = (id: string, status: string, workflowUrl?: string) =>
+        requirementDetail({ id, processStatus: status, workflowUrl });
 
     // Both requirements in one module so the auto-opened panel hydrates both.
     const twoModuleTiles = () => [
@@ -822,7 +828,7 @@ describe('ProcessModules R&C gate', () => {
 
     it('locks prior steps once R&C is complete', async () => {
         api.fetchRequirementDetails.mockResolvedValue([
-            priorDetail('prior-req', 'Completed'),
+            priorDetail('prior-req', 'Completed', PRIOR_SLUG),
             rcDetail('Completed'),
         ]);
         const wrapper = mountModules({
