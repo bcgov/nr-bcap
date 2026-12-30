@@ -2,8 +2,11 @@ import { defineComponent, type Component } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 
 const push = vi.fn();
+const resolve = vi.fn((location: { name: string; params: Record<string, string> }) => ({
+    href: `/plugins/submissions/permitDetails/${location.params.id}`,
+}));
 vi.mock('vue-router', () => ({
-    useRouter: () => ({ push }),
+    useRouter: () => ({ push, resolve }),
 }));
 
 const fetchDraftCards = vi.fn();
@@ -203,17 +206,19 @@ describe('project cards', () => {
         expect(body[1]).toBe('');
     });
 
-    it('routes to the permit details view on click', async () => {
+    it('opens the permit details in a named window on click', async () => {
         fetchMyProjects.mockResolvedValue([makeProject()]);
+        const windowOpen = vi.spyOn(window, 'open').mockImplementation(() => null);
         const wrapper = await mountDashboard();
         await switchTab(wrapper, 'filings');
 
         await wrapper.findComponent(ProjectCard).trigger('click');
 
-        expect(push).toHaveBeenCalledWith({
-            name: 'permitDetails',
-            params: { id: 'res-1' },
-        });
+        expect(windowOpen).toHaveBeenCalledWith(
+            `/plugins/submissions/permitDetails/res-1`,
+            'APP-123',
+        );
+        windowOpen.mockRestore();
     });
 
     it('filters projects by the search query', async () => {

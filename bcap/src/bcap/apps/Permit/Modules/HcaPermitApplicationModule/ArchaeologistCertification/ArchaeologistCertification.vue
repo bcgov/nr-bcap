@@ -12,6 +12,7 @@ import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
 import Step1_Certify from './steps/Step1_Certify.vue';
+import StepReview_Certify from '../StepReview_Certify.vue';
 
 const SECTION = 'references_certification';
 
@@ -108,6 +109,7 @@ const submit = async () => {
         :steps="steps"
         submit-label="Certify"
         :submit="submit"
+        :review-component="StepReview_Certify"
         :view-only="!!route.query.view"
         :before-render="beforeRender"
     />

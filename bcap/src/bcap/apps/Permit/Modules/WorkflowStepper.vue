@@ -300,12 +300,13 @@ const stepNumberOf = (name: string) =>
 
 onMounted(async () => {
     try {
-        // URL gate: if the filing summary has flagged this permit's R&C as
-        // complete, verify with the server and redirect to view-only so a stale
-        // bookmark or direct URL cannot bypass the editing lock.
-        // The flag is stored in sessionStorage by ProcessModules when the filing
-        // summary loads; absent key means no known lock (fail open).
-        // The R&C workflow itself is exempt (its requirementId === rcReqId).
+        // URL gate: if this workflow is a certification step and it has already
+        // been completed, redirect to view-only so a stale bookmark or direct
+        // URL cannot trigger a re-submission.
+        // ProcessModules stores the cert requirement IDs in sessionStorage; if
+        // this workflow's requirementId is among them, fetch its own status and
+        // lock it when complete. Other certs being complete does not lock this
+        // one — both certs must be independently fillable.
         let wasRedirectedToView = false;
         if (!route.query.view) {
             const permitId =
@@ -316,12 +317,11 @@ onMounted(async () => {
                 ? sessionStorage.getItem(`bcap_cert_reqs_${permitId}`)
                 : null;
             const certReqIds: string[] = rawIds ? JSON.parse(rawIds) : [];
-            // Check every cert except this workflow itself.
-            const idsToCheck = certReqIds.filter((id) => id !== thisReqId);
-            if (idsToCheck.length) {
+            // Only apply the gate when this workflow is itself a cert step.
+            if (thisReqId && certReqIds.includes(thisReqId)) {
                 try {
-                    const details = await fetchRequirementDetails(idsToCheck);
-                    const anyComplete = details.some((d) => {
+                    const details = await fetchRequirementDetails([thisReqId]);
+                    const isComplete = details.some((d) => {
                         const status =
                             d.aliased_data?.sub_requirement_assessment_n1
                                 ?.aliased_data?.process_status?.display_value ??
@@ -331,7 +331,7 @@ onMounted(async () => {
                             status === ProcessStatus.Submitted
                         );
                     });
-                    if (anyComplete) {
+                    if (isComplete) {
                         await router.replace({
                             query: { ...route.query, view: '1' },
                         });
@@ -372,6 +372,7 @@ onMounted(async () => {
             resumeStep.value = reviewStepNumber.value;
             lastStep = reviewStepNumber.value;
         }
+        document.title = props.title;
         state.isDataLoaded = true;
     } catch (error) {
         state.loadError = inlineMessage(error);

@@ -342,8 +342,6 @@ const moreItems = computed(() => [
                             : `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`
                     "
                     :aria-disabled="completeDisabled || undefined"
-                    :target="completeDisabled ? undefined : '_blank'"
-                    :rel="completeDisabled ? undefined : 'noopener'"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
                     {{

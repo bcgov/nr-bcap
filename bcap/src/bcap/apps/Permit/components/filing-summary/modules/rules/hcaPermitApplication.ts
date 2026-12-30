@@ -87,10 +87,12 @@ function standardStep(): RequirementRule {
     };
 }
 
-/** True when any preceding non-certification step is not yet complete. */
+/** True when any preceding non-certification, Required step is not yet complete.
+ *  Steps whose statusOverride resolves to 'Optional' or 'N/A' are excluded. */
 function certGatedByPriorSteps({
     self,
     flatRequirements,
+    context,
 }: RuleContext): boolean {
     const idx = flatRequirements.indexOf(self);
     if (idx < 0) return false;
@@ -101,6 +103,16 @@ function certGatedByPriorSteps({
                 r.workflowSlug !== HCA_STEP.archaeologistCertification &&
                 r.workflowSlug !== HCA_STEP.proponentCertification,
         )
+        .filter((r) => {
+            const override = hcaPermitApplicationRules[
+                r.workflowSlug
+            ]?.statusOverride?.({
+                self: r,
+                flatRequirements,
+                context,
+            });
+            return override !== 'N/A' && override !== 'Optional';
+        })
         .some((r) => !isComplete(r.processStatus));
 }
 

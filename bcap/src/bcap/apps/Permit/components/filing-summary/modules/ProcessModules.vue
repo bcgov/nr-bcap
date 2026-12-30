@@ -203,8 +203,20 @@ const rcRequirements = computed((): RequirementItem[] =>
 
 // Reset certifications: toggle status back to in-progress and clear the
 // certification fields from the section draft so the applicant must re-certify.
+// Any other completed certification is also reset, since all certs share the
+// same section draft and must be re-certified after the application is edited.
 const onEditApplication = async (requirement: RequirementItem) => {
-    onToggleRequirement(requirement);
+    const certsToToggle = [
+        requirement,
+        ...rcRequirements.value.filter(
+            (cert) =>
+                cert.resourceId !== requirement.resourceId &&
+                isComplete(cert.processStatus),
+        ),
+    ];
+    for (const cert of certsToToggle) {
+        await onToggleRequirement(cert);
+    }
     await clearCertificationDrafts(props.permitId);
 };
 
@@ -248,7 +260,7 @@ const onEditPriorStep = async (requirement: RequirementItem) => {
 
     if (!rcRequirements.value.length) {
         await onEditRequirement(requirement);
-        window.open(url, '_blank');
+        window.location.href = url;
         return;
     }
 

@@ -222,11 +222,12 @@ const emptyProjectsNote = computed(() =>
 const labelled = (label: string, value?: string) =>
     value ? `${label}: ${value}` : '';
 
-const openResourceReport = (resourceId: string) => {
-    router.push({
+const openResourceReport = (resourceId: string, windowName?: string) => {
+    const url = router.resolve({
         name: routeNames.permitDetails,
         params: { id: resourceId },
-    });
+    }).href;
+    window.open(url, windowName ?? resourceId);
 };
 </script>
 
@@ -333,7 +334,7 @@ const openResourceReport = (resourceId: string) => {
                                     project.unresolved_messages || 0
                                 "
                                 :search-query="ui.searchQuery"
-                                @click="openResourceReport(project.id)"
+                                @click="openResourceReport(project.id, project.application_number)"
                             />
                         </div>
                     </Fluid>

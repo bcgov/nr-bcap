@@ -204,6 +204,7 @@ const loadPermitDetails = async () => {
             permitId.value,
             srData,
         );
+        document.title = state.permitData.applicationNumber;
         state.fetchedModuleData = {
             [GraphSlug.BcapServiceRequest]: { status: 'completed' },
         };

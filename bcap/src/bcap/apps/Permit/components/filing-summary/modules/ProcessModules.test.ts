@@ -898,6 +898,64 @@ describe('ProcessModules certification gate', () => {
         expect(api.setRequirementStatus).toHaveBeenCalled();
     });
 
+    it('onEditApplication also resets the sibling certification when it is completed', async () => {
+        const PROPONENT_SLUG =
+            'submissions/hcaPermitApplication/proponentCertification';
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Completed'),
+            requirementDetail({
+                id: 'proponent-req',
+                workflowUrl: PROPONENT_SLUG,
+                processStatus: 'Completed',
+            }),
+        ]);
+        api.setRequirementStatus.mockResolvedValue(undefined);
+        const wrapper = mountModules({
+            modules: [
+                moduleTile({
+                    tileid: 'm1',
+                    name: 'Application',
+                    order: 1,
+                    requirements: [
+                        { name: 'Site Info', resourceId: 'prior-req', order: 1 },
+                        { name: 'Arch Cert', resourceId: 'rc-req', order: 2 },
+                        {
+                            name: 'Prop Cert',
+                            resourceId: 'proponent-req',
+                            order: 3,
+                        },
+                    ],
+                }),
+            ],
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            onEditApplication: (r: {
+                resourceId: string;
+                processStatus: string | null;
+            }) => Promise<void>;
+        };
+        await vm.onEditApplication({
+            resourceId: 'rc-req',
+            processStatus: 'Completed',
+        });
+
+        // Both certifications should have been reset.
+        expect(api.setRequirementStatus).toHaveBeenCalledTimes(2);
+        expect(api.setRequirementStatus).toHaveBeenCalledWith(
+            'rc-req',
+            expect.any(String),
+        );
+        expect(api.setRequirementStatus).toHaveBeenCalledWith(
+            'proponent-req',
+            expect.any(String),
+        );
+        expect(api.clearCertificationDrafts).toHaveBeenCalledWith('permit-1');
+    });
+
     it('onEditPriorStep warns and does not navigate when R&C is confirmed complete', async () => {
         api.fetchRequirementDetails
             // initial hydration
