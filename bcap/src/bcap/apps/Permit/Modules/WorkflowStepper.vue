@@ -312,19 +312,26 @@ onMounted(async () => {
                 (route.query.permitId as string | undefined) ??
                 (route.query.permit as string | undefined);
             const thisReqId = route.query.requirementId as string | undefined;
-            const rcReqId = permitId
-                ? sessionStorage.getItem(`bcap_rc_req_${permitId}`)
+            const rawIds = permitId
+                ? sessionStorage.getItem(`bcap_cert_reqs_${permitId}`)
                 : null;
-            if (rcReqId && rcReqId !== thisReqId) {
+            const certReqIds: string[] = rawIds ? JSON.parse(rawIds) : [];
+            // Check every cert except this workflow itself.
+            const idsToCheck = certReqIds.filter((id) => id !== thisReqId);
+            if (idsToCheck.length) {
                 try {
-                    const details = await fetchRequirementDetails([rcReqId]);
-                    const freshStatus =
-                        details[0]?.aliased_data?.sub_requirement_assessment_n1
-                            ?.aliased_data?.process_status?.display_value ?? '';
-                    if (
-                        freshStatus === ProcessStatus.Completed ||
-                        freshStatus === ProcessStatus.Submitted
-                    ) {
+                    const details = await fetchRequirementDetails(idsToCheck);
+                    const anyComplete = details.some((d) => {
+                        const status =
+                            d.aliased_data?.sub_requirement_assessment_n1
+                                ?.aliased_data?.process_status?.display_value ??
+                            '';
+                        return (
+                            status === ProcessStatus.Completed ||
+                            status === ProcessStatus.Submitted
+                        );
+                    });
+                    if (anyComplete) {
                         await router.replace({
                             query: { ...route.query, view: '1' },
                         });

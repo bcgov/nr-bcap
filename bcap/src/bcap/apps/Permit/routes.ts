@@ -124,10 +124,22 @@ const routes = [
             import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/RepositoryCuration/RepositoryCuration.vue'),
     ),
     ...dualRoute(
-        'hcaPermitApplication/referencesCertification',
-        'hcaPermitReferencesCertification',
+        'hcaPermitApplication/referencesSchedule',
+        'hcaPermitReferencesSchedule',
         () =>
-            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ReferencesCertification/ReferencesCertification.vue'),
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ReferencesSchedule/ReferencesSchedule.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/archaeologistCertification',
+        'hcaPermitArchaeologistCertification',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ArchaeologistCertification/ArchaeologistCertification.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/proponentCertification',
+        'hcaPermitProponentCertification',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ProponentCertification/ProponentCertification.vue'),
     ),
     {
         path: arches.urls.plugin('submissions/collectionModule'),
@@ -211,8 +223,12 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     internalHcaPermitAncestralRemains: string;
     hcaPermitRepositoryCuration: string;
     internalHcaPermitRepositoryCuration: string;
-    hcaPermitReferencesCertification: string;
-    internalHcaPermitReferencesCertification: string;
+    hcaPermitReferencesSchedule: string;
+    internalHcaPermitReferencesSchedule: string;
+    hcaPermitArchaeologistCertification: string;
+    internalHcaPermitArchaeologistCertification: string;
+    hcaPermitProponentCertification: string;
+    internalHcaPermitProponentCertification: string;
     collectionModule: string;
     methodsModule: string;
     recordingsModule: string;
@@ -246,9 +262,14 @@ const routeNames: ExternalPermitRouteNamesType = {
     internalHcaPermitAncestralRemains: 'internalHcaPermitAncestralRemains',
     hcaPermitRepositoryCuration: 'hcaPermitRepositoryCuration',
     internalHcaPermitRepositoryCuration: 'internalHcaPermitRepositoryCuration',
-    hcaPermitReferencesCertification: 'hcaPermitReferencesCertification',
-    internalHcaPermitReferencesCertification:
-        'internalHcaPermitReferencesCertification',
+    hcaPermitReferencesSchedule: 'hcaPermitReferencesSchedule',
+    internalHcaPermitReferencesSchedule: 'internalHcaPermitReferencesSchedule',
+    hcaPermitArchaeologistCertification: 'hcaPermitArchaeologistCertification',
+    internalHcaPermitArchaeologistCertification:
+        'internalHcaPermitArchaeologistCertification',
+    hcaPermitProponentCertification: 'hcaPermitProponentCertification',
+    internalHcaPermitProponentCertification:
+        'internalHcaPermitProponentCertification',
     collectionModule: 'collectionModule',
     methodsModule: 'methodsModule',
     recordingsModule: 'recordingsModule',

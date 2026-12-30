@@ -5431,6 +5431,26 @@ export const zWorkflowSession = z.object({
     drafts: z.array(zDraftRecord)
 });
 
+export const zContributor2 = z.object({
+    resourceinstanceid: z.uuid().nullish(),
+    aliased_data: zContributorResourceAliasedData.optional(),
+    graph_has_different_publication: z.boolean().readonly(),
+    name: z.string().readonly().nullable(),
+    descriptors: z.object({
+        en: z.object({
+            name: z.string().optional(),
+            description: z.string().optional(),
+            map_popup: z.string().optional()
+        }).optional()
+    }).readonly().nullable(),
+    legacyid: z.string().readonly().nullable(),
+    createdtime: z.iso.datetime({ offset: true, local: true }).readonly(),
+    graph: z.uuid().nullish(),
+    graph_publication: z.uuid().readonly().nullable(),
+    resource_instance_lifecycle_state: z.uuid().readonly(),
+    principaluser: z.int().readonly().nullable()
+});
+
 export const zBooleanAliasedNodeDataWritable = z.object({
     node_value: z.boolean().nullable()
 });
@@ -10219,6 +10239,12 @@ export const zWorkflowSessionWritable = z.object({
     drafts: z.array(zDraftRecordWritable)
 });
 
+export const zContributorWritable2 = z.object({
+    resourceinstanceid: z.uuid().nullish(),
+    aliased_data: zContributorResourceAliasedDataWritable.optional(),
+    graph: z.uuid().nullish()
+});
+
 export const zApiArchaeologicalSiteListQuery = z.object({
     limit: z.int().optional(),
     offset: z.int().optional()
@@ -10313,6 +10339,8 @@ export const zApiContributorRetrievePath = z.object({
 export const zApiContributorRetrieveResponse = zContributor;
 
 export const zApiContributorsAssignableListResponse = z.array(zContributorSummary);
+
+export const zApiContributorsMeRetrieveResponse = zContributor2;
 
 export const zApiContributorsUnlinkedListResponse = z.array(zContributorSummary);
 

@@ -130,7 +130,7 @@
         },
         {
             "id": "REQ-CERTIFICATION-010",
-            "name": "References & Certification",
+            "name": "References & Schedule",
             "type": "Workflow",
             "internal": false,
             "due": null,
@@ -138,11 +138,37 @@
             "satisfied": false,
             "process_status": "Required",
             "sub_requirements": [],
-            "workflow_slug": "submissions/hcaPermitApplication/referencesCertification",
+            "workflow_slug": "submissions/hcaPermitApplication/referencesSchedule",
             "graph_slug": "hca_permit_application"
         },
         {
             "id": "REQ-CERTIFICATION-011",
+            "name": "Archaeologist Certification",
+            "type": "Workflow",
+            "internal": false,
+            "due": null,
+            "notes": "",
+            "satisfied": false,
+            "process_status": "Required",
+            "sub_requirements": [],
+            "workflow_slug": "submissions/hcaPermitApplication/archaeologistCertification",
+            "graph_slug": "hca_permit_application"
+        },
+        {
+            "id": "REQ-CERTIFICATION-012",
+            "name": "Proponent Certification",
+            "type": "Workflow",
+            "internal": false,
+            "due": null,
+            "notes": "",
+            "satisfied": false,
+            "process_status": "Required",
+            "sub_requirements": [],
+            "workflow_slug": "submissions/hcaPermitApplication/proponentCertification",
+            "graph_slug": "hca_permit_application"
+        },
+        {
+            "id": "REQ-CERTIFICATION-013",
             "name": "Submit Permit Application",
             "type": "Workflow",
             "complete_label": "Submit",

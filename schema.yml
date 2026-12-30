@@ -474,6 +474,21 @@ paths:
                 items:
                   $ref: '#/components/schemas/ContributorSummary'
           description: ''
+  /bcap/api/contributors/me:
+    get:
+      operationId: api_contributors_me_retrieve
+      description: Return the Contributor linked to the authenticated user's account.
+      tags:
+      - 'External: contributor'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_Contributor'
+          description: ''
   /bcap/api/contributors/unlinked:
     get:
       operationId: api_contributors_unlinked_list
@@ -18457,6 +18472,70 @@ components:
       - drafts
       - graph_slug
       - session_id
+    _Contributor:
+      type: object
+      properties:
+        resourceinstanceid:
+          type: string
+          format: uuid
+          nullable: true
+        aliased_data:
+          $ref: '#/components/schemas/Contributor_Resource_Aliased_Data'
+        graph_has_different_publication:
+          type: boolean
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+          nullable: true
+        descriptors:
+          type: object
+          readOnly: true
+          nullable: true
+          properties:
+            en:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                map_popup:
+                  type: string
+        legacyid:
+          type: string
+          readOnly: true
+          nullable: true
+        createdtime:
+          type: string
+          format: date-time
+          readOnly: true
+        graph:
+          type: string
+          format: uuid
+          nullable: true
+        graph_publication:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        resource_instance_lifecycle_state:
+          type: string
+          format: uuid
+          readOnly: true
+        principaluser:
+          type: integer
+          readOnly: true
+          nullable: true
+      required:
+      - createdtime
+      - descriptors
+      - graph_has_different_publication
+      - graph_publication
+      - legacyid
+      - name
+      - principaluser
+      - resource_instance_lifecycle_state
   securitySchemes:
     cookieAuth:
       type: apiKey

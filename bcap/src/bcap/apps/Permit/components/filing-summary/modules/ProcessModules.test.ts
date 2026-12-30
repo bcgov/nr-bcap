@@ -31,7 +31,7 @@ const api = vi.hoisted(() => ({
     setRequirementStatus: vi.fn(),
     setRequirementAssignee: vi.fn(),
     fetchAssignableContributors: vi.fn().mockResolvedValue([]),
-    clearReferencesCertificationDraft: vi.fn().mockResolvedValue(undefined),
+    clearCertificationDrafts: vi.fn().mockResolvedValue(undefined),
     // The message store badges unresolved counts per module on mount, and
     // loads each opened module's requirement threads alongside their details.
     getSubmissionModulesUnresolvedCounts: vi.fn().mockResolvedValue([]),
@@ -138,7 +138,7 @@ beforeEach(() => {
     // The reset above drops the hoisted default; without a list the staff
     // assignee control renders nothing and takes its requirement row with it.
     api.fetchAssignableContributors.mockResolvedValue([]);
-    api.clearReferencesCertificationDraft.mockResolvedValue(undefined);
+    api.clearCertificationDrafts.mockResolvedValue(undefined);
     api.getSubmissionModulesUnresolvedCounts.mockResolvedValue([]);
     api.getThreadsForResources.mockResolvedValue(new Map());
     sessionStorage.clear();
@@ -743,11 +743,12 @@ describe('ProcessModules in-flight guards', () => {
     });
 });
 
-describe('ProcessModules R&C gate', () => {
-    // R&C is identified by its full workflow slug via the rule registry.
-    // Prior steps must be complete for it to be enabled; once complete,
-    // prior steps that carry an HCA PA rule are locked.
-    const RC_SLUG = 'submissions/hcaPermitApplication/referencesCertification';
+describe('ProcessModules certification gate', () => {
+    // Certification steps are identified by their workflow slugs via the rule
+    // registry. Prior steps must be complete for them to be enabled; once a
+    // cert completes, prior steps that carry an HCA PA rule are locked.
+    const RC_SLUG =
+        'submissions/hcaPermitApplication/archaeologistCertification';
     const PRIOR_SLUG = 'submissions/hcaPermitApplication/personnel';
 
     const rcDetail = (status: string) =>
@@ -773,7 +774,7 @@ describe('ProcessModules R&C gate', () => {
         }),
     ];
 
-    it('stores the R&C requirement id in sessionStorage when found', async () => {
+    it('stores the cert requirement ids in sessionStorage when found', async () => {
         api.fetchRequirementDetails.mockResolvedValue([
             priorDetail('prior-req', 'Completed'),
             rcDetail('Required'),
@@ -781,7 +782,9 @@ describe('ProcessModules R&C gate', () => {
         mountModules({ modules: twoModuleTiles(), isStaff: false });
         await flushPromises();
 
-        expect(sessionStorage.getItem('bcap_rc_req_permit-1')).toBe('rc-req');
+        expect(sessionStorage.getItem('bcap_cert_reqs_permit-1')).toBe(
+            JSON.stringify(['rc-req']),
+        );
     });
 
     it('reports R&C as disabled when prior steps are incomplete', async () => {
@@ -870,7 +873,7 @@ describe('ProcessModules R&C gate', () => {
         expect(vm.editLocked(priorReq)).toBe(false);
     });
 
-    it('onEditApplication clears the R&C draft and toggles the requirement', async () => {
+    it('onEditApplication clears the certification draft and toggles the requirement', async () => {
         api.fetchRequirementDetails.mockResolvedValue([
             priorDetail('prior-req', 'Completed'),
             rcDetail('Completed'),
@@ -891,9 +894,7 @@ describe('ProcessModules R&C gate', () => {
         const rcReq = { resourceId: 'rc-req', processStatus: 'Completed' };
         await vm.onEditApplication(rcReq);
 
-        expect(api.clearReferencesCertificationDraft).toHaveBeenCalledWith(
-            'permit-1',
-        );
+        expect(api.clearCertificationDrafts).toHaveBeenCalledWith('permit-1');
         expect(api.setRequirementStatus).toHaveBeenCalled();
     });
 
@@ -907,7 +908,10 @@ describe('ProcessModules R&C gate', () => {
             // fresh RC check in onEditPriorStep
             .mockResolvedValueOnce([rcDetail('Completed')]);
 
-        sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req');
+        sessionStorage.setItem(
+            'bcap_cert_reqs_permit-1',
+            JSON.stringify(['rc-req']),
+        );
         const wrapper = mountModules({
             modules: twoModuleTiles(),
             isStaff: false,
@@ -943,7 +947,10 @@ describe('ProcessModules R&C gate', () => {
             // fresh RC check
             .mockResolvedValueOnce([rcDetail('Required')]);
 
-        sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req');
+        sessionStorage.setItem(
+            'bcap_cert_reqs_permit-1',
+            JSON.stringify(['rc-req']),
+        );
         const wrapper = mountModules({
             modules: twoModuleTiles(),
             isStaff: false,

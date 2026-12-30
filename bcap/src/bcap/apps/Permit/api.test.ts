@@ -19,7 +19,7 @@ import {
     patchThread,
     createBcapMessage,
     getSubmissionModulesUnresolvedCounts,
-    clearReferencesCertificationDraft,
+    clearCertificationDrafts,
 } from './api';
 import { GraphSlug } from './graphSlug.ts';
 import { ThreadSide } from '@/bcap/types.ts';
@@ -729,7 +729,7 @@ describe('Permit API', () => {
         });
     });
 
-    describe('clearReferencesCertificationDraft', () => {
+    describe('clearCertificationDrafts', () => {
         const rcDraft = (aliasedData?: Record<string, unknown>) => ({
             id: 'draft-rc-1',
             section: 'references_certification',
@@ -751,7 +751,7 @@ describe('Permit API', () => {
         it('silently returns when the session fetch fails', async () => {
             apiFetchJson.mockRejectedValue(new Error('403'));
             await expect(
-                clearReferencesCertificationDraft('session-1'),
+                clearCertificationDrafts('session-1'),
             ).resolves.toBeUndefined();
             expect(apiFetch).not.toHaveBeenCalled();
         });
@@ -762,7 +762,7 @@ describe('Permit API', () => {
                     { id: 'draft-other', section: 'site_recording', data: {} },
                 ]),
             );
-            await clearReferencesCertificationDraft('session-1');
+            await clearCertificationDrafts('session-1');
             expect(apiFetch).not.toHaveBeenCalled();
         });
 
@@ -770,7 +770,7 @@ describe('Permit API', () => {
             apiFetchJson.mockResolvedValue(session([rcDraft()]));
             apiFetch.mockResolvedValue(okResponse(undefined));
 
-            await clearReferencesCertificationDraft('session-1');
+            await clearCertificationDrafts('session-1');
 
             expect(apiFetchJson).toHaveBeenCalledWith(
                 '/bcap/api/workflow_session/hca_permit_application/session-1',
@@ -802,7 +802,7 @@ describe('Permit API', () => {
             );
             apiFetch.mockResolvedValue(okResponse(undefined));
 
-            await clearReferencesCertificationDraft('session-1');
+            await clearCertificationDrafts('session-1');
 
             // saveDraftFieldToBackend is still called — there is a draft to PATCH,
             // the fields just happen to already be absent.

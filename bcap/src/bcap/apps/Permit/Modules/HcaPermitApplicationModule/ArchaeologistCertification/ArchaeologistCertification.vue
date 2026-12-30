@@ -4,28 +4,19 @@ import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 import { useDraftStore } from '@/bcap/stores/draft.ts';
 import {
     createSectionDraft,
+    fetchCurrentContributor,
     fetchWorkflowSession,
     setRequirementStatus,
 } from '@/bcap/apps/Permit/api.ts';
 import { useRoute, useRouter } from 'vue-router';
 import type { ArchesDraftData } from '@/bcap/types.ts';
 
-import Step1_ReferencesSchedule from './steps/Step1_ReferencesSchedule.vue';
-import Step2_ArchaeologistCertification from './steps/Step2_ArchaeologistCertification.vue';
-import Step3_ProponentCertification from './steps/Step3_ProponentCertification.vue';
+import Step1_Certify from './steps/Step1_Certify.vue';
 
 const SECTION = 'references_certification';
 
 const steps = [
-    { label: 'References & Schedule', component: Step1_ReferencesSchedule },
-    {
-        label: 'Archaeologist Certification',
-        component: Step2_ArchaeologistCertification,
-    },
-    {
-        label: 'Proponent Certification',
-        component: Step3_ProponentCertification,
-    },
+    { label: 'Archaeologist Certification', component: Step1_Certify },
 ];
 
 const draft = useDraftStore();
@@ -75,6 +66,32 @@ const beforeRender = async () => {
 };
 
 const submit = async () => {
+    // Auto-populate name and date from the authenticated user's Contributor record.
+    try {
+        const contributor = await fetchCurrentContributor();
+        const name = contributor.descriptors?.en?.name ?? '';
+        const today = new Date().toISOString().split('T')[0];
+        draft.updateValue(
+            {
+                node_value: { en: { value: name, direction: 'ltr' } },
+                display_value: name,
+                details: [],
+            },
+            'archaeologist_certification_name',
+            'references_certification',
+        );
+        draft.updateValue(
+            {
+                node_value: { en: { value: today, direction: 'ltr' } },
+                display_value: today,
+                details: [],
+            },
+            'archaeologist_certification_date',
+            'references_certification',
+        );
+    } catch {
+        // Non-fatal: proceed even if the contributor lookup fails.
+    }
     await draft.saveNow();
     const requirementId = route.query.requirementId as string | undefined;
     if (requirementId) {
@@ -87,9 +104,9 @@ const submit = async () => {
 <template>
     <WorkflowStepper
         :graph-slug="GraphSlug.HcaPermitApplication"
-        title="HCA Permit Application — References & Certification"
+        title="HCA Permit Application — Archaeologist Certification"
         :steps="steps"
-        submit-label="Save Section"
+        submit-label="Certify"
         :submit="submit"
         :view-only="!!route.query.view"
         :before-render="beforeRender"

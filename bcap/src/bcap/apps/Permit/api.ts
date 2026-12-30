@@ -14,6 +14,7 @@ import type {
 export type { DashboardStatus };
 import type {
     ApiContributorsAssignableListResponse,
+    Contributor,
     ApiDashboardExternalRetrieveData,
     ApiWorkflowDraftListAllData,
     BcapMessage,
@@ -505,6 +506,10 @@ export const fetchAssignableContributors = async (): Promise<
         arches.urls.assignable_contributors,
     )) ?? [];
 
+/** Return the full Contributor resource linked to the authenticated user. */
+export const fetchCurrentContributor = async (): Promise<Contributor> =>
+    apiFetchJson<Contributor>(arches.urls.contributor_me);
+
 // Patch a process requirement's aliased data (the checklist page's save).
 export const patchProcessRequirement = async (
     requirementId: string,
@@ -519,7 +524,7 @@ export const patchProcessRequirement = async (
 // Save a requirement's checklist: its name and the full ordered step list. The
 // backend reconciles creates, edits, deletes, and reorders, so just send the
 // current steps.
-const RC_CERTIFICATION_FIELDS = [
+const CERT_FIELDS = [
     'archaeologist_certification_name',
     'archaeologist_certification_date',
     'proponent_certification_name',
@@ -527,10 +532,11 @@ const RC_CERTIFICATION_FIELDS = [
     'proponent_certification_affiliation',
 ] as const;
 
-// Clear the name/date/organization certification fields from the R&C section
-// draft so the applicant must re-certify after editing. The draft session is
-// keyed by the permit id. Silently does nothing when no session exists yet.
-export const clearReferencesCertificationDraft = async (
+// Clear the certification name/date/organization fields from the references
+// section draft so the applicant must re-certify after editing. The draft
+// session is keyed by the permit id. Silently does nothing when no session
+// exists yet.
+export const clearCertificationDrafts = async (
     sessionId: string,
 ): Promise<void> => {
     let session;
@@ -551,7 +557,7 @@ export const clearReferencesCertificationDraft = async (
     const rc = data.references_certification as
         { aliased_data?: Record<string, unknown> } | undefined;
     if (rc?.aliased_data) {
-        for (const field of RC_CERTIFICATION_FIELDS) {
+        for (const field of CERT_FIELDS) {
             rc.aliased_data[field] = null;
         }
     }

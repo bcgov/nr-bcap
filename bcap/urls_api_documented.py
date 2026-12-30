@@ -33,6 +33,7 @@ from bcap.views.permit_application_api import (
 )
 from bcap.views.contributor_api import (
     AssignableContributorsView,
+    CurrentUserContributorView,
     UnlinkedContributorsView,
 )
 from bcap.views.process_requirement_api import (
@@ -142,6 +143,12 @@ documented_api_patterns = [
         "api/contributors/assignable",
         AssignableContributorsView.as_view(),
         name="assignable_contributors",
+    ),
+    # The Contributor linked to the authenticated user.
+    path(
+        "api/contributors/me",
+        CurrentUserContributorView.as_view(),
+        name="contributor_me",
     ),
     path(
         "api/assignable_groups",

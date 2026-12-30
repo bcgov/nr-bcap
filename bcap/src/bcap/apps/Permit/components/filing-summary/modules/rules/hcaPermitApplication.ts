@@ -17,8 +17,11 @@ export const HCA_STEP = {
     materialCollection: 'submissions/hcaPermitApplication/materialCollection',
     ancestralRemains: 'submissions/hcaPermitApplication/ancestralRemains',
     repositoryCuration: 'submissions/hcaPermitApplication/repositoryCuration',
-    referencesCertification:
-        'submissions/hcaPermitApplication/referencesCertification',
+    referencesSchedule: 'submissions/hcaPermitApplication/referencesSchedule',
+    archaeologistCertification:
+        'submissions/hcaPermitApplication/archaeologistCertification',
+    proponentCertification:
+        'submissions/hcaPermitApplication/proponentCertification',
     // TODO: create the submitApplication workflow route.
     submitApplication: 'submissions/hcaPermitApplication/submitApplication',
 } as const;
@@ -57,20 +60,48 @@ function gatedByPermitInfo({ flatRequirements }: RuleContext): boolean {
     return !isStepComplete(HCA_STEP.permitInfo, flatRequirements);
 }
 
-/** True when R&C is complete and this step appears before it. */
-function lockedByRC({ self, flatRequirements }: RuleContext): boolean {
-    const rc = findStep(HCA_STEP.referencesCertification, flatRequirements);
-    if (!rc || !isComplete(rc.processStatus)) return false;
-    const rcIdx = flatRequirements.indexOf(rc);
-    return flatRequirements.indexOf(self) < rcIdx;
+/** True when either certification is complete and this step appears before the
+ *  first cert. The two certifications are independent — completing one is
+ *  enough to lock the application for editing. */
+function lockedByCertification({
+    self,
+    flatRequirements,
+}: RuleContext): boolean {
+    const certs = [
+        findStep(HCA_STEP.archaeologistCertification, flatRequirements),
+        findStep(HCA_STEP.proponentCertification, flatRequirements),
+    ].filter((c): c is RequirementItem => c !== undefined);
+    if (!certs.some((c) => isComplete(c.processStatus))) return false;
+    const firstCertIdx = Math.min(
+        ...certs.map((c) => flatRequirements.indexOf(c)),
+    );
+    return flatRequirements.indexOf(self) < firstCertIdx;
 }
 
-/** Common shape for steps that are gated by Permit Info and locked by R&C. */
+/** Common shape for steps that are gated by Permit Info and locked by either
+ *  certification completing. */
 function standardStep(): RequirementRule {
     return {
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     };
+}
+
+/** True when any preceding non-certification step is not yet complete. */
+function certGatedByPriorSteps({
+    self,
+    flatRequirements,
+}: RuleContext): boolean {
+    const idx = flatRequirements.indexOf(self);
+    if (idx < 0) return false;
+    return flatRequirements
+        .slice(0, idx)
+        .filter(
+            (r) =>
+                r.workflowSlug !== HCA_STEP.archaeologistCertification &&
+                r.workflowSlug !== HCA_STEP.proponentCertification,
+        )
+        .some((r) => !isComplete(r.processStatus));
 }
 
 // ── Rule definitions ─────────────────────────────────────────────────────────
@@ -88,7 +119,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     },
 
     [HCA_STEP.alterationScope]: {
@@ -100,7 +131,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     },
 
     [HCA_STEP.personnel]: standardStep(),
@@ -116,7 +147,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'N/A'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     },
 
     [HCA_STEP.ancestralRemains]: {
@@ -128,7 +159,7 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'Optional'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     },
 
     [HCA_STEP.repositoryCuration]: {
@@ -140,29 +171,35 @@ export const hcaPermitApplicationRules: Record<string, RequirementRule> = {
                 ? 'Optional'
                 : null,
         completeDisabled: gatedByPermitInfo,
-        editLocked: lockedByRC,
+        editLocked: lockedByCertification,
     },
 
-    [HCA_STEP.referencesCertification]: {
-        // R&C is unavailable while any preceding step is incomplete.
-        completeDisabled: ({ self, flatRequirements }) => {
-            const idx = flatRequirements.indexOf(self);
-            return (
-                idx >= 0 &&
-                flatRequirements
-                    .slice(0, idx)
-                    .some((r) => !isComplete(r.processStatus))
-            );
-        },
+    [HCA_STEP.referencesSchedule]: standardStep(),
+
+    [HCA_STEP.archaeologistCertification]: {
+        // Unavailable while any preceding non-certification step is incomplete.
+        completeDisabled: certGatedByPriorSteps,
         editIsApplication: () => true,
         // Fresh status is fetched before allowing prior steps to be edited,
-        // to catch R&C having been completed concurrently.
+        // to catch either certification having been completed concurrently.
+        prefetchStatusBeforeEdit: true,
+    },
+
+    [HCA_STEP.proponentCertification]: {
+        // Unavailable while any preceding non-certification step is incomplete.
+        completeDisabled: certGatedByPriorSteps,
+        editIsApplication: () => true,
+        // Fresh status is fetched before allowing prior steps to be edited.
         prefetchStatusBeforeEdit: true,
     },
 
     [HCA_STEP.submitApplication]: {
-        // Submit is only available once R&C is complete.
+        // Submit is only available once BOTH certifications are complete.
         completeDisabled: ({ flatRequirements }) =>
-            !isStepComplete(HCA_STEP.referencesCertification, flatRequirements),
+            !isStepComplete(
+                HCA_STEP.archaeologistCertification,
+                flatRequirements,
+            ) ||
+            !isStepComplete(HCA_STEP.proponentCertification, flatRequirements),
     },
 };

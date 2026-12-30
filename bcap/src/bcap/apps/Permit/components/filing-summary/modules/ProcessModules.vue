@@ -13,7 +13,7 @@ import { usePermitHeaderStore } from '@/bcap/stores/permitHeader.ts';
 import { useDragReorder } from '@/bcap/apps/Permit/composables/useDragReorder.ts';
 import { useModuleActions } from '@/bcap/apps/Permit/composables/useModuleActions.ts';
 import {
-    clearReferencesCertificationDraft,
+    clearCertificationDrafts,
     fetchRequirementDetails,
 } from '@/bcap/apps/Permit/api.ts';
 import { notifyWarn } from '@/bcap/notify.ts';
@@ -26,7 +26,6 @@ import ModulePanelHeader from '@/bcap/apps/Permit/components/filing-summary/modu
 import RequirementRow from '@/bcap/apps/Permit/components/filing-summary/modules/RequirementRow.vue';
 import InlineError from '@/bcap/components/InlineError.vue';
 import {
-    cacheProcessStatus,
     isComplete,
     STATUS_ICON,
     type ModuleRow,
@@ -193,73 +192,86 @@ const editLocked = (requirement: RequirementItem): boolean =>
 const isRAndC = (requirement: RequirementItem): boolean =>
     editIsApplicationFor(makeRuleCtx(requirement));
 
-// The step whose fresh status must be checked before prior steps can be
-// edited (R&C). Derived from the rule so ProcessModules stays slug-agnostic.
-const rcRequirement = computed((): RequirementItem | undefined =>
-    flatRequirements.value.find((r) =>
+// Steps whose fresh status must be checked before prior steps can be edited
+// (the certification steps). Derived from rules so ProcessModules stays
+// slug-agnostic.
+const rcRequirements = computed((): RequirementItem[] =>
+    flatRequirements.value.filter((r) =>
         requiresFreshStatusCheck(r.workflowSlug),
     ),
 );
 
-// Reset R&C: toggle its status back to in-progress and clear the certification
-// fields from the section draft so the applicant must re-certify.
+// Reset certifications: toggle status back to in-progress and clear the
+// certification fields from the section draft so the applicant must re-certify.
 const onEditApplication = async (requirement: RequirementItem) => {
     onToggleRequirement(requirement);
-    await clearReferencesCertificationDraft(props.permitId);
+    await clearCertificationDrafts(props.permitId);
 };
 
-// Persist the R&C requirement ID in sessionStorage so WorkflowStepper can
-// enforce the URL gate without needing the full module list on direct access.
+// Persist all certification requirement IDs in sessionStorage so
+// WorkflowStepper can enforce the URL gate without the full module list.
 watch(
-    rcRequirement,
-    (req) => {
-        if (req?.resourceId) {
+    rcRequirements,
+    (reqs) => {
+        const ids = reqs.map((r) => r.resourceId).filter(Boolean);
+        if (ids.length) {
             sessionStorage.setItem(
-                `bcap_rc_req_${props.permitId}`,
-                req.resourceId,
+                `bcap_cert_reqs_${props.permitId}`,
+                JSON.stringify(ids),
             );
         }
     },
     { immediate: true },
 );
 
-// Click guard for the Edit buttons on prior steps. Fetches fresh R&C status
-// before opening the section: if R&C has since been completed, syncs the page
-// and blocks navigation with a warning.
+// Keep a section summary in localStorage so certification workflows can display
+// the current state of all previous sections when the user opens them.
+watch(
+    flatRequirements,
+    (reqs) => {
+        const summary = reqs
+            .filter((r) => r.name && r.processStatus !== null)
+            .map((r) => ({ name: r.name, status: r.processStatus ?? '' }));
+        localStorage.setItem(
+            `bcap_sections_${props.permitId}`,
+            JSON.stringify(summary),
+        );
+    },
+    { immediate: true },
+);
+
+// Click guard for the Edit buttons on prior steps. Fetches fresh certification
+// statuses before opening the section: if any cert has been completed, syncs
+// the page and blocks navigation with a warning.
 const onEditPriorStep = async (requirement: RequirementItem) => {
     const url = `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${props.permitId}`;
 
-    if (!rcRequirement.value?.resourceId) {
+    if (!rcRequirements.value.length) {
         await onEditRequirement(requirement);
         window.open(url, '_blank');
         return;
     }
 
-    let freshStatus: string | null = rcRequirement.value.processStatus;
+    const certIds = rcRequirements.value.map((r) => r.resourceId);
+    let anyCertComplete = rcRequirements.value.some((r) =>
+        isComplete(r.processStatus),
+    );
     try {
-        const details = await fetchRequirementDetails([
-            rcRequirement.value.resourceId,
-        ]);
-        const extracted =
-            details[0]?.aliased_data?.sub_requirement_assessment_n1
-                ?.aliased_data?.process_status?.display_value;
-        if (extracted !== undefined) freshStatus = extracted || null;
+        const details = await fetchRequirementDetails(certIds);
+        anyCertComplete = details.some((d) =>
+            isComplete(
+                d.aliased_data?.sub_requirement_assessment_n1?.aliased_data
+                    ?.process_status?.display_value ?? null,
+            ),
+        );
     } catch {
         // Fail open: if the check fails, use the cached status.
     }
 
-    // Sync the in-memory state if the status has changed.
-    if (freshStatus !== rcRequirement.value.processStatus) {
-        rcRequirement.value.processStatus = freshStatus;
-        if (freshStatus) {
-            cacheProcessStatus(rcRequirement.value.resourceId, freshStatus);
-        }
-    }
-
-    if (isComplete(freshStatus)) {
+    if (anyCertComplete) {
         notifyWarn(
             'Section locked',
-            'References & Certification has been completed. Click "Edit Application" on that row to re-open the application for editing.',
+            'A certification step has been completed. Click "Edit Application" on that row to re-open the application for editing.',
         );
         return;
     }

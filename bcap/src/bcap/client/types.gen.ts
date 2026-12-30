@@ -7609,6 +7609,26 @@ export type WorkflowSession = {
     drafts: Array<DraftRecord>;
 };
 
+export type Contributor2 = {
+    resourceinstanceid?: string | null;
+    aliased_data?: ContributorResourceAliasedData;
+    readonly graph_has_different_publication: boolean;
+    readonly name: string | null;
+    readonly descriptors: {
+        en?: {
+            name?: string;
+            description?: string;
+            map_popup?: string;
+        };
+    } | null;
+    readonly legacyid: string | null;
+    readonly createdtime: string;
+    graph?: string | null;
+    readonly graph_publication: string | null;
+    readonly resource_instance_lifecycle_state: string;
+    readonly principaluser: number | null;
+};
+
 export type ArchaeologicalSiteWritable = {
     resourceinstanceid?: string | null;
     aliased_data?: ArchaeologicalSiteResourceAliasedDataWritable;
@@ -14336,6 +14356,12 @@ export type WorkflowSessionWritable = {
     drafts: Array<DraftRecordWritable>;
 };
 
+export type ContributorWritable2 = {
+    resourceinstanceid?: string | null;
+    aliased_data?: ContributorResourceAliasedDataWritable;
+    graph?: string | null;
+};
+
 export type ApiArchaeologicalSiteListData = {
     body?: never;
     path?: never;
@@ -14620,6 +14646,20 @@ export type ApiContributorsAssignableListResponses = {
 
 export type ApiContributorsAssignableListResponse =
     ApiContributorsAssignableListResponses[keyof ApiContributorsAssignableListResponses];
+
+export type ApiContributorsMeRetrieveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/bcap/api/contributors/me';
+};
+
+export type ApiContributorsMeRetrieveResponses = {
+    200: Contributor2;
+};
+
+export type ApiContributorsMeRetrieveResponse =
+    ApiContributorsMeRetrieveResponses[keyof ApiContributorsMeRetrieveResponses];
 
 export type ApiContributorsUnlinkedListData = {
     body?: never;

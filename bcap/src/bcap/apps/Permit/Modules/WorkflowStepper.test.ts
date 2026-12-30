@@ -249,8 +249,8 @@ describe('WorkflowStepper.vue', () => {
         expect(vm.state.submissionError).toBe('No active draft found.');
     });
 
-    describe('URL gate (R&C lock)', () => {
-        const rcDetail = (status: string) => ({
+    describe('URL gate (certification lock)', () => {
+        const certDetail = (status: string) => ({
             aliased_data: {
                 sub_requirement_assessment_n1: {
                     aliased_data: {
@@ -260,10 +260,15 @@ describe('WorkflowStepper.vue', () => {
             },
         });
 
-        it('redirects to view-only when the R&C requirement is Completed', async () => {
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+        it('redirects to view-only when a certification requirement is Completed', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = { permitId: 'permit-1' };
-            fetchRequirementDetails.mockResolvedValue([rcDetail('Completed')]);
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Completed'),
+            ]);
 
             mountStepper();
             await flushPromises();
@@ -274,10 +279,15 @@ describe('WorkflowStepper.vue', () => {
             });
         });
 
-        it('redirects to view-only when the R&C requirement is Submitted', async () => {
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+        it('redirects to view-only when a certification requirement is Submitted', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = { permitId: 'permit-1' };
-            fetchRequirementDetails.mockResolvedValue([rcDetail('Submitted')]);
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Submitted'),
+            ]);
 
             mountStepper();
             await flushPromises();
@@ -285,10 +295,13 @@ describe('WorkflowStepper.vue', () => {
             expect(routerReplace).toHaveBeenCalled();
         });
 
-        it('does not redirect when the R&C requirement is not complete', async () => {
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+        it('does not redirect when no certification requirement is complete', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = { permitId: 'permit-1' };
-            fetchRequirementDetails.mockResolvedValue([rcDetail('Required')]);
+            fetchRequirementDetails.mockResolvedValue([certDetail('Required')]);
 
             mountStepper();
             await flushPromises();
@@ -297,7 +310,10 @@ describe('WorkflowStepper.vue', () => {
         });
 
         it('does not redirect when ?view is already present', async () => {
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = { permitId: 'permit-1', view: '1' };
 
             mountStepper();
@@ -307,14 +323,19 @@ describe('WorkflowStepper.vue', () => {
             expect(routerReplace).not.toHaveBeenCalled();
         });
 
-        it('does not redirect when this workflow IS the R&C requirement', async () => {
-            // The R&C workflow itself must not lock itself out.
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+        it('does not redirect when this workflow IS the only cert requirement', async () => {
+            // A cert workflow must not lock itself out.
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = {
                 permitId: 'permit-1',
                 requirementId: 'rc-req-1',
             };
-            fetchRequirementDetails.mockResolvedValue([rcDetail('Completed')]);
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Completed'),
+            ]);
 
             mountStepper();
             await flushPromises();
@@ -323,8 +344,34 @@ describe('WorkflowStepper.vue', () => {
             expect(routerReplace).not.toHaveBeenCalled();
         });
 
+        it('redirects when the OTHER cert is complete but this one is not', async () => {
+            // Two cert IDs: this workflow is cert-a, the other is cert-b.
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['cert-a', 'cert-b']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'cert-a',
+            };
+            // cert-b is Completed; cert-a (this one) is not checked.
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Completed'),
+            ]);
+
+            mountStepper();
+            await flushPromises();
+
+            // Only cert-b should be checked (cert-a is filtered out).
+            expect(fetchRequirementDetails).toHaveBeenCalledWith(['cert-b']);
+            expect(routerReplace).toHaveBeenCalled();
+        });
+
         it('does not redirect (fail open) when the server check throws', async () => {
-            sessionStorage.setItem('bcap_rc_req_permit-1', 'rc-req-1');
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
             routeQuery.value = { permitId: 'permit-1' };
             fetchRequirementDetails.mockRejectedValue(new Error('403'));
 
@@ -334,7 +381,7 @@ describe('WorkflowStepper.vue', () => {
             expect(routerReplace).not.toHaveBeenCalled();
         });
 
-        it('does not check when no R&C key exists in sessionStorage', async () => {
+        it('does not check when no cert key exists in sessionStorage', async () => {
             routeQuery.value = { permitId: 'permit-1' };
 
             mountStepper();
