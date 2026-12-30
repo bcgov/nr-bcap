@@ -885,6 +885,25 @@
                     "widget_id": "10000000-0000-0000-0000-000000000006"
                 },
                 {
+                    "card_id": "c60c3dc2-40ae-402f-84e0-d48b3292a009",
+                    "config": {
+                        "defaultResourceInstance": [],
+                        "i18n_properties": ["placeholder"],
+                        "placeholder": {
+                            "en": ""
+                        }
+                    },
+                    "id": "256a17c1-8b8c-4c40-96be-e2b82958462c",
+                    "label": {
+                        "en": "Proponent"
+                    },
+                    "node_id": "38b82359-b211-4f8b-8709-c3d1beea7eb2",
+                    "sortorder": 2,
+                    "source_identifier_id": null,
+                    "visible": true,
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
+                },
+                {
                     "card_id": "4c6e9e1b-e6df-4e5b-a395-5e067c59c22e",
                     "config": {
                         "defaultValue": {
@@ -7420,7 +7439,7 @@
                     "nodeid": "6182f224-d955-4ad4-be21-c6d3c5506caf",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 1,
+                    "sortorder": 2,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -7499,7 +7518,7 @@
                     "nodeid": "63c35798-88fb-4840-9e58-7c1b72f26455",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P2_has_type",
-                    "sortorder": 0,
+                    "sortorder": 1,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -10679,9 +10698,9 @@
             "publication": {
                 "graph_id": "690c69c7-ccdd-444c-be88-286d72c0fc7b",
                 "most_recent_edit_id": null,
-                "notes": "Add context to other machine methods name",
-                "publicationid": "756a6019-c280-4a33-ba41-2b769f0e1b78",
-                "published_time": "2026-12-23T08:59:57.935"
+                "notes": "Fixed widget sortorders",
+                "publicationid": "0658ba86-d7a2-418c-b55e-02b15420e423",
+                "published_time": "2026-12-30T08:51:21.561"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],
@@ -10780,11 +10799,5 @@
             "user_permissions": {},
             "version": null
         }
-    ],
-    "metadata": {
-        "db": "PostgreSQL 16.3 (Debian 16.3-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit",
-        "git hash": "6b53222f86 2026-11-12 20:52:44 -0700",
-        "os": "Linux",
-        "os version": "7.0.14-linuxkit"
-    }
+    ]
 }
