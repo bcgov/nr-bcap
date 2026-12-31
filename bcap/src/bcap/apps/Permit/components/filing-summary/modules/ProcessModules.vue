@@ -36,6 +36,7 @@ import {
     completeDisabledFor,
     editLockedFor,
     editIsApplicationFor,
+    actionsHiddenFor,
     requiresFreshStatusCheck,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/rules/index.ts';
 import type {
@@ -191,6 +192,9 @@ const editLocked = (requirement: RequirementItem): boolean =>
 
 const isRAndC = (requirement: RequirementItem): boolean =>
     editIsApplicationFor(makeRuleCtx(requirement));
+
+const isActionsHidden = (requirement: RequirementItem): boolean =>
+    actionsHiddenFor(makeRuleCtx(requirement));
 
 // Steps whose fresh status must be checked before prior steps can be edited
 // (the certification steps). Derived from rules so ProcessModules stays
@@ -441,6 +445,9 @@ const archesResourceId = (row: ModuleRow, index: number): string =>
                                         :edit-locked="editLocked(requirement)"
                                         :edit-is-application="
                                             isRAndC(requirement)
+                                        "
+                                        :actions-hidden="
+                                            isActionsHidden(requirement)
                                         "
                                         :status-override="
                                             requirementStatusOverride(

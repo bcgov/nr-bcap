@@ -35,6 +35,8 @@ const props = defineProps<{
     editLocked?: boolean;
     /** Show "Edit Application" action button (R&C row) instead of the Edit link. */
     editIsApplication?: boolean;
+    /** Hide all action buttons — View Section, Start Section, Edit, etc. */
+    actionsHidden?: boolean;
     /** Display-side override driven by selected permit types. */
     statusOverride?: StatusOverride | null;
 }>();
@@ -297,9 +299,10 @@ const moreItems = computed(() => [
             </span>
             <span
                 v-if="
-                    showWorkflowLinks ||
-                    showViewSubmission ||
-                    showEnterSubmission
+                    !actionsHidden &&
+                    (showWorkflowLinks ||
+                        showViewSubmission ||
+                        showEnterSubmission)
                 "
                 class="req-submission-slot"
             >
@@ -417,7 +420,7 @@ const moreItems = computed(() => [
                         {{ requirement.hostResourceId ? 'Edit' : 'Create' }}
                     </a>
                     <Button
-                        v-else
+                        v-else-if="!actionsHidden"
                         type="button"
                         class="req-action req-primary req-satisfy"
                         :disabled="toggling === requirement.resourceId"
@@ -445,7 +448,13 @@ const moreItems = computed(() => [
             </span>
         </span>
         <span class="req-more">
-            <template v-if="isStaff && requirement.resourceId">
+            <template
+                v-if="
+                    isStaff &&
+                    requirement.resourceId &&
+                    requirement.processStatus === ProcessStatus.Submitted
+                "
+            >
                 <Button
                     type="button"
                     class="req-more-toggle"

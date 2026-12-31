@@ -19,6 +19,9 @@ export interface RequirementRule {
     editLocked?: (ctx: RuleContext) => boolean;
     /** True when the row should show "Edit Application" instead of "Edit". */
     editIsApplication?: (ctx: RuleContext) => boolean;
+    /** True when ALL action buttons (View Section, Start Section, Edit, etc.)
+     *  should be hidden — used to suppress workflow links after submission. */
+    actionsHidden?: (ctx: RuleContext) => boolean;
     /**
      * When true, fresh status is fetched from the server before allowing prior
      * steps to be edited, to guard against this step having been completed since

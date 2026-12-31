@@ -36,6 +36,10 @@ export function editIsApplicationFor(ctx: RuleContext): boolean {
     return getRule(ctx.self.workflowSlug).editIsApplication?.(ctx) ?? false;
 }
 
+export function actionsHiddenFor(ctx: RuleContext): boolean {
+    return getRule(ctx.self.workflowSlug).actionsHidden?.(ctx) ?? false;
+}
+
 /** True when fresh status should be fetched from the server before allowing
  *  prior steps to be edited (see RequirementRule.prefetchStatusBeforeEdit). */
 export function requiresFreshStatusCheck(workflowSlug: string): boolean {
