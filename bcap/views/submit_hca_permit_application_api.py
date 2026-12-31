@@ -13,6 +13,7 @@ from rest_framework.views import APIView
 
 from arches.app.models.models import ResourceInstance
 from arches.app.models.resource import Resource
+from arches_controlled_lists.models import ListItem
 from arches_querysets.models import ResourceTileTree
 
 from bcap.builders.process_requirement_builder import ProcessRequirementBuilder
@@ -22,6 +23,59 @@ from bcap.services.workflow_draft_service import WorkflowDraftService
 from bcap.util.bcap_aliases import GraphSlugs
 from bcap.views.generated.hca_permit_application import HcaPermitApplicationSerializer
 from bcap.views.process_requirement_api import _require_permit_or_service_request
+
+
+def _hydrate_reference_item(item):
+    """Hydrate a single reference dict from display format to write format.
+
+    Display format (stored in drafts):
+        {"uri": "https://localhost/bcap/<uuid>", "labels": [{"value": "...", "language_id": "en"}]}
+
+    Write format (required by ReferenceDataType.to_python):
+        {"uri": "...", "list_id": "<uuid>", "labels": [{"id": "...", "value": "...",
+         "language_id": "...", "valuetype_id": "...", "list_item_id": "..."}]}
+
+    @TODO UPSTREAM ISSUE: ReferenceSelectWidgetEditor.onUpdateModelValue() sets list_id from
+    a ListItemValue.id (a label UUID) rather than the List.id, and in some cases labels
+    are stored with only {value, language_id} (representation format) rather than the
+    full write-format fields. The fix belongs in arches-controlled-lists
+    (ReferenceSelectWidgetEditor.vue). Until then, hydrate from the DB at submission.
+    """
+    uri = item.get("uri", "")
+    if not uri:
+        return item
+    list_item_id_str = uri.rsplit("/", 1)[-1]
+    try:
+        list_item = ListItem.objects.prefetch_related("list_item_values").get(
+            pk=list_item_id_str
+        )
+    except ListItem.DoesNotExist:
+        return item
+    return {
+        "uri": uri,
+        "list_id": str(list_item.list_id),
+        "labels": [
+            {
+                "id": str(liv.id),
+                "value": liv.value,
+                "language_id": liv.language_id,
+                "valuetype_id": liv.valuetype_id,
+                "list_item_id": str(liv.list_item_id),
+            }
+            for liv in list_item.list_item_values.all()
+        ],
+    }
+
+
+def _hydrate_references(obj):
+    """Recursively walk a merged draft blob and hydrate any reference values."""
+    if isinstance(obj, list):
+        if obj and isinstance(obj[0], dict) and "uri" in obj[0]:
+            return [_hydrate_reference_item(item) for item in obj]
+        return [_hydrate_references(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _hydrate_references(v) for k, v in obj.items()}
+    return obj
 
 
 class _SubmitBodySerializer(Serializer):
@@ -63,6 +117,8 @@ class SubmitHcaPermitApplicationView(APIView):
         merged = {}
         for d in drafts:
             merged.update(WorkflowDraftService.blob(d))
+
+        merged = _hydrate_references(merged)
 
         serializer = HcaPermitApplicationSerializer(
             data={"aliased_data": merged}, request=request
