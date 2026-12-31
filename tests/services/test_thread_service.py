@@ -9,7 +9,12 @@ from bcap.services.message.thread_service import ThreadService
 from bcap.util.aliases.bcap_message import BcapMessageAliases as A
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import RequirementRow, build_permit, make_requirement
+from tests.permit_fixtures import (
+    RequirementRow,
+    build_permit,
+    build_service_request,
+    make_requirement,
+)
 from tests.services.contributor_fixtures import (
     ACTIVE,
     make_contributor,
@@ -47,8 +52,10 @@ class BcapMessageVisibilityTests(TestCase):
         cls.applicant_contrib = applicant_contrib
         cls.branch_id = ContributorService().archaeology_branch_id()
 
-        cls.permit = build_permit(builder, "Threaded App", organization=cls.acme)
-        cls.other_permit = builder.make_resource("permit_application")
+        cls.permit = build_service_request(
+            builder, "Threaded App", organization=cls.acme
+        )
+        cls.other_permit = builder.make_resource("bcap_service_request")
         cls.permit_id = str(cls.permit.pk)
 
         # A public thread the applicant started, with a staff reply.
@@ -497,8 +504,12 @@ class BcapMessageUnresolvedCountTests(TestCase):
             builder, "otherstaff", "Oli", "Other", internal=True
         )
         branch = ContributorService().archaeology_branch_id()
-        cls.permit = build_permit(builder, "Counted App", organization=cls.acme)
-        cls.other_permit = build_permit(builder, "Other App", organization=cls.acme)
+        cls.permit = build_service_request(
+            builder, "Counted App", organization=cls.acme
+        )
+        cls.other_permit = build_service_request(
+            builder, "Other App", organization=cls.acme
+        )
 
         def post(user, author, recipient, subject, **kwargs):
             message = make_message(
@@ -543,7 +554,7 @@ class BcapMessageUnresolvedCountTests(TestCase):
         # The applicant asked, no answer yet.
         cls.question = post(cls.applicant, applicant_contrib, staff_contrib, "question")
         # Another staff member follows up on Sam's question, on its own permit.
-        cls.followed_up_permit = build_permit(
+        cls.followed_up_permit = build_service_request(
             builder, "Followed Up App", organization=cls.acme
         )
         followed_up = from_staff("followed up", context=cls.followed_up_permit)
@@ -666,7 +677,7 @@ class BcapMessageArchiveTests(TestCase):
         cls.applicant, applicant_contrib = make_party(
             builder, "archapp", "Amy", "App", associated_organization=acme
         )
-        cls.permit = build_permit(builder, "Archived App", organization=acme)
+        cls.permit = build_service_request(builder, "Archived App", organization=acme)
         cls.permit_id = str(cls.permit.pk)
 
         cls.root = make_message(

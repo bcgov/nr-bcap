@@ -4,14 +4,12 @@ import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 
 import type { AliasedNodeData } from '@/arches_vue_components/types.ts';
 import type {
-    AlterationResourceAliasedDataWritable,
     ApiDashboardInternalRetrieveData,
     DraftRecord,
-    InspectionResourceAliasedDataWritable,
-    InvestigationResourceAliasedDataWritable,
     PermitApplicationResourceAliasedDataWritable,
     ReferenceAliasedNodeDataWritable,
     DocumentSubmissionResourceAliasedDataWritable,
+    HcaPermitApplicationResourceAliasedDataWritable,
 } from '@/bcap/client/types.gen.ts';
 
 export type DraftNode = AliasedNodeData & {
@@ -45,12 +43,13 @@ export type WorkflowDraft =
           GraphSlug.PermitApplication,
           PermitApplicationResourceAliasedDataWritable
       >
-    | Draft<GraphSlug.Investigation, InvestigationResourceAliasedDataWritable>
-    | Draft<GraphSlug.Inspection, InspectionResourceAliasedDataWritable>
-    | Draft<GraphSlug.Alteration, AlterationResourceAliasedDataWritable>
     | Draft<
           GraphSlug.DocumentSubmission,
           DocumentSubmissionResourceAliasedDataWritable
+      >
+    | Draft<
+          GraphSlug.HcaPermitApplication,
+          HcaPermitApplicationResourceAliasedDataWritable
       >;
 
 export type DraftOf<S extends WorkflowDraft['graph_slug']> = Extract<

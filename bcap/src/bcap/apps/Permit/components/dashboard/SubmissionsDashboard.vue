@@ -222,11 +222,12 @@ const emptyProjectsNote = computed(() =>
 const labelled = (label: string, value?: string) =>
     value ? `${label}: ${value}` : '';
 
-const openResourceReport = (resourceId: string) => {
-    router.push({
+const openResourceReport = (resourceId: string, windowName?: string) => {
+    const url = router.resolve({
         name: routeNames.permitDetails,
         params: { id: resourceId },
-    });
+    }).href;
+    window.open(url, windowName ?? resourceId);
 };
 </script>
 
@@ -280,12 +281,12 @@ const openResourceReport = (resourceId: string) => {
                     style="width: 50px; height: 50px"
                     stroke-width="4"
                 />
-                <p>Loading submissions...</p>
+                <p>Loading requests...</p>
             </div>
 
             <InlineError
                 v-else-if="loadError"
-                title="Your submissions could not be loaded."
+                title="Your requests could not be loaded."
                 :detail="loadError"
             />
 
@@ -315,6 +316,10 @@ const openResourceReport = (resourceId: string) => {
                                 :body-subtitle2="project.industrial_sector"
                                 :body="[
                                     labelled('Type', project.submission_type),
+                                    labelled(
+                                        'Description',
+                                        project.project_description,
+                                    ),
                                     labelled('Permit', project.permit_number),
                                     buildModuleSummary(project.module_progress),
                                     labelled(
@@ -329,7 +334,12 @@ const openResourceReport = (resourceId: string) => {
                                     project.unresolved_messages || 0
                                 "
                                 :search-query="ui.searchQuery"
-                                @click="openResourceReport(project.id)"
+                                @click="
+                                    openResourceReport(
+                                        project.id,
+                                        project.application_number,
+                                    )
+                                "
                             />
                         </div>
                     </Fluid>

@@ -23,7 +23,6 @@ import {
 import type {
     BcapServiceRequestResourceAliasedData,
     PermitApplicationResourceAliasedData,
-    StringAliasedNodeData,
 } from '@/bcap/client/types.gen.ts';
 import {
     fetchServiceRequestDetails,
@@ -59,26 +58,17 @@ const isStaff = computed(
     () => Boolean(route.meta.requiresInternal) && userStore.isInternal,
 );
 
-type PermitDraft =
-    DraftOf<GraphSlug.Investigation> | DraftOf<GraphSlug.DocumentSubmission>;
+type DocumentSubmissionDraft = DraftOf<GraphSlug.DocumentSubmission>;
+type HcaPermitApplicationDraft = DraftOf<GraphSlug.HcaPermitApplication>;
 
 // A draft resumes into its own module's workflow, chosen by its graph slug.
-const draftRouteName = (draft: PermitDraft): string =>
+const draftRouteName = (draft: DocumentSubmissionDraft): string =>
     permitModuleCatalogue.find((mod) => mod.id === draft.graph_slug)
-        ?.routeName || routeNames.investigationModule;
+        ?.routeName || routeNames.documentSubmission;
 
-const draftTitle = (draft: PermitDraft) => {
+const draftTitle = (draft: DocumentSubmissionDraft) => {
     if (draft.graph_slug === GraphSlug.DocumentSubmission) {
         return 'Document Submission Draft';
-    }
-
-    if (draft.graph_slug === GraphSlug.Investigation) {
-        const ident = draft.data?.investigation_identification?.aliased_data
-            ?.investigation_identification as StringAliasedNodeData | undefined;
-
-        const name = ident?.node_value?.en?.value || ident?.display_value;
-
-        return name ? `Investigation - ${name}` : 'Untitled Investigation';
     }
 
     return 'Untitled Draft';
@@ -111,9 +101,8 @@ const state = reactive({
     fetchedModuleData: {} as Record<string, ModuleResponse>,
     rawPermitData: null as PermitApplicationResourceAliasedData | null,
     rawSrData: null as BcapServiceRequestResourceAliasedData | null,
-    permitDrafts: [] as PermitDraft[],
-    // Completed/existing investigations have no endpoint yet; wired in later.
-    completedInvestigations: [] as DraftOf<GraphSlug.Investigation>[],
+    documentSubmissionDrafts: [] as DocumentSubmissionDraft[],
+    permitTypes: [] as string[],
 });
 
 const bandHeader = computed(() => headerStore.state.header);
@@ -215,12 +204,9 @@ const loadPermitDetails = async () => {
             permitId.value,
             srData,
         );
+        document.title = state.permitData.applicationNumber;
         state.fetchedModuleData = {
             [GraphSlug.BcapServiceRequest]: { status: 'completed' },
-            // TODO fix in a bit
-            inspection: { status: 'unstarted' },
-            investigation: { status: 'unstarted' },
-            alteration: { status: 'unstarted' },
         };
 
         // Fetch WFS Crown Tenure intersects in the background; failures are
@@ -263,7 +249,7 @@ const {
     state: deleteState,
     open: confirmDelete,
     confirm: performDelete,
-} = useConfirmAction<PermitDraft>(async (draft) => {
+} = useConfirmAction<DocumentSubmissionDraft>(async (draft) => {
     await deleteDraft(draft.graph_slug, draft.id);
     await loadDraftsForPermitApp();
 });
@@ -282,12 +268,26 @@ const loadDraftsForPermitApp = async () => {
         return;
     }
 
-    const isInv = isDraftOf(GraphSlug.Investigation);
     const isDoc = isDraftOf(GraphSlug.DocumentSubmission);
+    const isHcaPA = isDraftOf(GraphSlug.HcaPermitApplication);
 
-    state.permitDrafts = drafts.filter(
-        (d): d is PermitDraft => isInv(d) || isDoc(d),
+    state.documentSubmissionDrafts = drafts.filter(
+        (d): d is DocumentSubmissionDraft => isDoc(d),
     );
+
+    const hcaDraft = drafts.find(
+        (d): d is HcaPermitApplicationDraft =>
+            isHcaPA(d) && d.section === 'application_contacts',
+    );
+    state.permitTypes = (
+        hcaDraft?.data?.application_overview?.aliased_data?.permit_type
+            ?.node_value ?? []
+    )
+        .map(
+            (item) =>
+                item.labels?.find((l) => l.language_id === 'en')?.value ?? '',
+        )
+        .filter(Boolean);
 };
 
 onMounted(() => {
@@ -435,7 +435,7 @@ watch(activeModuleId, (id) => {
                         class="investigation-lists"
                     >
                         <section
-                            v-if="state.permitDrafts.length > 0"
+                            v-if="state.documentSubmissionDrafts.length > 0"
                             class="draft-modules"
                         >
                             <h2 class="list-heading">Draft modules</h2>
@@ -445,7 +445,7 @@ watch(activeModuleId, (id) => {
                                 class="draft-accordion"
                             >
                                 <AccordionPanel
-                                    v-for="draft in state.permitDrafts"
+                                    v-for="draft in state.documentSubmissionDrafts"
                                     :key="draft.id"
                                     :value="draft.id"
                                     class="draft-panel"
@@ -514,6 +514,7 @@ watch(activeModuleId, (id) => {
                             :is-staff="isStaff"
                             :summary-fields="basicInfoFields"
                             :application-id="state.permitData.applicationNumber"
+                            :permit-types="state.permitTypes"
                             @changed="loadPermitDetails"
                         />
                     </div>

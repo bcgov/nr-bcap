@@ -21,9 +21,16 @@ import type { ArchesDraftData } from '@/bcap/types.ts';
 import type {
     BcapServiceRequest,
     DraftPayloadWritable,
+    HcaPermitApplication,
     PermitApplication,
 } from '@/bcap/client/types.gen.ts';
-import { submitModule, fetchDraft } from '@/bcap/apps/Permit/api.ts';
+import {
+    submitModule,
+    fetchDraft,
+    fetchRequirementDetails,
+    setRequirementStatus,
+} from '@/bcap/apps/Permit/api.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 import { routeNames } from '@/bcap/apps/Permit/routes.ts';
 import { GraphSlug } from '@/bcap/apps/Permit/graphSlug.ts';
 import { UserFacingError } from '@/bcap/api.ts';
@@ -50,7 +57,9 @@ const props = withDefaults(
         // How to persist on the final step. Defaults to the module-filing flow
         // (submitModule against the parent permit). The base permit application
         // has no parent, so it passes its own that calls submitApplication.
-        submit?: () => Promise<PermitApplication | BcapServiceRequest | null>;
+        submit?: () => Promise<
+            PermitApplication | BcapServiceRequest | HcaPermitApplication | null
+        >;
         // The Review/Submitted step body. Defaults to the generic summary of
         // every filled node; the base permit passes a curated version.
         reviewComponent?: Component;
@@ -65,7 +74,7 @@ const props = withDefaults(
         beforeRender?: () => Promise<void>;
     }>(),
     {
-        submitLabel: 'Create Filing',
+        submitLabel: 'Create Request',
         reviewComponent: Step99_Review,
         submit: undefined,
         viewOnly: false,
@@ -106,7 +115,7 @@ const state = reactive({
     confirmingExit: false,
     isDataLoaded: false,
     finalizedResourceData: null as
-        PermitApplication | BcapServiceRequest | null,
+        PermitApplication | BcapServiceRequest | HcaPermitApplication | null,
     // Shown under the header, beside the button that failed, until the next try.
     submissionError: '',
     loadError: '',
@@ -272,11 +281,71 @@ const currentStepName = computed(
 
 watch(currentStepName, (name) => name && draft.setCurrentStep(name));
 
+// Mark the linked requirement as In Progress the first time the user saves
+// data. Fires once per session (savedOnce resets on initDraft/loadDraft).
+// Skipped in view-only mode and when no requirementId is present.
+watch(
+    () => draft.savedOnce,
+    async (fired) => {
+        if (!fired) return;
+        const requirementId = route.query.requirementId as string | undefined;
+        if (!requirementId || props.viewOnly || route.query.view) return;
+        try {
+            await setRequirementStatus(requirementId, ProcessStatus.InProgress);
+        } catch {
+            // Non-fatal: status update failure should not block the workflow.
+        }
+    },
+);
+
 const stepNumberOf = (name: string) =>
     Math.max(1, resumableStepNames.value.indexOf(name) + 1);
 
 onMounted(async () => {
     try {
+        // URL gate: if this workflow is a certification step and it has already
+        // been completed, redirect to view-only so a stale bookmark or direct
+        // URL cannot trigger a re-submission.
+        // ProcessModules stores the cert requirement IDs in sessionStorage; if
+        // this workflow's requirementId is among them, fetch its own status and
+        // lock it when complete. Other certs being complete does not lock this
+        // one — both certs must be independently fillable.
+        let wasRedirectedToView = false;
+        if (!route.query.view) {
+            const permitId =
+                (route.query.permitId as string | undefined) ??
+                (route.query.permit as string | undefined);
+            const thisReqId = route.query.requirementId as string | undefined;
+            const rawIds = permitId
+                ? sessionStorage.getItem(`bcap_cert_reqs_${permitId}`)
+                : null;
+            const certReqIds: string[] = rawIds ? JSON.parse(rawIds) : [];
+            // Only apply the gate when this workflow is itself a cert step.
+            if (thisReqId && certReqIds.includes(thisReqId)) {
+                try {
+                    const details = await fetchRequirementDetails([thisReqId]);
+                    const isComplete = details.some((d) => {
+                        const status =
+                            d.aliased_data?.sub_requirement_assessment_n1
+                                ?.aliased_data?.process_status?.display_value ??
+                            '';
+                        return (
+                            status === ProcessStatus.Completed ||
+                            status === ProcessStatus.Submitted
+                        );
+                    });
+                    if (isComplete) {
+                        await router.replace({
+                            query: { ...route.query, view: '1' },
+                        });
+                        wasRedirectedToView = true;
+                    }
+                } catch {
+                    // Fail open: if the server check fails, allow edit access.
+                }
+            }
+        }
+
         // Only load an existing draft. A new one isn't created until the first
         // edit (store.ensureDraftId), so an abandoned form leaves no empty draft.
         const targetDraftId = route.query.draftId;
@@ -302,10 +371,11 @@ onMounted(async () => {
         }
         // View-only mode opens directly on the review step so the user can
         // read their submitted answers without being able to re-submit.
-        if (props.viewOnly) {
+        if (props.viewOnly || wasRedirectedToView) {
             resumeStep.value = reviewStepNumber.value;
             lastStep = reviewStepNumber.value;
         }
+        document.title = props.title;
         state.isDataLoaded = true;
     } catch (error) {
         state.loadError = inlineMessage(error);
@@ -344,7 +414,7 @@ onMounted(async () => {
                 class="back-to-permit"
             >
                 <i class="fa-solid fa-chevron-left"></i>
-                Back to Filing Summary
+                Back to Summary
             </RouterLink>
             <component :is="reviewComponent" />
         </div>
@@ -378,7 +448,7 @@ onMounted(async () => {
                         class="back-to-permit"
                     >
                         <i class="fa-solid fa-chevron-left"></i>
-                        Back to Filing Summary
+                        Back to Summary
                     </RouterLink>
                     <header class="bc-step-header">
                         <div>
@@ -412,7 +482,7 @@ onMounted(async () => {
                             <StepperNavigation
                                 :step-number="currentStep"
                                 :is-valid="currentStepIsValid"
-                                :show-previous="false"
+                                :show-previous="showPrevious"
                                 :show-next="showNextButton"
                                 :next-label="nextLabel"
                                 @next-click="activateNextStep"
@@ -491,7 +561,7 @@ onMounted(async () => {
                                 class="back-to-permit mt-4"
                             >
                                 <i class="fa-solid fa-chevron-left"></i>
-                                Back to Filing Summary
+                                Back to Summary
                             </RouterLink>
                         </StepPanel>
                         <div class="bc-step-actions">

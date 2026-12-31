@@ -9,7 +9,7 @@ from arches.app.models.models import ResourceInstance
 from arches_querysets.models import ResourceTileTree
 
 from bcap.permissions.groups import is_internal_user
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.services.process_requirement.process_requirement_service import (
     ProcessRequirementService,
 )
@@ -139,7 +139,7 @@ class BcapServiceRequestService:
     def submit(self, instance, data, user, save):
         """Attach the requirement working copies on the first update that sets
         the submission date. Edit access to the filing gates the whole update."""
-        PermitAccess.require_change(user, str(instance.pk))
+        ApplicantAccess.require_change(user, str(instance.pk))
         if not self._first_submission(instance, data):
             return save()
         return self._attach_requirements_and_save(

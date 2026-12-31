@@ -3,11 +3,12 @@ import { ref } from 'vue';
 import type { Ref } from 'vue';
 import { shallowMount, config } from '@vue/test-utils';
 
-import Step1 from './Step1_SiteRecording.vue';
-import Step2 from './Step2_Excavation.vue';
-import Step3 from './Step3_CmtRockArt.vue';
-import Step4 from './Step4_WetSitesHistoricalSites.vue';
-import Step5 from './Step5_SiteFlagging.vue';
+import Step1 from './Step1_About.vue';
+import Step2 from './Step2_SiteRecording.vue';
+import Step3 from './Step3_Excavation.vue';
+import Step4 from './Step4_CmtRockArt.vue';
+import Step5 from './Step5_WetSitesHistoricalSites.vue';
+import Step6 from './Step6_SiteFlagging.vue';
 
 config.global.renderStubDefaultSlot = true;
 
@@ -57,7 +58,7 @@ const widgetAliases = (wrapper: ReturnType<typeof shallowMount>): string[] =>
         .findAllComponents({ name: 'GenericWidget' })
         .map((w) => w.props('nodeAlias') as string);
 
-const steps = { Step1, Step2, Step3, Step4, Step5 };
+const steps = { Step1, Step2, Step3, Step4, Step5, Step6 };
 
 describe('SiteRecording steps', () => {
     beforeEach(() => {
@@ -77,7 +78,7 @@ describe('SiteRecording steps', () => {
         });
     }
 
-    describe('Step1 SiteRecording conditionals', () => {
+    describe('Step2 SiteRecording conditionals', () => {
         it('shows site_recording_alternate_approach when does_site_recording_align is false', () => {
             draftStepContainer.typedDraftData.value = {
                 site_recording: {
@@ -86,7 +87,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step1, globalMountOptions);
+            const wrapper = shallowMount(Step2, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'site_recording_alternate_approach',
             );
@@ -100,15 +101,22 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step1, globalMountOptions);
+            const wrapper = shallowMount(Step2, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'site_recording_alternate_approach',
             );
         });
     });
 
-    describe('Step2 Excavation conditionals', () => {
-        it('shows excavation alternate fields when does_excavation_align is false', () => {
+    describe('Step3 Excavation conditionals', () => {
+        it('always renders excavation_alternate_approach_rationale', () => {
+            const wrapper = shallowMount(Step3, globalMountOptions);
+            expect(widgetAliases(wrapper)).toContain(
+                'excavation_alternate_approach_rationale',
+            );
+        });
+
+        it('shows excavation_alternate_approach when does_excavation_align is false', () => {
             draftStepContainer.typedDraftData.value = {
                 site_recording: {
                     aliased_data: {
@@ -116,15 +124,13 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
-            const aliases = widgetAliases(wrapper);
-            expect(aliases).toContain('excavation_alternate_approach');
-            expect(aliases).toContain(
-                'excavation_alternate_approach_rationale',
+            const wrapper = shallowMount(Step3, globalMountOptions);
+            expect(widgetAliases(wrapper)).toContain(
+                'excavation_alternate_approach',
             );
         });
 
-        it('hides excavation alternate fields when does_excavation_align is true', () => {
+        it('hides excavation_alternate_approach when does_excavation_align is true', () => {
             draftStepContainer.typedDraftData.value = {
                 site_recording: {
                     aliased_data: {
@@ -132,16 +138,14 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
-            const aliases = widgetAliases(wrapper);
-            expect(aliases).not.toContain('excavation_alternate_approach');
-            expect(aliases).not.toContain(
-                'excavation_alternate_approach_rationale',
+            const wrapper = shallowMount(Step3, globalMountOptions);
+            expect(widgetAliases(wrapper)).not.toContain(
+                'excavation_alternate_approach',
             );
         });
     });
 
-    describe('Step3 CmtRockArt conditionals', () => {
+    describe('Step4 CmtRockArt conditionals', () => {
         it('shows cmt_non_alignment when has_cmt_survey is false', () => {
             draftStepContainer.typedDraftData.value = {
                 site_recording: {
@@ -150,7 +154,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain('cmt_non_alignment');
         });
 
@@ -162,7 +166,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain('cmt_non_alignment');
         });
 
@@ -174,7 +178,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'rock_art_alternate_approach',
             );
@@ -188,14 +192,14 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step3, globalMountOptions);
+            const wrapper = shallowMount(Step4, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'rock_art_alternate_approach',
             );
         });
     });
 
-    describe('Step4 WetSitesHistoricalSites conditionals', () => {
+    describe('Step5 WetSitesHistoricalSites conditionals', () => {
         it('shows wet_sites_alternate_approach when does_wet_site_approach_align is false', () => {
             draftStepContainer.typedDraftData.value = {
                 site_recording: {
@@ -204,7 +208,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step4, globalMountOptions);
+            const wrapper = shallowMount(Step5, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'wet_sites_alternate_approach',
             );
@@ -218,7 +222,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step4, globalMountOptions);
+            const wrapper = shallowMount(Step5, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'wet_sites_alternate_approach',
             );
@@ -232,7 +236,7 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step4, globalMountOptions);
+            const wrapper = shallowMount(Step5, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'historical_site_approach',
             );
@@ -246,38 +250,17 @@ describe('SiteRecording steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step4, globalMountOptions);
+            const wrapper = shallowMount(Step5, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'historical_site_approach',
             );
         });
     });
 
-    describe('Step5 SiteFlagging conditionals', () => {
-        it('shows site_flagging_approach when has_site_flagging is true', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        has_site_flagging: { node_value: true },
-                    },
-                },
-            };
-            const wrapper = shallowMount(Step5, globalMountOptions);
+    describe('Step6 SiteFlagging fields', () => {
+        it('always renders site_flagging_approach', () => {
+            const wrapper = shallowMount(Step6, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain('site_flagging_approach');
-        });
-
-        it('hides site_flagging_approach when has_site_flagging is false', () => {
-            draftStepContainer.typedDraftData.value = {
-                site_recording: {
-                    aliased_data: {
-                        has_site_flagging: { node_value: false },
-                    },
-                },
-            };
-            const wrapper = shallowMount(Step5, globalMountOptions);
-            expect(widgetAliases(wrapper)).not.toContain(
-                'site_flagging_approach',
-            );
         });
     });
 });

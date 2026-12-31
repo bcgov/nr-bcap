@@ -98,15 +98,15 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
 
     @classmethod
     def _build_permit_with_investigation(cls):
-        """A permit with an investigation module attached, the way the
+        """A permit with a document_submission module attached, the way the
         module-host submission does. Never submitted, so it doubles as the
         draft for tests that just need an unsubmitted permit to read."""
         pk = cls._create_permit(cls._logged_in_client())
-        host = ProcessRequirementBuilder().make_resource(GraphSlugs.INVESTIGATION)
+        host = ProcessRequirementBuilder().make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
         service = ProcessRequirementService(
             request_as(get_user_model().objects.get(username="admin"))
         )
-        return pk, host, service.attach_requirements(pk, "investigation", host)
+        return pk, host, service.attach_requirements(pk, "document_submission", host)
 
     @classmethod
     def _logged_in_client(cls):
@@ -555,14 +555,16 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
         )
         self.assertEqual(
             self.client.get(
-                reverse("seed_process_requirements", args=[unknown, "investigation"])
+                reverse(
+                    "seed_process_requirements", args=[unknown, "document_submission"]
+                )
             ).status_code,
             404,
         )
 
-    def test_attached_investigation_module_and_its_host(self):
-        """The attach puts an Investigation module on the permit, and both the
-        service and the endpoint surface its host resource."""
+    def test_attached_document_submission_module_and_its_host(self):
+        """The attach puts a document_submission module on the permit, and both
+        the service and the endpoint surface its host resource."""
         pk = self.draft_pk
         self.assertTrue(self.investigation_requirements)
 
@@ -571,15 +573,15 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
             localized_string(module.aliased_data.module_name)
             for module in (admin.aliased_data.process_module or [])
         ]
-        self.assertIn("Investigation", names)
+        self.assertIn("Workflow", names)
 
         admin_user = get_user_model().objects.get(username="admin")
         service = ProcessRequirementService(request_as(admin_user))
-        hosts = service.permit_module_tiles(pk, "investigation", admin_user)
+        hosts = service.permit_module_tiles(pk, "document_submission", admin_user)
         self.assertIn(str(self.investigation_host.pk), [str(h.pk) for h in hosts])
 
         resp = self.client.get(
-            reverse("seed_process_requirements", args=[pk, "investigation"])
+            reverse("seed_process_requirements", args=[pk, "document_submission"])
         )
         self.assertEqual(resp.status_code, 200)
         ids = [host.get("resourceinstanceid") for host in resp.json()]
@@ -605,7 +607,7 @@ class PermitApplicationTests(AuthTestHelper, TestCase):
         self.assertEqual(
             list(
                 service.permit_module_tiles(
-                    self.submitted_pk, "investigation", admin_user
+                    self.submitted_pk, "document_submission", admin_user
                 )
             ),
             [],
@@ -822,9 +824,8 @@ class PermitApplicationOrganizationTests(AuthTestHelper, TestCase):
 
 
 class PermitApplicationCompanyVisibilityTests(TestCase):
-    """The detail route's scoping. The dashboard lists a colleague's filing under
-    the company scope, so opening it has to resolve rather than 404 -- the two
-    read the same organization stamp."""
+    """Permit applications are staff-only: external applicants are denied
+    regardless of which organization the filing belongs to."""
 
     @classmethod
     def setUpTestData(cls):
@@ -861,19 +862,17 @@ class PermitApplicationCompanyVisibilityTests(TestCase):
         login_as(self.client, user)
         return self.client.get(reverse("api_permit_application", args=[permit.pk]))
 
-    def test_creator_can_open_their_own_filing(self):
+    def test_creator_is_denied_their_own_filing(self):
         self.assertEqual(
-            self._get(self.colleague, self.company_permit).status_code, 200
+            self._get(self.colleague, self.company_permit).status_code, 403
         )
 
-    def test_colleague_can_open_a_filing_filed_under_a_shared_organization(self):
-        # The regression: creator-only scoping 404s the card the company
-        # dashboard tab just listed.
-        self.assertEqual(self._get(self.me, self.company_permit).status_code, 200)
+    def test_colleague_is_denied_a_filing_filed_under_a_shared_organization(self):
+        self.assertEqual(self._get(self.me, self.company_permit).status_code, 403)
 
-    def test_another_organizations_filing_stays_hidden(self):
-        self.assertEqual(self._get(self.me, self.rival_permit).status_code, 404)
+    def test_another_organizations_filing_is_denied(self):
+        self.assertEqual(self._get(self.me, self.rival_permit).status_code, 403)
 
-    def test_a_user_with_no_organization_sees_only_their_own(self):
+    def test_a_user_with_no_organization_is_denied(self):
         loner = make_user("loner")
-        self.assertEqual(self._get(loner, self.company_permit).status_code, 404)
+        self.assertEqual(self._get(loner, self.company_permit).status_code, 403)

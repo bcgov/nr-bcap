@@ -1,5 +1,6 @@
 import arches from 'arches';
 import { fetchRequirementDetails } from '@/bcap/apps/Permit/api.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 import type {
     ProcessRequirement,
     PermitApplicationProcessModuleTile,
@@ -18,7 +19,9 @@ export interface RequirementItem {
     hostResourceId: string;
     hostGraphSlug: string;
     workflowUrl: string;
+    workflowSlug: string;
     graphSlug: string;
+    completeLabel: string;
 }
 
 export interface ModuleRow {
@@ -53,6 +56,9 @@ export const isChecklist = (type: string): boolean =>
 export const isDirectEntry = (type: string): boolean =>
     type.toLowerCase() === 'direct resource entry';
 
+export const isComplete = (s: string | null): boolean =>
+    s === ProcessStatus.Completed || s === ProcessStatus.Submitted;
+
 export const checklistHref = (id: string): string =>
     `${arches.urls.plugin('internal-permit-dashboard')}/checklist?id=${id}`;
 
@@ -79,7 +85,9 @@ interface RequirementMeta {
     hostResourceId: string;
     hostGraphSlug: string;
     workflowUrl: string;
+    workflowSlug: string;
     graphSlug: string;
+    completeLabel: string;
 }
 const detailCache = new Map<string, RequirementMeta>();
 
@@ -92,9 +100,23 @@ const requirementType = (requirement: ProcessRequirement): string =>
         ?.is_template_requirement?.aliased_data?.process_requirement_type
         ?.display_value || '';
 
-const requirementProcessStatus = (requirement: ProcessRequirement): string =>
-    requirement.aliased_data?.sub_requirement_assessment_n1?.aliased_data
-        ?.process_status?.display_value || '';
+const requirementProcessStatus = (requirement: ProcessRequirement): string => {
+    const subs =
+        requirement.aliased_data?.requirement_data?.aliased_data
+            ?.sub_requirement_n1 || [];
+    if (
+        subs.length > 0 &&
+        subs.every(
+            (sub) => sub.aliased_data?.checklist_item_completed?.node_value,
+        )
+    ) {
+        return 'Completed';
+    }
+    return (
+        requirement.aliased_data?.sub_requirement_assessment_n1?.aliased_data
+            ?.process_status?.display_value || ''
+    );
+};
 
 const requirementInternal = (requirement: ProcessRequirement): boolean =>
     requirement.aliased_data?.requirement_identification?.aliased_data
@@ -117,12 +139,20 @@ const requirementGraphSlug = (requirement: ProcessRequirement): string =>
     requirement.aliased_data?.requirement_identification?.aliased_data
         ?.is_template_requirement?.aliased_data?.graph_slug?.node_value ?? '';
 
+const requirementCompleteLabel = (requirement: ProcessRequirement): string =>
+    requirement.aliased_data?.requirement_identification?.aliased_data
+        ?.is_template_requirement?.aliased_data?.complete_label?.node_value ??
+    '';
+
+const requirementWorkflowSlug = (requirement: ProcessRequirement): string =>
+    requirement.aliased_data?.requirement_identification?.aliased_data
+        ?.is_template_requirement?.aliased_data?.workflow_slug?.node_value ??
+    '';
+
 const requirementWorkflowUrl = (requirement: ProcessRequirement): string => {
     // workflow_slug stores a route slug (e.g. "submissions/baseModule"); build
     // the full path via arches.urls.plugin so host/prefix are always correct.
-    const slug =
-        requirement.aliased_data?.requirement_identification?.aliased_data
-            ?.is_template_requirement?.aliased_data?.workflow_slug?.node_value;
+    const slug = requirementWorkflowSlug(requirement);
     return slug ? arches.urls.plugin(slug) : '';
 };
 
@@ -172,7 +202,9 @@ const requirementItems = (
                 hostResourceId: meta?.hostResourceId ?? '',
                 hostGraphSlug: meta?.hostGraphSlug ?? '',
                 workflowUrl: meta?.workflowUrl ?? '',
+                workflowSlug: meta?.workflowSlug ?? '',
                 graphSlug: meta?.graphSlug ?? '',
+                completeLabel: meta?.completeLabel || 'Start Section',
             };
         });
 
@@ -226,7 +258,9 @@ export const hydrateRows = async (rows: ModuleRow[]) => {
             hostResourceId: requirementHost(detail),
             hostGraphSlug: requirementHostGraph(detail),
             workflowUrl: requirementWorkflowUrl(detail),
+            workflowSlug: requirementWorkflowSlug(detail),
             graphSlug: requirementGraphSlug(detail),
+            completeLabel: requirementCompleteLabel(detail),
         });
     }
     for (const row of rows) {
@@ -241,7 +275,9 @@ export const hydrateRows = async (rows: ModuleRow[]) => {
             requirement.hostResourceId = meta.hostResourceId;
             requirement.hostGraphSlug = meta.hostGraphSlug;
             requirement.workflowUrl = meta.workflowUrl;
+            requirement.workflowSlug = meta.workflowSlug;
             requirement.graphSlug = meta.graphSlug;
+            requirement.completeLabel = meta.completeLabel || 'Start Section';
         }
         row.hostResourceId = moduleHost(row.requirements);
     }

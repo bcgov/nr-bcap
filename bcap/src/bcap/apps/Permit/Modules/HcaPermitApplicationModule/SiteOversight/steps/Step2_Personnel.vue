@@ -83,23 +83,21 @@ defineExpose({ isValid });
                 "
             />
         </FieldSet>
-        <FieldSet legend="Additional Comments">
-            <GenericWidget
-                :mode="EDIT"
-                :aliased-node-data="
-                    draftData?.personnel?.aliased_data
-                        ?.personnel_additional_comments
-                "
-                graph-slug="hca_permit_application"
-                node-alias="personnel_additional_comments"
-                @update:aliased-node-data="
-                    updateValue(
-                        $event,
-                        'personnel_additional_comments',
-                        'personnel',
-                    )
-                "
-            />
-        </FieldSet>
+        <GenericWidget
+            :mode="EDIT"
+            :aliased-node-data="
+                draftData?.personnel?.aliased_data
+                    ?.personnel_additional_comments
+            "
+            graph-slug="hca_permit_application"
+            node-alias="personnel_additional_comments"
+            @update:aliased-node-data="
+                updateValue(
+                    $event,
+                    'personnel_additional_comments',
+                    'personnel',
+                )
+            "
+        />
     </Form>
 </template>

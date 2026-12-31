@@ -30,7 +30,7 @@ from bcap.util.indexing import bulk_index
 from bcap.util.tiles import referenced_resource_ids, references_by_source
 from bcap.builders.process_requirement_builder import ProcessRequirementBuilder
 from bcap.permissions.groups import is_internal_user
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.util.save import acting_request
 from bcap.services.process_requirement.template_specs import (
     host_graph,
@@ -98,7 +98,7 @@ class ProcessRequirementService:
         ).select_related("graph", "resource_instance_lifecycle_state")
         if is_internal_user(user):
             return queryset
-        return queryset.filter(pk__in=PermitAccess.own_or_company_resource_ids(user))
+        return queryset.filter(pk__in=ApplicantAccess.own_or_company_resource_ids(user))
 
     @classmethod
     def detail_query(cls, requirement_id, user):
@@ -106,7 +106,7 @@ class ProcessRequirementService:
         check answers it: staff anything, an applicant what their permit reaches.
         Gated before the fetch, so an unreachable one is a 403, and the graph
         policy never sees the read, which would never grant an applicant that."""
-        PermitAccess.require_view(user, str(requirement_id))
+        ApplicantAccess.require_view(user, str(requirement_id))
         return cls.base_query(user, resource_ids=[str(requirement_id)])
 
     # The default module every permit application gets (the grouping parent plus
@@ -153,7 +153,7 @@ class ProcessRequirementService:
         Edit access to the permit gates the whole thing, checked before the host
         is created so a refused caller leaves nothing behind. The host arrives as
         a callable because building it is the serializer's job, not this one's."""
-        PermitAccess.require_change(user, str(permit_id))
+        ApplicantAccess.require_change(user, str(permit_id))
         host = create_host()
         host_resource = Resource.objects.get(pk=host.pk)
         host_resource.save_descriptors()
@@ -398,7 +398,7 @@ class ProcessRequirementService:
         """The host resources of the permit type's module attached to a permit the
         caller may open, read straight from tile data (faster and null-descriptor
         safe)."""
-        PermitAccess.require_view(user, str(permit_id))
+        ApplicantAccess.require_view(user, str(permit_id))
         host_slug = host_graph(permit_type)
         if not host_slug:
             return []

@@ -68,6 +68,7 @@ defineExpose({ isValid });
         <FieldSet legend="Additional Objectives">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.permit_scope?.aliased_data?.permit_scope_hip
                         ?.aliased_data?.hip_other_objectives

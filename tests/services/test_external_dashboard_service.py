@@ -243,9 +243,9 @@ class ExternalDashboardDraftsTests(TestCase):
                 }
             },
         )
-        cls.investigation_draft = WorkflowDraftService().create(
+        cls.module_draft = WorkflowDraftService().create(
             request_as(cls.user),
-            GraphSlugs.INVESTIGATION,
+            GraphSlugs.DOCUMENT_SUBMISSION,
             {},
             parent_resource_id=str(cls.permit.pk),
         )
@@ -277,9 +277,9 @@ class ExternalDashboardDraftsTests(TestCase):
             self.user,
         )
 
-        card = next(c for c in page.results if c.id == str(self.investigation_draft.pk))
+        card = next(c for c in page.results if c.id == str(self.module_draft.pk))
         self.assertTrue(card.is_draft)
-        self.assertEqual(card.graph_slug, GraphSlugs.INVESTIGATION)
+        self.assertEqual(card.graph_slug, GraphSlugs.DOCUMENT_SUBMISSION)
 
     def test_module_draft_is_named_by_the_sr_it_was_started_from(self):
         page = self.service.get_cards(
@@ -287,7 +287,7 @@ class ExternalDashboardDraftsTests(TestCase):
             self.user,
         )
 
-        card = next(c for c in page.results if c.id == str(self.investigation_draft.pk))
+        card = next(c for c in page.results if c.id == str(self.module_draft.pk))
         self.assertEqual(card.permit_application_id, str(self.permit.pk))
         self.assertEqual(card.project_name, "Parent Project")
         self.assertRegex(card.application_number, r"^[A-Z]+-\d{4}-\d+$")
@@ -525,7 +525,7 @@ class ExternalDashboardUnresolvedTests(TestCase):
         builder = FixtureBuilder()
 
         cls.user, cls.contributor = make_party(builder, "reader", "Rae", "Reader")
-        cls.host = builder.make_resource(GraphSlugs.INVESTIGATION)
+        cls.host = builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
         cls.requirement = make_requirement(builder, "Unread")
         builder.link(str(cls.requirement.pk), submission=cls.host)
         cls.sr = build_service_request(

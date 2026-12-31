@@ -86,7 +86,7 @@ describe('BaseModule steps', () => {
     });
 
     it('Step4 routes a BC Property Address field into the draft store', () => {
-        // The street_number widget is inside v-if="showPrivateProperty", so
+        // The street_address widget is inside v-if="showPrivateProperty", so
         // set the draft to 'Private Property' to make it visible.
         useDraftStore().draftData = {
             service_request_location: {
@@ -104,14 +104,14 @@ describe('BaseModule steps', () => {
         const updateValue = vi.spyOn(useDraftStore(), 'updateValue');
 
         const streetNumber = edit('123');
-        // Widget 0 = property_type; widget 1 = street_number (first BC address field).
+        // Widget 0 = property_type; widget 1 = street_address (first BC address field).
         wrapper
             .findAllComponents({ name: 'GenericWidget' })[1]
             .vm.$emit('update:aliasedNodeData', streetNumber);
 
         expect(updateValue).toHaveBeenCalledWith(
             streetNumber,
-            'street_number',
+            'street_address',
             ['service_request_location', 'bc_property_address[0]'],
         );
     });

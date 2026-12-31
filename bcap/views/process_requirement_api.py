@@ -20,6 +20,8 @@ from arches_querysets.models import ResourceTileTree
 from arches_querysets.rest_framework.pagination import ArchesLimitOffsetPagination
 from arches_querysets.rest_framework.view_mixins import ArchesModelAPIMixin
 
+from bcap.permissions.applicant_access import ApplicantAccess
+from bcap.permissions.groups import is_internal_user
 from bcap.permissions.route_guards import (
     Internal,
     SubmitterOrInternal,
@@ -293,19 +295,22 @@ class ModuleRequirementView(APIView):
 
 
 @extend_schema(
-    tags=["Internal: process_requirement"],
+    tags=["External: process_requirement"],
     request=RequirementStatusSerializer,
     responses={204: None},
 )
 class RequirementStatusView(APIView):
     """PATCH: mark a process requirement satisfied/unsatisfied on its assessment
     tile. For non-checklist requirements, whose status is set directly rather
-    than derived from subrequirements."""
+    than derived from subrequirements. External applicants may mark a requirement
+    on a permit or service request they can reach."""
 
-    permission_classes = [Internal]
+    permission_classes = [SubmitterOrInternal]
 
     def patch(self, request, requirement_id):
         _require_requirement(requirement_id)
+        if not is_internal_user(request.user):
+            ApplicantAccess.require_change(request.user, requirement_id)
         body = RequirementStatusSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         ProcessRequirementService(request).set_requirement_status(

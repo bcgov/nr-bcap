@@ -3,8 +3,9 @@ import { ref } from 'vue';
 import type { Ref } from 'vue';
 import { shallowMount, config } from '@vue/test-utils';
 
-import Step1 from './Step1_Contacts.vue';
-import Step2 from './Step2_Overview.vue';
+import Step1 from './Step1_About.vue';
+import Step2 from './Step2_Contacts.vue';
+import Step3 from './Step3_Overview.vue';
 
 config.global.renderStubDefaultSlot = true;
 
@@ -61,7 +62,7 @@ const widgetAliases = (wrapper: ReturnType<typeof shallowMount>): string[] =>
         .findAllComponents({ name: 'GenericWidget' })
         .map((w) => w.props('nodeAlias') as string);
 
-const steps = { Step1, Step2 };
+const steps = { Step1, Step2, Step3 };
 
 describe('PermitInfo steps', () => {
     beforeEach(() => {
@@ -81,7 +82,7 @@ describe('PermitInfo steps', () => {
         });
     }
 
-    describe('Step2 Overview conditionals', () => {
+    describe('Step3 Overview conditionals', () => {
         it('shows existing_permit_number when is_replacement_permit is true', () => {
             draftStepContainer.typedDraftData.value = {
                 application_overview: {
@@ -90,7 +91,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain('existing_permit_number');
         });
 
@@ -102,7 +103,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'existing_permit_number',
             );
@@ -116,7 +117,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'concurrent_permit_numbers',
             );
@@ -130,7 +131,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'concurrent_permit_numbers',
             );
@@ -144,7 +145,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain('other_permit_term');
         });
 
@@ -156,7 +157,7 @@ describe('PermitInfo steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step2, globalMountOptions);
+            const wrapper = shallowMount(Step3, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain('other_permit_term');
         });
     });

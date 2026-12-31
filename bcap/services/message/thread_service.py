@@ -12,7 +12,7 @@ from arches.app.models.models import TileModel
 from arches.app.models.tile import Tile
 from arches_querysets.models import ResourceTileTree
 
-from bcap.permissions.permit_access import PermitAccess
+from bcap.permissions.applicant_access import ApplicantAccess
 from bcap.services.process_requirement.process_requirement_service import (
     ProcessRequirementService,
 )
@@ -75,7 +75,7 @@ class ThreadService:
         ).select_related("graph", "resource_instance_lifecycle_state")
         if viewer.staff:
             return queryset
-        reachable = PermitAccess.own_or_company_resource_ids(viewer.user)
+        reachable = ApplicantAccess.own_or_company_resource_ids(viewer.user)
         return cls._limit_to_external_threads(queryset, viewer, reachable)
 
     def thread_roots_query(self, resource_ids, user, archived: bool = False):
@@ -84,7 +84,7 @@ class ThreadService:
         threads or their active ones."""
         resource_ids = [str(r) for r in resource_ids]
         for resource_id in resource_ids:
-            PermitAccess.require_view(user, resource_id)
+            ApplicantAccess.require_view(user, resource_id)
         viewer = MessageViewer.for_user(user)
         roots = (
             self.base_query(viewer).filter(
@@ -118,7 +118,7 @@ class ThreadService:
     def thread_messages_query(self, thread_id, user):
         """One thread's messages, newest first, gated on read access to the
         resource the thread hangs off."""
-        PermitAccess.require_view(user, G.context_id(thread_id))
+        ApplicantAccess.require_view(user, G.context_id(thread_id))
         return (
             self.base_query(MessageViewer.for_user(user)).filter(
                 Q(pk=str(thread_id)) | Q(thread__id=str(thread_id))
@@ -141,7 +141,7 @@ class ThreadService:
     ) -> list[ModuleUnresolved]:
         """The viewer's unresolved thread count for each module of a readable
         submission, summed over the module's requirements."""
-        PermitAccess.require_view(user, str(submission_id))
+        ApplicantAccess.require_view(user, str(submission_id))
         modules = ProcessRequirementService().module_requirement_ids(str(submission_id))
         counts = self._unresolved_counts(
             {rid for ids in modules.values() for rid in ids},
@@ -197,7 +197,7 @@ class ThreadService:
     def update_thread_state(self, user, message_id, data):
         """Apply a PATCH body's "resolved" and "archived" flags, whichever are
         present, after one edit-access check on the parent resource."""
-        PermitAccess.require_change(user, G.context_id(message_id))
+        ApplicantAccess.require_change(user, G.context_id(message_id))
         viewer = MessageViewer.for_user(user)
         self.set_viewer_resolution(message_id, data, viewer)
         self.set_viewer_archived(message_id, data, viewer)

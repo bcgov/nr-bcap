@@ -6,15 +6,19 @@ import { ApiError } from '@/bcap/api.ts';
 
 // Own the api mocks so assertions read them without a top-level import (which
 // Vite resolves before the mock applies).
-const { submitModule, fetchDraft } = vi.hoisted(() => ({
-    submitModule: vi.fn(),
-    fetchDraft: vi.fn(),
-}));
+const { submitModule, fetchDraft, fetchRequirementDetails } = vi.hoisted(
+    () => ({
+        submitModule: vi.fn(),
+        fetchDraft: vi.fn(),
+        fetchRequirementDetails: vi.fn(),
+    }),
+);
 
 vi.mock('@/bcap/apps/Permit/api.ts', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/bcap/apps/Permit/api.ts')>()),
     submitModule,
     fetchDraft,
+    fetchRequirementDetails,
 }));
 
 // Stub the shared review and nav so the test doesn't transform the real
@@ -29,9 +33,10 @@ vi.mock(
 // The component reads route.query; let each test set it.
 const routeQuery = vi.hoisted(() => ({ value: {} as Record<string, string> }));
 const routerPush = vi.fn();
+const routerReplace = vi.fn();
 vi.mock('vue-router', () => ({
     useRoute: () => ({ query: routeQuery.value }),
-    useRouter: () => ({ push: routerPush }),
+    useRouter: () => ({ push: routerPush, replace: routerReplace }),
 }));
 
 const StubStep = { template: '<div />' };
@@ -43,8 +48,8 @@ const steps = [
 const mountStepper = () =>
     shallowMount(WorkflowStepper, {
         props: {
-            graphSlug: GraphSlug.Investigation,
-            title: 'Submit Investigation',
+            graphSlug: GraphSlug.DocumentSubmission,
+            title: 'Submit Document Submission',
             steps,
         },
     });
@@ -63,6 +68,7 @@ describe('WorkflowStepper.vue', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         routeQuery.value = {};
+        sessionStorage.clear();
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
@@ -78,7 +84,7 @@ describe('WorkflowStepper.vue', () => {
         await flushPromises();
 
         expect(fetchDraft).toHaveBeenCalledWith(
-            GraphSlug.Investigation,
+            GraphSlug.DocumentSubmission,
             'draft-7',
         );
         expect(useDraftStore().draftId).toBe('draft-7');
@@ -117,7 +123,7 @@ describe('WorkflowStepper.vue', () => {
         expect(submitModule).toHaveBeenCalledWith(
             'permit-1',
             'draft-7',
-            GraphSlug.Investigation,
+            GraphSlug.DocumentSubmission,
             { x: 1 },
         );
         expect(vm.state.finalizedResourceData).toEqual({
@@ -241,5 +247,167 @@ describe('WorkflowStepper.vue', () => {
         expect(ok).toBe(false);
         expect(submitModule).not.toHaveBeenCalled();
         expect(vm.state.submissionError).toBe('No active draft found.');
+    });
+
+    describe('URL gate (certification lock)', () => {
+        const certDetail = (status: string) => ({
+            aliased_data: {
+                sub_requirement_assessment_n1: {
+                    aliased_data: {
+                        process_status: { display_value: status },
+                    },
+                },
+            },
+        });
+
+        it('redirects to view-only when THIS cert is Completed', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Completed'),
+            ]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).toHaveBeenCalledWith(['rc-req-1']);
+            expect(routerReplace).toHaveBeenCalledWith({
+                query: {
+                    permitId: 'permit-1',
+                    requirementId: 'rc-req-1',
+                    view: '1',
+                },
+            });
+        });
+
+        it('redirects to view-only when THIS cert is Submitted', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+            fetchRequirementDetails.mockResolvedValue([
+                certDetail('Submitted'),
+            ]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).toHaveBeenCalled();
+        });
+
+        it('does not redirect when THIS cert is not yet complete', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+            fetchRequirementDetails.mockResolvedValue([certDetail('Required')]);
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect when ?view is already present', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+                view: '1',
+            };
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect when the other cert is complete but this one is not', async () => {
+            // cert-a is this workflow; cert-b is the sibling that is Completed.
+            // cert-a should still be fillable.
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['cert-a', 'cert-b']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'cert-a',
+            };
+            // The server reports cert-a as Required (not yet complete).
+            fetchRequirementDetails.mockResolvedValue([certDetail('Required')]);
+
+            mountStepper();
+            await flushPromises();
+
+            // Only cert-a (this workflow) is checked.
+            expect(fetchRequirementDetails).toHaveBeenCalledWith(['cert-a']);
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not check when this workflow is not in the cert list', async () => {
+            // requirementId is present but not among the known certs.
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'some-other-req',
+            };
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect (fail open) when the server check throws', async () => {
+            sessionStorage.setItem(
+                'bcap_cert_reqs_permit-1',
+                JSON.stringify(['rc-req-1']),
+            );
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+            fetchRequirementDetails.mockRejectedValue(new Error('403'));
+
+            mountStepper();
+            await flushPromises();
+
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not check when no cert key exists in sessionStorage', async () => {
+            routeQuery.value = {
+                permitId: 'permit-1',
+                requirementId: 'rc-req-1',
+            };
+
+            mountStepper();
+            await flushPromises();
+
+            expect(fetchRequirementDetails).not.toHaveBeenCalled();
+            expect(routerReplace).not.toHaveBeenCalled();
+        });
     });
 });

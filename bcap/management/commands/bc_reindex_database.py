@@ -18,5 +18,5 @@ class Command(BaseCommand):
             "site_visit",
             "hria_discontinued_data",
             "project_sandbox",
-            "site_submission",
+            "email_submission",
         ]

@@ -12,10 +12,13 @@ import {
     editChecklistHref,
     hasSubmission,
     isChecklist,
+    isComplete,
     isDirectEntry,
     withPermitContext,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
+import type { StatusOverride } from '@/bcap/apps/Permit/components/filing-summary/modules/rules/types.ts';
+import { ProcessStatus } from '@/bcap/apps/Permit/processStatus.ts';
 
 const props = defineProps<{
     requirement: RequirementItem;
@@ -27,27 +30,49 @@ const props = defineProps<{
     canViewSubmission?: boolean;
     assignees?: ContributorSummary[];
     position?: number;
+    completeDisabled?: boolean;
+    /** Hide the Edit link on completed workflow steps (prior steps locked by R&C). */
+    editLocked?: boolean;
+    /** Show "Edit Application" action button (R&C row) instead of the Edit link. */
+    editIsApplication?: boolean;
+    /** Hide all action buttons — View Section, Start Section, Edit, etc. */
+    actionsHidden?: boolean;
+    /** Display-side override driven by selected permit types. */
+    statusOverride?: StatusOverride | null;
 }>();
 
 const STATUS_MAP: Record<string, { label: string; tone: string }> = {
-    Future: { label: 'Future', tone: 'is-future' },
-    Required: { label: 'Required', tone: 'is-required' },
-    'In Progress': { label: 'In progress', tone: 'is-in-progress' },
-    Incomplete: { label: 'Incomplete', tone: 'is-incomplete' },
-    Submitted: { label: 'Submitted', tone: 'is-submitted' },
-    Completed: { label: 'Complete', tone: 'is-complete' },
+    [ProcessStatus.Future]: { label: 'Future', tone: 'is-future' },
+    [ProcessStatus.Required]: { label: 'Required', tone: 'is-required' },
+    [ProcessStatus.InProgress]: {
+        label: 'In progress',
+        tone: 'is-in-progress',
+    },
+    [ProcessStatus.Incomplete]: { label: 'Incomplete', tone: 'is-incomplete' },
+    [ProcessStatus.Submitted]: { label: 'Submitted', tone: 'is-submitted' },
+    [ProcessStatus.Completed]: { label: 'Complete', tone: 'is-complete' },
+    Optional: { label: 'Optional', tone: 'is-optional' },
+    'N/A': { label: 'N/A for selected permit type(s)', tone: 'is-na' },
 };
 
 const status = computed(() => {
+    if (props.statusOverride) {
+        return (
+            STATUS_MAP[props.statusOverride] ?? {
+                label: props.statusOverride,
+                tone: 'is-unknown',
+            }
+        );
+    }
     const s = props.requirement.processStatus;
     if (s === null) return { label: 'Loading', tone: 'is-unknown' };
     return STATUS_MAP[s] ?? { label: s || 'Unknown', tone: 'is-unknown' };
 });
 
-const isComplete = (s: string | null) => s === 'Completed' || s === 'Submitted';
-
 const emit = defineEmits<{
     (event: 'toggle'): void;
+    (event: 'edit-application'): void;
+    (event: 'edit'): void;
     (event: 'remove'): void;
     (event: 'view-submission'): void;
     (event: 'assign', contributorId: string | null): void;
@@ -93,6 +118,7 @@ const showViewSubmission = computed(
 
 const showEnterSubmission = computed(
     () =>
+        props.statusOverride !== 'N/A' &&
         props.requirement.processStatus !== null &&
         hasSubmission(props.requirement.type) &&
         !isComplete(props.requirement.processStatus) &&
@@ -108,6 +134,13 @@ const assigneeName = (id: string) =>
 const selectedAssignee = (id: string) =>
     (id && (assigneeName(id) || props.requirement.ministryAssignee)) || '';
 
+const showMessageDialog = computed(
+    () =>
+        (props.requirement.type === 'Checklist' &&
+            props.requirement.ministryAssignee) ||
+        (props.requirement.title === 'Submit Permit Application' &&
+            props.requirement.processStatus === 'Submitted'),
+);
 // The secondary actions; the destructive one is separated and styled by class.
 const moreItems = computed(() => [
     {
@@ -255,6 +288,7 @@ const moreItems = computed(() => [
                 class="req-messages"
             >
                 <MessageDialog
+                    v-if="showMessageDialog"
                     :key="requirement.resourceId"
                     :application-id="applicationId"
                     :resource-id="requirement.resourceId"
@@ -265,9 +299,10 @@ const moreItems = computed(() => [
             </span>
             <span
                 v-if="
-                    showWorkflowLinks ||
-                    showViewSubmission ||
-                    showEnterSubmission
+                    !actionsHidden &&
+                    (showWorkflowLinks ||
+                        showViewSubmission ||
+                        showEnterSubmission)
                 "
                 class="req-submission-slot"
             >
@@ -281,26 +316,42 @@ const moreItems = computed(() => [
                         <i class="fa-solid fa-eye"></i>
                         View Section
                     </a>
-                    <a
-                        v-if="!props.isStaff"
+                    <Button
+                        v-if="!props.isStaff && editIsApplication"
+                        type="button"
+                        class="req-action req-primary"
+                        @click="$emit('edit-application')"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Application
+                    </Button>
+                    <Button
+                        v-else-if="!props.isStaff && !editLocked"
+                        type="button"
                         class="req-action req-primary req-enter-submission"
-                        :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                        target="_blank"
-                        rel="noopener"
+                        @click="$emit('edit')"
                     >
                         <i class="fa-solid fa-pen"></i>
                         Edit
-                    </a>
+                    </Button>
                 </template>
                 <a
                     v-else-if="showEnterSubmission"
                     class="req-action req-primary req-enter-submission"
-                    :href="`${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`"
-                    target="_blank"
-                    rel="noopener"
+                    :class="{ 'is-complete-disabled': completeDisabled }"
+                    :href="
+                        completeDisabled
+                            ? undefined
+                            : `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${permitId}`
+                    "
+                    :aria-disabled="completeDisabled || undefined"
                 >
                     <i class="fa-solid fa-arrow-right"></i>
-                    Complete Module
+                    {{
+                        requirement.processStatus === ProcessStatus.InProgress
+                            ? 'Continue Section'
+                            : requirement.completeLabel || 'Start Section'
+                    }}
                 </a>
                 <Button
                     v-else-if="showViewSubmission"
@@ -369,7 +420,7 @@ const moreItems = computed(() => [
                         {{ requirement.hostResourceId ? 'Edit' : 'Create' }}
                     </a>
                     <Button
-                        v-else
+                        v-else-if="!actionsHidden"
                         type="button"
                         class="req-action req-primary req-satisfy"
                         :disabled="toggling === requirement.resourceId"
@@ -380,13 +431,15 @@ const moreItems = computed(() => [
                             :class="
                                 toggling === requirement.resourceId
                                     ? 'fa-circle-notch fa-spin'
-                                    : requirement.processStatus === 'Completed'
+                                    : requirement.processStatus ===
+                                        ProcessStatus.Completed
                                       ? 'fa-rotate-left'
                                       : 'fa-check'
                             "
                         ></i>
                         {{
-                            requirement.processStatus === 'Completed'
+                            requirement.processStatus ===
+                            ProcessStatus.Completed
                                 ? 'Mark in progress'
                                 : 'Mark complete'
                         }}
@@ -395,7 +448,13 @@ const moreItems = computed(() => [
             </span>
         </span>
         <span class="req-more">
-            <template v-if="isStaff && requirement.resourceId">
+            <template
+                v-if="
+                    isStaff &&
+                    requirement.resourceId &&
+                    requirement.processStatus === ProcessStatus.Submitted
+                "
+            >
                 <Button
                     type="button"
                     class="req-more-toggle"
@@ -538,6 +597,24 @@ const moreItems = computed(() => [
 }
 .requirement-status.is-submitted .status-dot {
     background: #3b82f6;
+}
+
+/* Optional: muted, accessible but not mandatory. */
+.req-position.is-optional,
+.requirement-status.is-optional {
+    color: #6b7280;
+}
+.requirement-status.is-optional .status-dot {
+    background: #9ca3af;
+}
+
+/* N/A: lightest grey — not applicable for selected permit types. */
+.req-position.is-na,
+.requirement-status.is-na {
+    color: #94a3b8;
+}
+.requirement-status.is-na .status-dot {
+    background: #cbd5e1;
 }
 
 /* The assignee holds a fixed column so the names line up down the list; the
@@ -718,6 +795,18 @@ const moreItems = computed(() => [
 .req-satisfy:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.req-enter-submission.is-complete-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 /* The shared Messages trigger is footer-sized and navy-filled; on the row it

@@ -17,7 +17,7 @@ from bcap.util.bcap_aliases import GraphSlugs
 from bcap.views.file import BCAPFileView
 from tests.builders import FixtureBuilder
 from tests.controlled_list_fixtures import ControlledListFixtures
-from tests.permit_fixtures import build_permit
+from tests.permit_fixtures import build_service_request
 from tests.services.contributor_fixtures import make_contributor, make_party
 from tests.services.message_fixtures import make_message
 from tests.views.helpers import login_as
@@ -89,7 +89,7 @@ class MessageAttachmentAccessTests(TestCase):
             associated_organization=acme,
         )
         cls.outsider = make_party(builder, "attach-outsider", "Otto", "Outsider")[0]
-        permit = build_permit(builder, "Attachment App", organization=acme)
+        permit = build_service_request(builder, "Attachment App", organization=acme)
 
         cls.public = make_message(
             builder,

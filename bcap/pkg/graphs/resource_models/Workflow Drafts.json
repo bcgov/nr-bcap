@@ -161,15 +161,11 @@
                 {
                     "card_id": "e04b6d18-9a72-4c35-b6ef-1d8305f7ac29",
                     "config": {
-                        "defaultValue": "",
+                        "defaultResourceInstance": [],
                         "i18n_properties": ["placeholder"],
-                        "label": "Parent Resource",
-                        "maxLength": null,
                         "placeholder": {
-                            "en": "Enter text"
-                        },
-                        "uneditable": false,
-                        "width": "100%"
+                            "en": ""
+                        }
                     },
                     "id": "255f8bd2-6eed-4734-b0be-5feb09427b3a",
                     "label": {
@@ -179,7 +175,7 @@
                     "sortorder": 1,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b"
+                    "widget_id": "31f3728c-7613-11e7-a139-784f435179ea"
                 },
                 {
                     "card_id": "5c9a1e77-2b40-4d6e-8f13-c0a7b2d95e64",
@@ -231,14 +227,10 @@
                     "card_id": "e04b6d18-9a72-4c35-b6ef-1d8305f7ac29",
                     "config": {
                         "defaultValue": "",
-                        "i18n_properties": ["placeholder"],
-                        "label": "Updated Date",
-                        "maxLength": null,
-                        "placeholder": {
-                            "en": "Enter text"
-                        },
-                        "uneditable": false,
-                        "width": "100%"
+                        "maxDate": false,
+                        "minDate": false,
+                        "placeholder": "Enter date",
+                        "viewMode": "days"
                     },
                     "id": "be4f78e4-590a-46ed-8fb8-7c51a03cce7d",
                     "label": {
@@ -248,7 +240,7 @@
                     "sortorder": 3,
                     "source_identifier_id": null,
                     "visible": true,
-                    "widget_id": "46ef064b-2611-4708-9f52-60136bd8a65b"
+                    "widget_id": "10000000-0000-0000-0000-000000000004"
                 },
                 {
                     "card_id": "5c9a1e77-2b40-4d6e-8f13-c0a7b2d95e64",

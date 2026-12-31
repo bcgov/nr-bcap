@@ -87,6 +87,7 @@ defineExpose({ isValid });
         <FieldSet legend="First Nation File Numbers">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.permit_scope?.aliased_data
                         ?.permit_scope_alteration?.aliased_data
@@ -106,6 +107,7 @@ defineExpose({ isValid });
         <FieldSet legend="Additional Discussion">
             <GenericWidget
                 :mode="EDIT"
+                :should-show-label="false"
                 :aliased-node-data="
                     draftData?.permit_scope?.aliased_data
                         ?.permit_scope_alteration?.aliased_data

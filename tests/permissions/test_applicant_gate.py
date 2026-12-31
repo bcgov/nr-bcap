@@ -111,7 +111,7 @@ class TestArchesDefaultDenyApplicantGate(AuthTestHelper, TestCase):
         permit = builder.make_resource(GraphSlugs.PERMIT_APPLICATION)
         relation = ResourceXResource.objects.create(
             from_resource=permit,
-            to_resource=builder.make_resource(GraphSlugs.INVESTIGATION),
+            to_resource=builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION),
         )
         self.idir_login_simulate()
         url = reverse("related_resources", kwargs={"resourceid": ""})
@@ -148,7 +148,7 @@ class TestRelatableResourcePicker(AuthTestHelper, TestCase):
         ControlledListFixtures.seed()
         builder = FixtureBuilder()
         cls.contributor = make_contributor(builder, "Acme Corp")
-        cls.off_graph = builder.make_resource(GraphSlugs.INVESTIGATION)
+        cls.off_graph = builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
 
     def picker(self, graph, node_alias, **params):
         return self.client.get(
@@ -178,8 +178,8 @@ class TestRelatableResourcePicker(AuthTestHelper, TestCase):
                 proponent,
                 {"initialValue": str(self.off_graph.pk)},
             ),
-            ("a permit", False, ("permit_application", "concurrent_permits_list"), {}),
-            ("a site", False, ("archaeological_site", "parent_site"), {}),
+            ("a permit", True, ("permit_application", "concurrent_permits_list"), {}),
+            ("a site", True, ("archaeological_site", "parent_site"), {}),
         ):
             with self.subTest(name):
                 status = self.picker(*args, **params).status_code

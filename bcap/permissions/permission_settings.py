@@ -1,9 +1,9 @@
 """Instance-level permission defaults, read by arches as PERMISSION_DEFAULTS.
 
 Archaeology Branch reaches every graph. Submitter is granted the graphs an
-applicant files: a permit application, everything hanging off one, and the
+applicant files: a service request, everything hanging off one, and the
 drafts on the way there. The grant is graph-wide, so the permission framework
-narrows it per resource to the permits and drafts that applicant reaches.
+narrows it per resource to the service requests and drafts that applicant reaches.
 
 One line per graph, so the policy reads down the page rather than being
 assembled from thirty near-identical dicts.
@@ -34,8 +34,15 @@ APPLICANT_ACCESS = [
     "add_resourceinstance",
 ]
 
+APPLICANT_READONLY_ACCESS = [
+    "view_resourceinstance",
+    "change_resourceinstance",
+    "add_resourceinstance",
+]
+
 STAFF = (ARCHAEOLOGY_BRANCH_GROUP_ID, FULL_ACCESS)
 APPLICANT = (SUBMITTER_GROUP_ID, APPLICANT_ACCESS)
+APPLICANT_READONLY = (SUBMITTER_GROUP_ID, APPLICANT_READONLY_ACCESS)
 APPLICANT_OWNS = (SUBMITTER_GROUP_ID, FULL_ACCESS)
 
 
@@ -51,9 +58,9 @@ PERMISSION_DEFAULTS = {
     # The inventory and the reference data behind it: staff record it, an
     # applicant never files one.
     GraphIds.ARCHAEOLOGICAL_SITE: grants(STAFF),
-    GraphIds.DOCUMENT: grants(STAFF),
+    GraphIds.DOCUMENT: grants(STAFF, APPLICANT),
     GraphIds.SITE_VISIT: grants(STAFF),
-    GraphIds.SITE_SUBMISSION: grants(STAFF),
+    GraphIds.EMAIL_SUBMISSION: grants(STAFF),
     GraphIds.LEGISLATIVE_ACT: grants(STAFF),
     GraphIds.LOCAL_GOVERNMENT: grants(STAFF),
     GraphIds.PROJECT_ENGAGEMENT: grants(STAFF),
@@ -65,11 +72,8 @@ PERMISSION_DEFAULTS = {
     GraphIds.HCA_PERMIT_APPLICATION: grants(STAFF),
     # An applicant's unsubmitted work, and staff filling one in for them.
     GraphIds.WORKFLOW_DRAFTS: grants(STAFF, APPLICANT_OWNS),
-    # The filing, the staff review of it, and everything hanging off one.
-    GraphIds.PERMIT_APPLICATION: grants(STAFF, APPLICANT),
-    GraphIds.ALTERATION: grants(STAFF, APPLICANT),
-    GraphIds.INSPECTION: grants(STAFF, APPLICANT),
-    GraphIds.INVESTIGATION: grants(STAFF, APPLICANT),
+    # The permit filing: staff-only now that applicants file service requests.
+    GraphIds.PERMIT_APPLICATION: grants(STAFF),
     GraphIds.INFORMATION_REQUEST: grants(STAFF, APPLICANT),
     GraphIds.NOTICE_OF_PROJECT_INTENT: grants(STAFF, APPLICANT),
     GraphIds.BCAP_MESSAGE: grants(STAFF, APPLICANT),

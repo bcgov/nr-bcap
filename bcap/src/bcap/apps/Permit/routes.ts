@@ -61,15 +61,6 @@ const routes = [
         },
     },
     {
-        path: arches.urls.plugin('submissions/alterationsModule'),
-        name: 'alterationsModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/AlterationsModule/AlterationsModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
         path: arches.urls.plugin('submissions/baseModule'),
         name: 'baseModule',
         component: () =>
@@ -133,34 +124,34 @@ const routes = [
             import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/RepositoryCuration/RepositoryCuration.vue'),
     ),
     ...dualRoute(
-        'hcaPermitApplication/referencesCertification',
-        'hcaPermitReferencesCertification',
+        'hcaPermitApplication/referencesSchedule',
+        'hcaPermitReferencesSchedule',
         () =>
-            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ReferencesCertification/ReferencesCertification.vue'),
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ReferencesSchedule/ReferencesSchedule.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/archaeologistCertification',
+        'hcaPermitArchaeologistCertification',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ArchaeologistCertification/ArchaeologistCertification.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/proponentCertification',
+        'hcaPermitProponentCertification',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/ProponentCertification/ProponentCertification.vue'),
+    ),
+    ...dualRoute(
+        'hcaPermitApplication/submitApplication',
+        'hcaPermitSubmitApplication',
+        () =>
+            import('@/bcap/apps/Permit/Modules/HcaPermitApplicationModule/SubmitApplication/SubmitApplication.vue'),
     ),
     {
         path: arches.urls.plugin('submissions/collectionModule'),
         name: 'collectionModule',
         component: () =>
             import('@/bcap/apps/Permit/Modules/CollectionsModule/CollectionsModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
-        path: arches.urls.plugin('submissions/inspectionModule'),
-        name: 'inspectionModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/InspectionModule/InspectionModule.vue'),
-        meta: {
-            shouldShowNavigation: true,
-        },
-    },
-    {
-        path: arches.urls.plugin('submissions/investigationModule'),
-        name: 'investigationModule',
-        component: () =>
-            import('@/bcap/apps/Permit/Modules/InvestigationModule/InvestigationModule.vue'),
         meta: {
             shouldShowNavigation: true,
         },
@@ -219,7 +210,6 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     checklist: string;
     editchecklist: string;
     moduleReview: string;
-    alterationsModule: string;
     baseModule: string;
     hcaPermitInfo: string;
     internalHcaPermitInfo: string;
@@ -239,11 +229,15 @@ type ExternalPermitRouteNamesType = RouteNamesType & {
     internalHcaPermitAncestralRemains: string;
     hcaPermitRepositoryCuration: string;
     internalHcaPermitRepositoryCuration: string;
-    hcaPermitReferencesCertification: string;
-    internalHcaPermitReferencesCertification: string;
+    hcaPermitReferencesSchedule: string;
+    internalHcaPermitReferencesSchedule: string;
+    hcaPermitArchaeologistCertification: string;
+    internalHcaPermitArchaeologistCertification: string;
+    hcaPermitProponentCertification: string;
+    internalHcaPermitProponentCertification: string;
+    hcaPermitSubmitApplication: string;
+    internalHcaPermitSubmitApplication: string;
     collectionModule: string;
-    inspectionModule: string;
-    investigationModule: string;
     methodsModule: string;
     recordingsModule: string;
     documentSubmission: string;
@@ -257,7 +251,6 @@ const routeNames: ExternalPermitRouteNamesType = {
     checklist: 'Checklist',
     editchecklist: 'EditChecklist',
     moduleReview: 'moduleReview',
-    alterationsModule: 'alterationsModule',
     baseModule: 'baseModule',
     hcaPermitInfo: 'hcaPermitInfo',
     internalHcaPermitInfo: 'internalHcaPermitInfo',
@@ -277,12 +270,17 @@ const routeNames: ExternalPermitRouteNamesType = {
     internalHcaPermitAncestralRemains: 'internalHcaPermitAncestralRemains',
     hcaPermitRepositoryCuration: 'hcaPermitRepositoryCuration',
     internalHcaPermitRepositoryCuration: 'internalHcaPermitRepositoryCuration',
-    hcaPermitReferencesCertification: 'hcaPermitReferencesCertification',
-    internalHcaPermitReferencesCertification:
-        'internalHcaPermitReferencesCertification',
+    hcaPermitReferencesSchedule: 'hcaPermitReferencesSchedule',
+    internalHcaPermitReferencesSchedule: 'internalHcaPermitReferencesSchedule',
+    hcaPermitArchaeologistCertification: 'hcaPermitArchaeologistCertification',
+    internalHcaPermitArchaeologistCertification:
+        'internalHcaPermitArchaeologistCertification',
+    hcaPermitProponentCertification: 'hcaPermitProponentCertification',
+    internalHcaPermitProponentCertification:
+        'internalHcaPermitProponentCertification',
+    hcaPermitSubmitApplication: 'hcaPermitSubmitApplication',
+    internalHcaPermitSubmitApplication: 'internalHcaPermitSubmitApplication',
     collectionModule: 'collectionModule',
-    inspectionModule: 'inspectionModule',
-    investigationModule: 'investigationModule',
     methodsModule: 'methodsModule',
     recordingsModule: 'recordingsModule',
     documentSubmission: 'documentSubmission',

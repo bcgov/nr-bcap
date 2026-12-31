@@ -21,7 +21,7 @@ import Step99_Review from '@/bcap/apps/Permit/Modules/BaseModule/steps/Step99_Re
 import { UserFacingError } from '@/bcap/api.ts';
 
 const steps = [
-    { label: 'Submission Information', component: Step1_About, heading: '' },
+    { label: 'Request Information', component: Step1_About, heading: '' },
     { label: 'Preamble', component: Step2_Prelim },
     // { label: 'Contacts', component: Step3_Contacts },
     { label: 'Property Information', component: Step4_Location },

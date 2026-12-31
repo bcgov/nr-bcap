@@ -2,8 +2,13 @@ import { defineComponent, type Component } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 
 const push = vi.fn();
+const resolve = vi.fn(
+    (location: { name: string; params: Record<string, string> }) => ({
+        href: `/plugins/submissions/permitDetails/${location.params.id}`,
+    }),
+);
 vi.mock('vue-router', () => ({
-    useRouter: () => ({ push }),
+    useRouter: () => ({ push, resolve }),
 }));
 
 const fetchDraftCards = vi.fn();
@@ -186,8 +191,8 @@ describe('project cards', () => {
         const card = wrapper.findComponent(ProjectCard);
         const body = card.props('body') as string[];
         expect(body[0]).toBe('Type: Site Visit');
-        expect(body[1]).toBe('Permit: PN-9');
-        expect(body[2]).toContain('1/3 modules complete');
+        expect(body[2]).toBe('Permit: PN-9');
+        expect(body[3]).toContain('1/3 modules complete');
     });
 
     it('omits the type and permit lines when the values are missing', async () => {
@@ -203,17 +208,21 @@ describe('project cards', () => {
         expect(body[1]).toBe('');
     });
 
-    it('routes to the permit details view on click', async () => {
+    it('opens the permit details in a named window on click', async () => {
         fetchMyProjects.mockResolvedValue([makeProject()]);
+        const windowOpen = vi
+            .spyOn(window, 'open')
+            .mockImplementation(() => null);
         const wrapper = await mountDashboard();
         await switchTab(wrapper, 'filings');
 
         await wrapper.findComponent(ProjectCard).trigger('click');
 
-        expect(push).toHaveBeenCalledWith({
-            name: 'permitDetails',
-            params: { id: 'res-1' },
-        });
+        expect(windowOpen).toHaveBeenCalledWith(
+            `/plugins/submissions/permitDetails/res-1`,
+            'APP-123',
+        );
+        windowOpen.mockRestore();
     });
 
     it('filters projects by the search query', async () => {
@@ -363,7 +372,7 @@ describe('drafts', () => {
         fetchDraftCards.mockResolvedValue([
             makeDraft({
                 id: 'draft-3',
-                graph_slug: 'investigation',
+                graph_slug: 'document_submission',
                 project_name: '',
                 submission_type: '',
             }),
@@ -371,14 +380,14 @@ describe('drafts', () => {
         const wrapper = await mountDashboard();
 
         const card = wrapper.findComponent(ProjectCard);
-        expect(card.props('bodyTitle')).toBe('Investigation');
+        expect(card.props('bodyTitle')).toBe('Document Submission');
         expect((card.props('body') as string[])[0]).toBe(
-            'Type: Investigation Draft',
+            'Type: Document Submission Draft',
         );
         // The permit it hangs off, so the card says what it belongs to.
         expect(card.props('bodySubtitle1')).toBe('APP-1');
         expect(card.props('route')).toEqual({
-            name: 'investigationModule',
+            name: 'documentSubmission',
             query: { draftId: 'draft-3' },
         });
     });
@@ -387,7 +396,7 @@ describe('drafts', () => {
         fetchDraftCards.mockResolvedValue([
             makeDraft({
                 id: 'draft-4',
-                graph_slug: 'investigation',
+                graph_slug: 'document_submission',
                 permit_application_id: 'permit-1',
                 // Both inherited from the parent permit application.
                 project_name: 'Big Project',
@@ -397,9 +406,9 @@ describe('drafts', () => {
         const wrapper = await mountDashboard();
 
         const card = wrapper.findComponent(ProjectCard);
-        expect(card.props('bodyTitle')).toBe('Investigation');
+        expect(card.props('bodyTitle')).toBe('Document Submission');
         expect((card.props('body') as string[])[0]).toBe(
-            'Type: Investigation Draft',
+            'Type: Document Submission Draft',
         );
         // The permit exists, so the card opens its filing summary with the
         // draft's own section expanded.
@@ -536,7 +545,7 @@ describe('project card filtering', () => {
         const wrapper = await mountDashboard();
         await switchTab(wrapper, 'filings');
         expect(
-            (wrapper.findComponent(ProjectCard).props('body') as string[])[3],
+            (wrapper.findComponent(ProjectCard).props('body') as string[])[4],
         ).toBe('Organization: Mining Corp');
     });
 });

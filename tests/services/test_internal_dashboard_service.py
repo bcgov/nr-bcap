@@ -147,9 +147,9 @@ def build_minimal_sr(builder, name, satisfied=False, submitted=True):
 
 def build_sr_with_investigation(builder, name):
     """A dashboard-visible SR whose outstanding requirement's submission_data
-    points at an Investigation host -- the linkage the unresolved-thread
+    points at a DocumentSubmission host -- the linkage the unresolved-thread
     roll-up follows. Returns the SR, the host resource, and the requirement."""
-    host = builder.make_resource(GraphSlugs.INVESTIGATION)
+    host = builder.make_resource(GraphSlugs.DOCUMENT_SUBMISSION)
     requirement = make_requirement(builder, name)
     builder.link(str(requirement.pk), submission=host)
     service_request = build_service_request(
@@ -569,7 +569,7 @@ class RequirementsByIdTests(TestCase):
 class DashboardUnresolvedRollupTests(TestCase):
     """The unresolved-thread roll-up: an SR's card count spans threads on the
     SR and on the host resources its process requirements' submission_data
-    points at (its related investigation/alteration/inspection)."""
+    points at (e.g. a document submission)."""
 
     @classmethod
     def setUpTestData(cls):

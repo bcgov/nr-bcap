@@ -102,7 +102,7 @@ class WfsIntersectService:
 
     @staticmethod
     def _ring_poslist(ring):
-        return " ".join(f"{x} {y}" for x, y in ring.coords)
+        return " ".join(f"{x} {y}" for x, y, *_ in ring.coords)
 
     @classmethod
     def _polygon_rings_gml3(cls, poly):

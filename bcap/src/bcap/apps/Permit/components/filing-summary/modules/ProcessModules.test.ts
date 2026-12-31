@@ -3,10 +3,12 @@ import { mount, flushPromises } from '@vue/test-utils';
 import type { PermitApplicationProcessModuleTile } from '@/bcap/client/types.gen.ts';
 
 const notifyError = vi.hoisted(() => vi.fn());
+const notifyWarn = vi.hoisted(() => vi.fn());
 // Spread the real module: the error paths below use its inlineMessage.
 vi.mock('@/bcap/notify.ts', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/bcap/notify.ts')>()),
     notifyError,
+    notifyWarn,
 }));
 
 const routerMock = vi.hoisted(() => ({
@@ -29,6 +31,7 @@ const api = vi.hoisted(() => ({
     setRequirementStatus: vi.fn(),
     setRequirementAssignee: vi.fn(),
     fetchAssignableContributors: vi.fn().mockResolvedValue([]),
+    clearCertificationDrafts: vi.fn().mockResolvedValue(undefined),
     // The message store badges unresolved counts per module on mount, and
     // loads each opened module's requirement threads alongside their details.
     getSubmissionModulesUnresolvedCounts: vi.fn().mockResolvedValue([]),
@@ -36,7 +39,7 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('@/bcap/apps/Permit/api.ts', () => api);
 
-import ProcessModules from './ProcessModules.vue';
+import ProcessModules from '@/bcap/apps/Permit/components/filing-summary/modules/ProcessModules.vue';
 
 // PrimeVue accordion/dialog stubs that always render their slots, so content is
 // asserted without driving the real open/close behavior.
@@ -101,7 +104,11 @@ const moduleTile = (opts: {
         },
     }) as unknown as PermitApplicationProcessModuleTile;
 
-import { requirementDetail } from './testFixtures.ts';
+import { requirementDetail } from '@/bcap/apps/Permit/components/filing-summary/modules/testFixtures.ts';
+import {
+    clearRequirementCache,
+    type RequirementItem,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
 
 function mountModules(props: Record<string, unknown>) {
     return mount(ProcessModules, {
@@ -117,6 +124,8 @@ function mountModules(props: Record<string, unknown>) {
 beforeEach(() => {
     routerMock.query = {};
     routerMock.push.mockReset();
+    notifyError.mockClear();
+    notifyWarn.mockClear();
     Object.values(api).forEach((fn) => fn.mockReset());
     api.fetchRequirementDetails.mockResolvedValue([]);
     api.removeModuleAndRequirements.mockResolvedValue(undefined);
@@ -129,9 +138,11 @@ beforeEach(() => {
     // The reset above drops the hoisted default; without a list the staff
     // assignee control renders nothing and takes its requirement row with it.
     api.fetchAssignableContributors.mockResolvedValue([]);
+    api.clearCertificationDrafts.mockResolvedValue(undefined);
     api.getSubmissionModulesUnresolvedCounts.mockResolvedValue([]);
     api.getThreadsForResources.mockResolvedValue(new Map());
     sessionStorage.clear();
+    clearRequirementCache();
     vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
@@ -729,6 +740,305 @@ describe('ProcessModules in-flight guards', () => {
         vm.onToggleRequirement(requirement);
 
         expect(api.setRequirementStatus).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('ProcessModules certification gate', () => {
+    // Certification steps are identified by their workflow slugs via the rule
+    // registry. Prior steps must be complete for them to be enabled; once a
+    // cert completes, prior steps that carry an HCA PA rule are locked.
+    const RC_SLUG =
+        'submissions/hcaPermitApplication/archaeologistCertification';
+    const PRIOR_SLUG = 'submissions/hcaPermitApplication/personnel';
+
+    const rcDetail = (status: string) =>
+        requirementDetail({
+            id: 'rc-req',
+            workflowUrl: RC_SLUG,
+            processStatus: status,
+        });
+
+    const priorDetail = (id: string, status: string, workflowUrl?: string) =>
+        requirementDetail({ id, processStatus: status, workflowUrl });
+
+    // Both requirements in one module so the auto-opened panel hydrates both.
+    const twoModuleTiles = () => [
+        moduleTile({
+            tileid: 'm1',
+            name: 'Application',
+            order: 1,
+            requirements: [
+                { name: 'Site Info', resourceId: 'prior-req', order: 1 },
+                { name: 'R&C', resourceId: 'rc-req', order: 2 },
+            ],
+        }),
+    ];
+
+    it('stores the cert requirement ids in sessionStorage when found', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Required'),
+        ]);
+        mountModules({ modules: twoModuleTiles(), isStaff: false });
+        await flushPromises();
+
+        expect(sessionStorage.getItem('bcap_cert_reqs_permit-1')).toBe(
+            JSON.stringify(['rc-req']),
+        );
+    });
+
+    it('reports R&C as disabled when prior steps are incomplete', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Required'),
+            rcDetail('Required'),
+        ]);
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            isCompleteDisabled: (r: RequirementItem) => boolean;
+            state: { rows: { requirements: RequirementItem[] }[] };
+        };
+        const rcReq = vm.state.rows
+            .flatMap((r) => r.requirements)
+            .find((r) => r.resourceId === 'rc-req')!;
+        expect(vm.isCompleteDisabled(rcReq)).toBe(true);
+    });
+
+    it('reports R&C as enabled when all prior steps are complete', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Required'),
+        ]);
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            isCompleteDisabled: (r: RequirementItem) => boolean;
+            state: { rows: { requirements: RequirementItem[] }[] };
+        };
+        const rcReq = vm.state.rows
+            .flatMap((r) => r.requirements)
+            .find((r) => r.resourceId === 'rc-req')!;
+        expect(vm.isCompleteDisabled(rcReq)).toBe(false);
+    });
+
+    it('locks prior steps once R&C is complete', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed', PRIOR_SLUG),
+            rcDetail('Completed'),
+        ]);
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            editLocked: (r: RequirementItem) => boolean;
+            state: { rows: { requirements: RequirementItem[] }[] };
+        };
+        const allReqs = vm.state.rows.flatMap((r) => r.requirements);
+        const priorReq = allReqs.find((r) => r.resourceId === 'prior-req')!;
+        const rcReq = allReqs.find((r) => r.resourceId === 'rc-req')!;
+        expect(vm.editLocked(priorReq)).toBe(true);
+        // R&C itself is not locked
+        expect(vm.editLocked(rcReq)).toBe(false);
+    });
+
+    it('does not lock prior steps when R&C is not yet complete', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Required'),
+        ]);
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            editLocked: (r: RequirementItem) => boolean;
+            state: { rows: { requirements: RequirementItem[] }[] };
+        };
+        const priorReq = vm.state.rows
+            .flatMap((r) => r.requirements)
+            .find((r) => r.resourceId === 'prior-req')!;
+        expect(vm.editLocked(priorReq)).toBe(false);
+    });
+
+    it('onEditApplication clears the certification draft and toggles the requirement', async () => {
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Completed'),
+        ]);
+        api.setRequirementStatus.mockResolvedValue(undefined);
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            onEditApplication: (r: {
+                resourceId: string;
+                processStatus: string | null;
+            }) => Promise<void>;
+        };
+        const rcReq = { resourceId: 'rc-req', processStatus: 'Completed' };
+        await vm.onEditApplication(rcReq);
+
+        expect(api.clearCertificationDrafts).toHaveBeenCalledWith('permit-1');
+        expect(api.setRequirementStatus).toHaveBeenCalled();
+    });
+
+    it('onEditApplication also resets the sibling certification when it is completed', async () => {
+        const PROPONENT_SLUG =
+            'submissions/hcaPermitApplication/proponentCertification';
+        api.fetchRequirementDetails.mockResolvedValue([
+            priorDetail('prior-req', 'Completed'),
+            rcDetail('Completed'),
+            requirementDetail({
+                id: 'proponent-req',
+                workflowUrl: PROPONENT_SLUG,
+                processStatus: 'Completed',
+            }),
+        ]);
+        api.setRequirementStatus.mockResolvedValue(undefined);
+        const wrapper = mountModules({
+            modules: [
+                moduleTile({
+                    tileid: 'm1',
+                    name: 'Application',
+                    order: 1,
+                    requirements: [
+                        {
+                            name: 'Site Info',
+                            resourceId: 'prior-req',
+                            order: 1,
+                        },
+                        { name: 'Arch Cert', resourceId: 'rc-req', order: 2 },
+                        {
+                            name: 'Prop Cert',
+                            resourceId: 'proponent-req',
+                            order: 3,
+                        },
+                    ],
+                }),
+            ],
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const vm = wrapper.vm as unknown as {
+            onEditApplication: (r: {
+                resourceId: string;
+                processStatus: string | null;
+            }) => Promise<void>;
+        };
+        await vm.onEditApplication({
+            resourceId: 'rc-req',
+            processStatus: 'Completed',
+        });
+
+        // Both certifications should have been reset.
+        expect(api.setRequirementStatus).toHaveBeenCalledTimes(2);
+        expect(api.setRequirementStatus).toHaveBeenCalledWith(
+            'rc-req',
+            expect.any(String),
+        );
+        expect(api.setRequirementStatus).toHaveBeenCalledWith(
+            'proponent-req',
+            expect.any(String),
+        );
+        expect(api.clearCertificationDrafts).toHaveBeenCalledWith('permit-1');
+    });
+
+    it('onEditPriorStep warns and does not navigate when R&C is confirmed complete', async () => {
+        api.fetchRequirementDetails
+            // initial hydration
+            .mockResolvedValueOnce([
+                priorDetail('prior-req', 'Completed'),
+                rcDetail('Completed'),
+            ])
+            // fresh RC check in onEditPriorStep
+            .mockResolvedValueOnce([rcDetail('Completed')]);
+
+        sessionStorage.setItem(
+            'bcap_cert_reqs_permit-1',
+            JSON.stringify(['rc-req']),
+        );
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const windowOpen = vi
+            .spyOn(window, 'open')
+            .mockImplementation(() => null);
+        const vm = wrapper.vm as unknown as {
+            onEditPriorStep: (r: {
+                resourceId: string;
+                workflowUrl: string;
+            }) => Promise<void>;
+        };
+        await vm.onEditPriorStep({
+            resourceId: 'prior-req',
+            workflowUrl: '/some/url',
+        });
+
+        expect(notifyWarn).toHaveBeenCalled();
+        expect(windowOpen).not.toHaveBeenCalled();
+        windowOpen.mockRestore();
+    });
+
+    it('onEditPriorStep opens the workflow when R&C is not complete', async () => {
+        api.fetchRequirementDetails
+            // initial hydration
+            .mockResolvedValueOnce([
+                priorDetail('prior-req', 'Completed'),
+                rcDetail('Required'),
+            ])
+            // fresh RC check
+            .mockResolvedValueOnce([rcDetail('Required')]);
+
+        sessionStorage.setItem(
+            'bcap_cert_reqs_permit-1',
+            JSON.stringify(['rc-req']),
+        );
+        const wrapper = mountModules({
+            modules: twoModuleTiles(),
+            isStaff: false,
+        });
+        await flushPromises();
+
+        const windowOpen = vi
+            .spyOn(window, 'open')
+            .mockImplementation(() => null);
+        const vm = wrapper.vm as unknown as {
+            onEditPriorStep: (r: {
+                resourceId: string;
+                workflowUrl: string;
+            }) => Promise<void>;
+        };
+        await vm.onEditPriorStep({
+            resourceId: 'prior-req',
+            workflowUrl: '/some/url',
+        });
+
+        expect(notifyWarn).not.toHaveBeenCalled();
+        expect(windowOpen).toHaveBeenCalledWith(
+            '/some/url?requirementId=prior-req&permit=permit-1',
+            '_blank',
+        );
+        windowOpen.mockRestore();
     });
 });
 

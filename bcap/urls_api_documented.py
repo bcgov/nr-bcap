@@ -33,6 +33,7 @@ from bcap.views.permit_application_api import (
 )
 from bcap.views.contributor_api import (
     AssignableContributorsView,
+    CurrentUserContributorView,
     UnlinkedContributorsView,
 )
 from bcap.views.process_requirement_api import (
@@ -58,6 +59,9 @@ from bcap.views.wfs_intersect_api import WfsIntersectView
 from bcap.views.registration_link_api import (
     AssignableGroupsView,
     RegistrationLinkView,
+)
+from bcap.views.submit_hca_permit_application_api import (
+    SubmitHcaPermitApplicationView,
 )
 
 # Hand-written routes that belong in the OpenAPI schema. Declared WITHOUT the
@@ -143,6 +147,12 @@ documented_api_patterns = [
         AssignableContributorsView.as_view(),
         name="assignable_contributors",
     ),
+    # The Contributor linked to the authenticated user.
+    path(
+        "api/contributors/me",
+        CurrentUserContributorView.as_view(),
+        name="contributor_me",
+    ),
     path(
         "api/assignable_groups",
         AssignableGroupsView.as_view(),
@@ -198,6 +208,12 @@ documented_api_patterns = [
         "api/process_requirement/<uuid:requirement_id>/status",
         RequirementStatusView.as_view(),
         name="requirement_status",
+    ),
+    # Submit the assembled HCA Permit Application from all section drafts.
+    path(
+        "api/bcap_service_request/<uuid:pk>/submit_hca_permit_application",
+        SubmitHcaPermitApplicationView.as_view(),
+        name="submit_hca_permit_application",
     ),
     path(
         "api/bcap_message/threads",

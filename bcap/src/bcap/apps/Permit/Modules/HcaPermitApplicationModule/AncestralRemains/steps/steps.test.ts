@@ -3,7 +3,8 @@ import { ref } from 'vue';
 import type { Ref } from 'vue';
 import { shallowMount, config } from '@vue/test-utils';
 
-import Step1 from './Step1_AncestralRemains.vue';
+import Step1 from './Step1_About.vue';
+import Step2 from './Step2_AncestralRemains.vue';
 
 config.global.renderStubDefaultSlot = true;
 
@@ -53,23 +54,27 @@ const widgetAliases = (wrapper: ReturnType<typeof shallowMount>): string[] =>
         .findAllComponents({ name: 'GenericWidget' })
         .map((w) => w.props('nodeAlias') as string);
 
+const steps = { Step1, Step2 };
+
 describe('AncestralRemains steps', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         draftStepContainer.typedDraftData.value = {};
     });
 
-    it('Step1 renders and exposes isValid()', () => {
-        const wrapper = shallowMount(Step1, globalMountOptions);
-        expect(wrapper.html()).toBeTruthy();
-        expect(
-            typeof (
-                wrapper.vm as unknown as { isValid: () => boolean }
-            ).isValid(),
-        ).toBe('boolean');
-    });
+    for (const [name, component] of Object.entries(steps)) {
+        it(`${name} renders and exposes isValid()`, () => {
+            const wrapper = shallowMount(component, globalMountOptions);
+            expect(wrapper.html()).toBeTruthy();
+            expect(
+                typeof (
+                    wrapper.vm as unknown as { isValid: () => boolean }
+                ).isValid(),
+            ).toBe('boolean');
+        });
+    }
 
-    describe('Step1 AncestralRemains conditionals', () => {
+    describe('Step2 AncestralRemains conditionals', () => {
         it('shows ancestral_remains_non_alignment when does_ancestral_remains_protocol_align is false', () => {
             draftStepContainer.typedDraftData.value = {
                 ancestral_remains: {
@@ -80,7 +85,7 @@ describe('AncestralRemains steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step1, globalMountOptions);
+            const wrapper = shallowMount(Step2, globalMountOptions);
             expect(widgetAliases(wrapper)).toContain(
                 'ancestral_remains_non_alignment',
             );
@@ -96,7 +101,7 @@ describe('AncestralRemains steps', () => {
                     },
                 },
             };
-            const wrapper = shallowMount(Step1, globalMountOptions);
+            const wrapper = shallowMount(Step2, globalMountOptions);
             expect(widgetAliases(wrapper)).not.toContain(
                 'ancestral_remains_non_alignment',
             );

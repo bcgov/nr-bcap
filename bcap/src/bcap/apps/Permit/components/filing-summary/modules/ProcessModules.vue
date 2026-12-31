@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Accordion from 'primevue/accordion';
 import AccordionPanel from 'primevue/accordionpanel';
@@ -12,6 +12,11 @@ import { routeNames } from '@/bcap/apps/Permit/routes.ts';
 import { usePermitHeaderStore } from '@/bcap/stores/permitHeader.ts';
 import { useDragReorder } from '@/bcap/apps/Permit/composables/useDragReorder.ts';
 import { useModuleActions } from '@/bcap/apps/Permit/composables/useModuleActions.ts';
+import {
+    clearCertificationDrafts,
+    fetchRequirementDetails,
+} from '@/bcap/apps/Permit/api.ts';
+import { notifyWarn } from '@/bcap/notify.ts';
 import ReviewSummary, {
     type ReviewField,
 } from '@/bcap/apps/Permit/Modules/ReviewSummary.vue';
@@ -21,10 +26,23 @@ import ModulePanelHeader from '@/bcap/apps/Permit/components/filing-summary/modu
 import RequirementRow from '@/bcap/apps/Permit/components/filing-summary/modules/RequirementRow.vue';
 import InlineError from '@/bcap/components/InlineError.vue';
 import {
+    isComplete,
     STATUS_ICON,
     type ModuleRow,
     type RequirementItem,
 } from '@/bcap/apps/Permit/components/filing-summary/modules/moduleRows.ts';
+import {
+    statusOverrideFor,
+    completeDisabledFor,
+    editLockedFor,
+    editIsApplicationFor,
+    actionsHiddenFor,
+    requiresFreshStatusCheck,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/rules/index.ts';
+import type {
+    RuleContext,
+    StatusOverride,
+} from '@/bcap/apps/Permit/components/filing-summary/modules/rules/index.ts';
 
 const props = defineProps<{
     modules: PermitApplicationProcessModuleTile[];
@@ -33,6 +51,7 @@ const props = defineProps<{
     isStaff?: boolean;
     applicationId?: string;
     summaryFields?: ReviewField[];
+    permitTypes?: string[];
 }>();
 
 const emit = defineEmits<{
@@ -54,6 +73,7 @@ const {
     onAddRequirement,
     onToggleCompleted,
     onToggleRequirement,
+    onEditRequirement,
     onAssignRequirement,
     loadAssignees,
     moduleRemove,
@@ -135,6 +155,146 @@ const onViewSubmission = (
 // All requirements are shown, internal ones included.
 const visibleRequirements = (row: ModuleRow): RequirementItem[] =>
     row.requirements;
+
+// Flat ordered list of all requirements across all module rows.
+const flatRequirements = computed((): RequirementItem[] =>
+    state.rows.flatMap((row) => row.requirements),
+);
+
+// Permit types are populated from the HCA PA section draft (application_contacts),
+// which persists for the lifetime of the in-progress application.
+const resolvedPermitTypes = ref<string[]>(props.permitTypes ?? []);
+
+watch(
+    () => props.permitTypes,
+    (types) => {
+        if (types?.length) resolvedPermitTypes.value = types;
+    },
+);
+
+// Build a RuleContext for a single requirement. All rule calls share the same
+// flat list and permit types so they reason over the same snapshot.
+const makeRuleCtx = (requirement: RequirementItem): RuleContext => ({
+    self: requirement,
+    flatRequirements: flatRequirements.value,
+    context: { permitTypes: resolvedPermitTypes.value },
+});
+
+const requirementStatusOverride = (
+    requirement: RequirementItem,
+): StatusOverride | null => statusOverrideFor(makeRuleCtx(requirement));
+
+const isCompleteDisabled = (requirement: RequirementItem): boolean =>
+    completeDisabledFor(makeRuleCtx(requirement));
+
+const editLocked = (requirement: RequirementItem): boolean =>
+    editLockedFor(makeRuleCtx(requirement));
+
+const isRAndC = (requirement: RequirementItem): boolean =>
+    editIsApplicationFor(makeRuleCtx(requirement));
+
+const isActionsHidden = (requirement: RequirementItem): boolean =>
+    actionsHiddenFor(makeRuleCtx(requirement));
+
+// Steps whose fresh status must be checked before prior steps can be edited
+// (the certification steps). Derived from rules so ProcessModules stays
+// slug-agnostic.
+const rcRequirements = computed((): RequirementItem[] =>
+    flatRequirements.value.filter((r) =>
+        requiresFreshStatusCheck(r.workflowSlug),
+    ),
+);
+
+// Reset certifications: toggle status back to in-progress and clear the
+// certification fields from the section draft so the applicant must re-certify.
+// Any other completed certification is also reset, since all certs share the
+// same section draft and must be re-certified after the application is edited.
+const onEditApplication = async (requirement: RequirementItem) => {
+    const certsToToggle = [
+        requirement,
+        ...rcRequirements.value.filter(
+            (cert) =>
+                cert.resourceId !== requirement.resourceId &&
+                isComplete(cert.processStatus),
+        ),
+    ];
+    for (const cert of certsToToggle) {
+        await onToggleRequirement(cert);
+    }
+    await clearCertificationDrafts(props.permitId);
+};
+
+// Persist all certification requirement IDs in sessionStorage so
+// WorkflowStepper can enforce the URL gate without the full module list.
+watch(
+    rcRequirements,
+    (reqs) => {
+        const ids = reqs.map((r) => r.resourceId).filter(Boolean);
+        if (ids.length) {
+            sessionStorage.setItem(
+                `bcap_cert_reqs_${props.permitId}`,
+                JSON.stringify(ids),
+            );
+        }
+    },
+    { immediate: true },
+);
+
+// Keep a section summary in localStorage so certification workflows can display
+// the current state of all previous sections when the user opens them.
+watch(
+    flatRequirements,
+    (reqs) => {
+        const summary = reqs
+            .filter((r) => r.name && r.processStatus !== null)
+            .map((r) => ({ name: r.name, status: r.processStatus ?? '' }));
+        localStorage.setItem(
+            `bcap_sections_${props.permitId}`,
+            JSON.stringify(summary),
+        );
+    },
+    { immediate: true },
+);
+
+// Click guard for the Edit buttons on prior steps. Fetches fresh certification
+// statuses before opening the section: if any cert has been completed, syncs
+// the page and blocks navigation with a warning.
+const onEditPriorStep = async (requirement: RequirementItem) => {
+    const url = `${requirement.workflowUrl}?requirementId=${requirement.resourceId}&permit=${props.permitId}`;
+
+    if (!rcRequirements.value.length) {
+        await onEditRequirement(requirement);
+        window.location.href = url;
+        return;
+    }
+
+    const certIds = rcRequirements.value.map((r) => r.resourceId);
+    let anyCertComplete = rcRequirements.value.some((r) =>
+        isComplete(r.processStatus),
+    );
+    try {
+        const details = await fetchRequirementDetails(certIds);
+        anyCertComplete = details.some((d) =>
+            isComplete(
+                d.aliased_data?.sub_requirement_assessment_n1?.aliased_data
+                    ?.process_status?.display_value ?? null,
+            ),
+        );
+    } catch {
+        // Fail open: if the check fails, use the cached status.
+    }
+
+    if (anyCertComplete) {
+        notifyWarn(
+            'Section locked',
+            'A certification step has been completed. Click "Edit Application" on that row to re-open the application for editing.',
+        );
+        return;
+    }
+
+    await onEditRequirement(requirement);
+    window.open(url, '_blank');
+};
 
 const archesResourceId = (row: ModuleRow, index: number): string =>
     row.hostResourceId || (index === 0 ? props.permitId : '');
@@ -279,9 +439,28 @@ const archesResourceId = (row: ModuleRow, index: number): string =>
                                         "
                                         :assignees="state.assignees"
                                         :position="reqIndex + 1"
+                                        :complete-disabled="
+                                            isCompleteDisabled(requirement)
+                                        "
+                                        :edit-locked="editLocked(requirement)"
+                                        :edit-is-application="
+                                            isRAndC(requirement)
+                                        "
+                                        :actions-hidden="
+                                            isActionsHidden(requirement)
+                                        "
+                                        :status-override="
+                                            requirementStatusOverride(
+                                                requirement,
+                                            )
+                                        "
                                         @toggle="
                                             onToggleRequirement(requirement)
                                         "
+                                        @edit-application="
+                                            onEditApplication(requirement)
+                                        "
+                                        @edit="onEditPriorStep(requirement)"
                                         @assign="
                                             (contributorId) =>
                                                 onAssignRequirement(
