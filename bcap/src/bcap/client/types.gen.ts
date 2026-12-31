@@ -2835,7 +2835,7 @@ export type HcaPermit = {
 
 export type HcaPermitApplication = {
     resourceinstanceid?: string | null;
-    aliased_data?: ResourceAliasedData;
+    aliased_data?: HcaPermitApplicationResourceAliasedData;
     readonly graph_has_different_publication: boolean;
     readonly name: string | null;
     readonly descriptors: {
@@ -2853,12 +2853,16 @@ export type HcaPermitApplication = {
     readonly principaluser: number | null;
 };
 
-export type HcaPermitApplicationAncestralRemainsTile = {
+export type HcaPermitApplicationAdditionalRepositoryAliasedData = {
+    additional_repository?: ResourceInstanceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationAdditionalRepositoryTile = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationAdditionalRepositoryAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2872,6 +2876,72 @@ export type HcaPermitApplicationAncestralRemainsTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationAffectedArchaeologicalSiteAliasedData = {
+    /**
+     * Enter text
+     */
+    anticipated_impacts?: StringAliasedNodeData | null;
+    affected_archaeological_site: ResourceInstanceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationAffectedArchaeologicalSiteTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAffectedArchaeologicalSiteAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationAncestralRemainsAliasedData = {
+    does_ancestral_remains_protocol_align?: BooleanAliasedNodeData | null;
+    ancestral_remains_non_alignment?: StringAliasedNodeData | null;
+    ancestral_remains_management?: ReferenceAliasedNodeData | null;
+    ancestral_remains_additional_comments?: StringAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationAncestralRemainsTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAncestralRemainsAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationApplicationContactsAliasedData = {
+    /**
+     * Select the Archaeologist Responsible for the Permit Application
+     */
+    archaeologist?: ResourceInstanceAliasedNodeData | null;
+    is_first_permit_application: BooleanAliasedNodeData | null;
+    proponent: ResourceInstanceAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationApplicationContactsTile = {
@@ -2879,7 +2949,7 @@ export type HcaPermitApplicationApplicationContactsTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationApplicationContactsAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2893,6 +2963,34 @@ export type HcaPermitApplicationApplicationContactsTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationApplicationOverviewAliasedData = {
+    /**
+     * Select an option
+     */
+    permit_type?: ReferenceAliasedNodeData | null;
+    standard_permit_term?: BooleanAliasedNodeData | null;
+    /**
+     * Please describe the permet term being requested
+     */
+    other_permit_term?: StringAliasedNodeData | null;
+    is_replacement_permit?: BooleanAliasedNodeData | null;
+    existing_permit_number?: ResourceInstanceAliasedNodeData | null;
+    has_concurrent_permits?: BooleanAliasedNodeData | null;
+    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    deliverables_due_date_type?: ReferenceAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    sector?: ReferenceAliasedNodeData | null;
+    /**
+     * Describe the proponent's proposed project, associated archaeological work, location and timeline (start date and duration)
+     */
+    project_description?: StringAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationApplicationOverviewTile = {
@@ -2900,7 +2998,7 @@ export type HcaPermitApplicationApplicationOverviewTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationApplicationOverviewAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2914,6 +3012,118 @@ export type HcaPermitApplicationApplicationOverviewTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationAssessmentOversightResponsibilityAliasedData = {
+    /**
+     * Select an option
+     */
+    cultural_area?: ReferenceAliasedNodeData | null;
+    responsible_person?: ResourceInstanceAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    responsibility_role?: ReferenceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationAssessmentOversightResponsibilityTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAssessmentOversightResponsibilityAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationHipPreviousStudiesAliasedData = {
+    hip_study_title?: StringAliasedNodeData | null;
+    hip_study_proximity_m?: StringAliasedNodeData | null;
+    hip_study_year?: StringAliasedNodeData | null;
+    hip_study_comments?: StringAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationHipPreviousStudiesTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationHipPreviousStudiesAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationHipRecordedArchaeologicalSitesAliasedData = {
+    hip_archaeological_site?: ResourceInstanceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationHipRecordedArchaeologicalSitesTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationHipRecordedArchaeologicalSitesAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationMaterialCollectionAliasedData = {
+    collection_approach?: ReferenceAliasedNodeData | null;
+    /**
+     * Provide additional details about the collection approach.
+     */
+    collection_approach_details?: StringAliasedNodeData | null;
+    collection_additional_comments?: StringAliasedNodeData | null;
+    sampled_material_type?: ReferenceAliasedNodeData | null;
+    /**
+     * Describe the approach to collecting and handling sampled material.
+     */
+    sampled_material_approach?: StringAliasedNodeData | null;
+    does_sampling_align?: BooleanAliasedNodeData | null;
+    sampling_non_alignment?: StringAliasedNodeData | null;
+    sampled_material_additional_comments?: StringAliasedNodeData | null;
+    does_material_analysis_align?: BooleanAliasedNodeData | null;
+    material_analysis_non_alignment?: StringAliasedNodeData | null;
+    does_sample_analysis_align?: BooleanAliasedNodeData | null;
+    sample_analysis_non_alignment?: StringAliasedNodeData | null;
+    does_significance_align?: BooleanAliasedNodeData | null;
+    significance_non_alignment?: StringAliasedNodeData | null;
+    does_impacts_assessment_align?: BooleanAliasedNodeData | null;
+    impacts_assessment_non_alignment?: StringAliasedNodeData | null;
+    collection_additional_discussion?: StringAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationMaterialCollectionTile = {
@@ -2921,7 +3131,7 @@ export type HcaPermitApplicationMaterialCollectionTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationMaterialCollectionAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2937,12 +3147,189 @@ export type HcaPermitApplicationMaterialCollectionTile = {
     } | null;
 };
 
+export type HcaPermitApplicationMethodologyAliasedData = {
+    confirms_methods_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    methods_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the research design and overall field methods to be employed.
+     */
+    research_design?: StringAliasedNodeData | null;
+    confirms_pre_field_research_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate pre-field research approach(es) to be used.
+     */
+    pre_field_research_non_alignment?: StringAliasedNodeData | null;
+    confirms_survey_coverage_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate survey coverage approach(es) to be used.
+     */
+    survey_coverage_non_alignment?: StringAliasedNodeData | null;
+    confirms_arch_potential_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate archaeological potential assessment approach(es) to be used.
+     */
+    arch_potential_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the approach to sites with archaeological bearing sediments, including testing methods.
+     */
+    arch_bearing_sediment_approach?: StringAliasedNodeData | null;
+    confirms_subsurface_testing_aligns?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate subsurface testing approach(es) to be used.
+     */
+    subsurface_testing_non_alignment?: StringAliasedNodeData | null;
+    has_machine_assisted_methods?: BooleanAliasedNodeData | null;
+    machine_assisted_methods?: ReferenceAliasedNodeData | null;
+    /**
+     * Describe the machine-assisted survey methods, equipment, operator qualifications, and monitoring protocols.
+     */
+    machine_assisted_approach?: StringAliasedNodeData | null;
+    machine_assisted_methods_align?: BooleanAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    intact_site_sediment_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    disturbed_site_sediment_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    site_sediment_with_potential_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    intact_deposits_communication_approach?: StringAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    other_machine_methods_approach?: StringAliasedNodeData | null;
+    has_winter_methods?: BooleanAliasedNodeData | null;
+    winter_methods_align?: BooleanAliasedNodeData | null;
+    /**
+     * Describe the specific winter field methods to be used.
+     */
+    winter_methods_description?: StringAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate winter methods approach(es) to be used.
+     */
+    winter_methods_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe any other field methods not covered in the previous sections.
+     */
+    other_field_methods?: StringAliasedNodeData | null;
+};
+
 export type HcaPermitApplicationMethodologyTile = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationMethodologyAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationPermitScopeAliasedData = {
+    permit_scope_hip?: HcaPermitApplicationPermitScopeHipTile | null;
+    permit_scope_alteration?: HcaPermitApplicationPermitScopeAlterationTile | null;
+};
+
+export type HcaPermitApplicationPermitScopeAlterationAliasedData = {
+    project_location?: StringAliasedNodeData | null;
+    related_assessment?: Array<HcaPermitApplicationRelatedAssessmentTile> | null;
+    affected_archaeological_site?: Array<HcaPermitApplicationAffectedArchaeologicalSiteTile> | null;
+    alteration_project_description?: StringAliasedNodeData | null;
+    alteration_timing?: StringAliasedNodeData | null;
+    previous_assessment_discussion?: StringAliasedNodeData | null;
+    impact_management_approach?: StringAliasedNodeData | null;
+    stockpile_plan_required?: BooleanAliasedNodeData | null;
+    stockpile_plan_approach?: StringAliasedNodeData | null;
+    impact_management_additional_comments?: StringAliasedNodeData | null;
+    has_related_permits?: BooleanAliasedNodeData | null;
+    related_permits_description?: StringAliasedNodeData | null;
+    first_nation_file_numbers?: StringAliasedNodeData | null;
+    related_permits_additional_comments?: StringAliasedNodeData | null;
+    additional_discussion?: StringAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationPermitScopeAlterationTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationPermitScopeAlterationAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationPermitScopeHipAliasedData = {
+    hip_recorded_archaeological_sites?: Array<HcaPermitApplicationHipRecordedArchaeologicalSitesTile> | null;
+    hip_goals_and_objectives?: StringAliasedNodeData | null;
+    hip_previous_studies?: Array<HcaPermitApplicationHipPreviousStudiesTile> | null;
+    hip_assessment_area_size_ha?: StringAliasedNodeData | null;
+    hip_development_selection?: StringAliasedNodeData | null;
+    hip_addresses_chance_finds?: BooleanAliasedNodeData | null;
+    hip_chance_finds_details?: StringAliasedNodeData | null;
+    hip_confirms_objectives_align?: BooleanAliasedNodeData | null;
+    hip_objectives_non_alignment?: StringAliasedNodeData | null;
+    hip_other_objectives?: StringAliasedNodeData | null;
+    hip_has_aoa?: BooleanAliasedNodeData | null;
+    hip_has_predictive_model?: BooleanAliasedNodeData | null;
+    hip_predictive_model_name?: StringAliasedNodeData | null;
+    hip_has_desk_based_assessment?: BooleanAliasedNodeData | null;
+    hip_has_field_studies?: BooleanAliasedNodeData | null;
+    hip_has_other_studies?: BooleanAliasedNodeData | null;
+    hip_has_related_alterations?: BooleanAliasedNodeData | null;
+    hip_first_nation_file_numbers?: StringAliasedNodeData | null;
+    hip_additional_discussion?: StringAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    hip_project_type_ref?: ReferenceAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    hip_application_area_type?: ReferenceAliasedNodeData | null;
+    hip_was_hip_aoa_permitted?: BooleanAliasedNodeData | null;
+    /**
+     * Select an option
+     */
+    hip_alteration_type?: ReferenceAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationPermitScopeHipTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationPermitScopeHipAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2963,7 +3350,7 @@ export type HcaPermitApplicationPermitScopeTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationPermitScopeAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2977,6 +3364,14 @@ export type HcaPermitApplicationPermitScopeTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationPersonnelAliasedData = {
+    assessment_oversight_responsibility?: Array<HcaPermitApplicationAssessmentOversightResponsibilityTile> | null;
+    has_directing_archaeologist?: BooleanAliasedNodeData | null;
+    archaeologist_deliverables_role?: StringAliasedNodeData | null;
+    applicant_responsibility_details?: StringAliasedNodeData | null;
+    personnel_additional_comments?: StringAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationPersonnelTile = {
@@ -2984,7 +3379,7 @@ export type HcaPermitApplicationPersonnelTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationPersonnelAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -2998,6 +3393,17 @@ export type HcaPermitApplicationPersonnelTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationReferencesCertificationAliasedData = {
+    references_cited?: StringAliasedNodeData | null;
+    follows_schedule_of_deliverables?: BooleanAliasedNodeData | null;
+    schedule_non_alignment?: StringAliasedNodeData | null;
+    archaeologist_certification_name?: StringAliasedNodeData | null;
+    archaeologist_certification_date?: StringAliasedNodeData | null;
+    proponent_certification_date?: StringAliasedNodeData | null;
+    proponent_certification_name?: StringAliasedNodeData | null;
+    proponent_certification_affiliation?: StringAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationReferencesCertificationTile = {
@@ -3005,7 +3411,7 @@ export type HcaPermitApplicationReferencesCertificationTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationReferencesCertificationAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -3019,6 +3425,69 @@ export type HcaPermitApplicationReferencesCertificationTile = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationRelatedAssessmentAliasedData = {
+    /**
+     * Select an option
+     */
+    study_type: ReferenceAliasedNodeDataRequired | null;
+    /**
+     * Enter text
+     */
+    proposed_alteration_proximity?: StringAliasedNodeData | null;
+    /**
+     * Enter date
+     */
+    assessment_year?: DateAliasedNodeData | null;
+    hca_permit?: ResourceInstanceAliasedNodeData | null;
+    /**
+     * Enter text
+     */
+    assessment_comments?: StringAliasedNodeData | null;
+};
+
+export type HcaPermitApplicationRelatedAssessmentTile = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationRelatedAssessmentAliasedData;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationRepositoryCurationAliasedData = {
+    additional_repository?: Array<HcaPermitApplicationAdditionalRepositoryTile> | null;
+    repository_contacted?: BooleanAliasedNodeData | null;
+    repository_written_confirmation?: BooleanAliasedNodeData | null;
+    repository?: ResourceInstanceAliasedNodeData | null;
+    has_multiple_repositories?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale for using multiple repositories.
+     */
+    additional_repository_rationale?: StringAliasedNodeData | null;
+    does_repository_materials_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate repository materials approach.
+     */
+    repository_materials_non_alignment?: StringAliasedNodeData | null;
+    /**
+     * Describe the alternate materials disposition plan.
+     */
+    alternate_disposition?: StringAliasedNodeData | null;
+    repository_additional_comments?: StringAliasedNodeData | null;
 };
 
 export type HcaPermitApplicationRepositoryCurationTile = {
@@ -3026,7 +3495,7 @@ export type HcaPermitApplicationRepositoryCurationTile = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationRepositoryCurationAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -3042,12 +3511,79 @@ export type HcaPermitApplicationRepositoryCurationTile = {
     } | null;
 };
 
+export type HcaPermitApplicationResourceAliasedData = {
+    application_overview?: HcaPermitApplicationApplicationOverviewTile | null;
+    application_contacts?: HcaPermitApplicationApplicationContactsTile | null;
+    permit_scope?: HcaPermitApplicationPermitScopeTile | null;
+    personnel?: HcaPermitApplicationPersonnelTile | null;
+    methodology?: HcaPermitApplicationMethodologyTile | null;
+    site_recording?: HcaPermitApplicationSiteRecordingTile | null;
+    material_collection?: HcaPermitApplicationMaterialCollectionTile | null;
+    ancestral_remains?: HcaPermitApplicationAncestralRemainsTile | null;
+    repository_curation?: HcaPermitApplicationRepositoryCurationTile | null;
+    references_certification?: HcaPermitApplicationReferencesCertificationTile | null;
+};
+
+export type HcaPermitApplicationSiteRecordingAliasedData = {
+    does_site_recording_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    site_recording_alternate_approach?: StringAliasedNodeData | null;
+    /**
+     * Describe any other approaches or investigations to be utilized (optional).
+     */
+    site_recording_other_approach_rationale?: StringAliasedNodeData | null;
+    /**
+     * Describe the scope and approach for archaeological excavation, including dimensions, unit count, and documentation methods.
+     */
+    excavation_description?: StringAliasedNodeData | null;
+    does_excavation_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    excavation_alternate_approach?: StringAliasedNodeData | null;
+    /**
+     * Describe any other approaches or investigations to be used and provide a rationale.
+     */
+    excavation_alternate_approach_rationale?: StringAliasedNodeData | null;
+    has_cmt_survey?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    cmt_non_alignment?: StringAliasedNodeData | null;
+    does_rock_art_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    rock_art_alternate_approach?: StringAliasedNodeData | null;
+    does_wet_site_approach_align?: BooleanAliasedNodeData | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    wet_sites_alternate_approach?: StringAliasedNodeData | null;
+    has_historical_site?: BooleanAliasedNodeData | null;
+    /**
+     * Describe the approach to historical sites, including artifact collection and analysis methods.
+     */
+    historical_site_approach?: StringAliasedNodeData | null;
+    has_site_flagging?: BooleanAliasedNodeData | null;
+    /**
+     * If boundaries will be flagged, describe the approach. If not, provide a rationale.
+     */
+    site_flagging_approach?: StringAliasedNodeData | null;
+    /**
+     * Include any additional discussion not covered above (optional).
+     */
+    site_recording_additional_discussion?: StringAliasedNodeData | null;
+};
+
 export type HcaPermitApplicationSiteRecordingTile = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedData;
+    aliased_data?: HcaPermitApplicationSiteRecordingAliasedData;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -5814,19 +6350,6 @@ export type RepositoryResourceAliasedData = {
     repository_notes?: Array<RepositoryRepositoryNotesTile> | null;
 };
 
-export type ResourceAliasedData = {
-    application_overview?: HcaPermitApplicationApplicationOverviewTile | null;
-    application_contacts?: HcaPermitApplicationApplicationContactsTile | null;
-    permit_scope?: HcaPermitApplicationPermitScopeTile | null;
-    personnel?: HcaPermitApplicationPersonnelTile | null;
-    methodology?: HcaPermitApplicationMethodologyTile | null;
-    site_recording?: HcaPermitApplicationSiteRecordingTile | null;
-    material_collection?: HcaPermitApplicationMaterialCollectionTile | null;
-    ancestral_remains?: HcaPermitApplicationAncestralRemainsTile | null;
-    repository_curation?: HcaPermitApplicationRepositoryCurationTile | null;
-    references_certification?: HcaPermitApplicationReferencesCertificationTile | null;
-};
-
 export type ResourceInstanceAliasedNodeData = {
     node_value: Array<{
         resourceId?: string;
@@ -7039,34 +7562,6 @@ export type ThreadRoot = {
     readonly graph_publication: string | null;
     readonly resource_instance_lifecycle_state: string;
     readonly principaluser: number | null;
-};
-
-export type TileAliasedData = {
-    is_replacement_permit?: BooleanAliasedNodeData | null;
-    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeData | null;
-    existing_permit_number?: ResourceInstanceAliasedNodeData | null;
-    /**
-     * Please describe the permet term being requested
-     */
-    other_permit_term?: StringAliasedNodeData | null;
-    has_concurrent_permits?: BooleanAliasedNodeData | null;
-    standard_permit_term?: BooleanAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    permit_type?: ReferenceAliasedNodeData | null;
-    /**
-     * Describe the proponent's proposed project, associated archaeological work, location and timeline (start date and duration)
-     */
-    project_description?: StringAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    deliverables_due_date_type?: ReferenceAliasedNodeData | null;
-    /**
-     * Select an option
-     */
-    sector?: ReferenceAliasedNodeData | null;
 };
 
 export type UrlAliasedNodeData = {
@@ -9674,8 +10169,70 @@ export type HcaPermitWritable = {
 
 export type HcaPermitApplicationWritable = {
     resourceinstanceid?: string | null;
-    aliased_data?: ResourceAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationResourceAliasedDataWritable;
     graph?: string | null;
+};
+
+export type HcaPermitApplicationAdditionalRepositoryAliasedDataWritable = {
+    additional_repository?: ResourceInstanceAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationAdditionalRepositoryTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAdditionalRepositoryAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationAffectedArchaeologicalSiteAliasedDataWritable =
+    {
+        /**
+         * Enter text
+         */
+        anticipated_impacts?: StringAliasedNodeDataWritable | null;
+        affected_archaeological_site: ResourceInstanceAliasedNodeDataWritable | null;
+    };
+
+export type HcaPermitApplicationAffectedArchaeologicalSiteTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationAffectedArchaeologicalSiteAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationAncestralRemainsAliasedDataWritable = {
+    does_ancestral_remains_protocol_align?: BooleanAliasedNodeDataWritable | null;
+    ancestral_remains_non_alignment?: StringAliasedNodeDataWritable | null;
+    ancestral_remains_management?: ReferenceAliasedNodeDataWritable | null;
+    ancestral_remains_additional_comments?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationAncestralRemainsTileWritable = {
@@ -9683,7 +10240,7 @@ export type HcaPermitApplicationAncestralRemainsTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationAncestralRemainsAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9697,6 +10254,15 @@ export type HcaPermitApplicationAncestralRemainsTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationApplicationContactsAliasedDataWritable = {
+    /**
+     * Select the Archaeologist Responsible for the Permit Application
+     */
+    archaeologist?: ResourceInstanceAliasedNodeDataWritable | null;
+    is_first_permit_application: BooleanAliasedNodeDataWritable | null;
+    proponent: ResourceInstanceAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationApplicationContactsTileWritable = {
@@ -9704,7 +10270,7 @@ export type HcaPermitApplicationApplicationContactsTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationApplicationContactsAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9718,6 +10284,34 @@ export type HcaPermitApplicationApplicationContactsTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationApplicationOverviewAliasedDataWritable = {
+    /**
+     * Select an option
+     */
+    permit_type?: ReferenceAliasedNodeDataWritable | null;
+    standard_permit_term?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Please describe the permet term being requested
+     */
+    other_permit_term?: StringAliasedNodeDataWritable | null;
+    is_replacement_permit?: BooleanAliasedNodeDataWritable | null;
+    existing_permit_number?: ResourceInstanceAliasedNodeDataWritable | null;
+    has_concurrent_permits?: BooleanAliasedNodeDataWritable | null;
+    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeDataWritable | null;
+    /**
+     * Select an option
+     */
+    deliverables_due_date_type?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Select an option
+     */
+    sector?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Describe the proponent's proposed project, associated archaeological work, location and timeline (start date and duration)
+     */
+    project_description?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationApplicationOverviewTileWritable = {
@@ -9725,7 +10319,7 @@ export type HcaPermitApplicationApplicationOverviewTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationApplicationOverviewAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9739,6 +10333,121 @@ export type HcaPermitApplicationApplicationOverviewTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationAssessmentOversightResponsibilityAliasedDataWritable =
+    {
+        /**
+         * Select an option
+         */
+        cultural_area?: ReferenceAliasedNodeDataWritable | null;
+        responsible_person?: ResourceInstanceAliasedNodeDataWritable | null;
+        /**
+         * Select an option
+         */
+        responsibility_role?: ReferenceAliasedNodeDataWritable | null;
+    };
+
+export type HcaPermitApplicationAssessmentOversightResponsibilityTileWritable =
+    {
+        tileid?: string | null;
+        resourceinstance?: string | null;
+        nodegroup?: string | null;
+        parenttile?: string | null;
+        aliased_data?: HcaPermitApplicationAssessmentOversightResponsibilityAliasedDataWritable;
+        sortorder?: number | null;
+        provisionaledits?: {
+            [key: string]: {
+                value?: {
+                    [key: string]: unknown;
+                };
+                status?: string;
+                action?: string;
+                reviewer?: number | null;
+                timestamp?: string | null;
+                reviewtimestamp?: string | null;
+            };
+        } | null;
+    };
+
+export type HcaPermitApplicationHipPreviousStudiesAliasedDataWritable = {
+    hip_study_title?: StringAliasedNodeDataWritable | null;
+    hip_study_proximity_m?: StringAliasedNodeDataWritable | null;
+    hip_study_year?: StringAliasedNodeDataWritable | null;
+    hip_study_comments?: StringAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationHipPreviousStudiesTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationHipPreviousStudiesAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationHipRecordedArchaeologicalSitesAliasedDataWritable =
+    {
+        hip_archaeological_site?: ResourceInstanceAliasedNodeDataWritable | null;
+    };
+
+export type HcaPermitApplicationHipRecordedArchaeologicalSitesTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationHipRecordedArchaeologicalSitesAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationMaterialCollectionAliasedDataWritable = {
+    collection_approach?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Provide additional details about the collection approach.
+     */
+    collection_approach_details?: StringAliasedNodeDataWritable | null;
+    collection_additional_comments?: StringAliasedNodeDataWritable | null;
+    sampled_material_type?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to collecting and handling sampled material.
+     */
+    sampled_material_approach?: StringAliasedNodeDataWritable | null;
+    does_sampling_align?: BooleanAliasedNodeDataWritable | null;
+    sampling_non_alignment?: StringAliasedNodeDataWritable | null;
+    sampled_material_additional_comments?: StringAliasedNodeDataWritable | null;
+    does_material_analysis_align?: BooleanAliasedNodeDataWritable | null;
+    material_analysis_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_sample_analysis_align?: BooleanAliasedNodeDataWritable | null;
+    sample_analysis_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_significance_align?: BooleanAliasedNodeDataWritable | null;
+    significance_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_impacts_assessment_align?: BooleanAliasedNodeDataWritable | null;
+    impacts_assessment_non_alignment?: StringAliasedNodeDataWritable | null;
+    collection_additional_discussion?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationMaterialCollectionTileWritable = {
@@ -9746,7 +10455,7 @@ export type HcaPermitApplicationMaterialCollectionTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationMaterialCollectionAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9762,12 +10471,189 @@ export type HcaPermitApplicationMaterialCollectionTileWritable = {
     } | null;
 };
 
+export type HcaPermitApplicationMethodologyAliasedDataWritable = {
+    confirms_methods_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    methods_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the research design and overall field methods to be employed.
+     */
+    research_design?: StringAliasedNodeDataWritable | null;
+    confirms_pre_field_research_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate pre-field research approach(es) to be used.
+     */
+    pre_field_research_non_alignment?: StringAliasedNodeDataWritable | null;
+    confirms_survey_coverage_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate survey coverage approach(es) to be used.
+     */
+    survey_coverage_non_alignment?: StringAliasedNodeDataWritable | null;
+    confirms_arch_potential_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate archaeological potential assessment approach(es) to be used.
+     */
+    arch_potential_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to sites with archaeological bearing sediments, including testing methods.
+     */
+    arch_bearing_sediment_approach?: StringAliasedNodeDataWritable | null;
+    confirms_subsurface_testing_aligns?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate subsurface testing approach(es) to be used.
+     */
+    subsurface_testing_non_alignment?: StringAliasedNodeDataWritable | null;
+    has_machine_assisted_methods?: BooleanAliasedNodeDataWritable | null;
+    machine_assisted_methods?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Describe the machine-assisted survey methods, equipment, operator qualifications, and monitoring protocols.
+     */
+    machine_assisted_approach?: StringAliasedNodeDataWritable | null;
+    machine_assisted_methods_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    intact_site_sediment_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    disturbed_site_sediment_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    site_sediment_with_potential_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    intact_deposits_communication_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    other_machine_methods_approach?: StringAliasedNodeDataWritable | null;
+    has_winter_methods?: BooleanAliasedNodeDataWritable | null;
+    winter_methods_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Describe the specific winter field methods to be used.
+     */
+    winter_methods_description?: StringAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate winter methods approach(es) to be used.
+     */
+    winter_methods_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe any other field methods not covered in the previous sections.
+     */
+    other_field_methods?: StringAliasedNodeDataWritable | null;
+};
+
 export type HcaPermitApplicationMethodologyTileWritable = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationMethodologyAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationPermitScopeAliasedDataWritable = {
+    permit_scope_hip?: HcaPermitApplicationPermitScopeHipTileWritable | null;
+    permit_scope_alteration?: HcaPermitApplicationPermitScopeAlterationTileWritable | null;
+};
+
+export type HcaPermitApplicationPermitScopeAlterationAliasedDataWritable = {
+    project_location?: StringAliasedNodeDataWritable | null;
+    related_assessment?: Array<HcaPermitApplicationRelatedAssessmentTileWritable> | null;
+    affected_archaeological_site?: Array<HcaPermitApplicationAffectedArchaeologicalSiteTileWritable> | null;
+    alteration_project_description?: StringAliasedNodeDataWritable | null;
+    alteration_timing?: StringAliasedNodeDataWritable | null;
+    previous_assessment_discussion?: StringAliasedNodeDataWritable | null;
+    impact_management_approach?: StringAliasedNodeDataWritable | null;
+    stockpile_plan_required?: BooleanAliasedNodeDataWritable | null;
+    stockpile_plan_approach?: StringAliasedNodeDataWritable | null;
+    impact_management_additional_comments?: StringAliasedNodeDataWritable | null;
+    has_related_permits?: BooleanAliasedNodeDataWritable | null;
+    related_permits_description?: StringAliasedNodeDataWritable | null;
+    first_nation_file_numbers?: StringAliasedNodeDataWritable | null;
+    related_permits_additional_comments?: StringAliasedNodeDataWritable | null;
+    additional_discussion?: StringAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationPermitScopeAlterationTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationPermitScopeAlterationAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationPermitScopeHipAliasedDataWritable = {
+    hip_recorded_archaeological_sites?: Array<HcaPermitApplicationHipRecordedArchaeologicalSitesTileWritable> | null;
+    hip_goals_and_objectives?: StringAliasedNodeDataWritable | null;
+    hip_previous_studies?: Array<HcaPermitApplicationHipPreviousStudiesTileWritable> | null;
+    hip_assessment_area_size_ha?: StringAliasedNodeDataWritable | null;
+    hip_development_selection?: StringAliasedNodeDataWritable | null;
+    hip_addresses_chance_finds?: BooleanAliasedNodeDataWritable | null;
+    hip_chance_finds_details?: StringAliasedNodeDataWritable | null;
+    hip_confirms_objectives_align?: BooleanAliasedNodeDataWritable | null;
+    hip_objectives_non_alignment?: StringAliasedNodeDataWritable | null;
+    hip_other_objectives?: StringAliasedNodeDataWritable | null;
+    hip_has_aoa?: BooleanAliasedNodeDataWritable | null;
+    hip_has_predictive_model?: BooleanAliasedNodeDataWritable | null;
+    hip_predictive_model_name?: StringAliasedNodeDataWritable | null;
+    hip_has_desk_based_assessment?: BooleanAliasedNodeDataWritable | null;
+    hip_has_field_studies?: BooleanAliasedNodeDataWritable | null;
+    hip_has_other_studies?: BooleanAliasedNodeDataWritable | null;
+    hip_has_related_alterations?: BooleanAliasedNodeDataWritable | null;
+    hip_first_nation_file_numbers?: StringAliasedNodeDataWritable | null;
+    hip_additional_discussion?: StringAliasedNodeDataWritable | null;
+    /**
+     * Select an option
+     */
+    hip_project_type_ref?: ReferenceAliasedNodeDataWritable | null;
+    /**
+     * Select an option
+     */
+    hip_application_area_type?: ReferenceAliasedNodeDataWritable | null;
+    hip_was_hip_aoa_permitted?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Select an option
+     */
+    hip_alteration_type?: ReferenceAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationPermitScopeHipTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationPermitScopeHipAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9788,7 +10674,7 @@ export type HcaPermitApplicationPermitScopeTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationPermitScopeAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9802,6 +10688,14 @@ export type HcaPermitApplicationPermitScopeTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationPersonnelAliasedDataWritable = {
+    assessment_oversight_responsibility?: Array<HcaPermitApplicationAssessmentOversightResponsibilityTileWritable> | null;
+    has_directing_archaeologist?: BooleanAliasedNodeDataWritable | null;
+    archaeologist_deliverables_role?: StringAliasedNodeDataWritable | null;
+    applicant_responsibility_details?: StringAliasedNodeDataWritable | null;
+    personnel_additional_comments?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationPersonnelTileWritable = {
@@ -9809,7 +10703,7 @@ export type HcaPermitApplicationPersonnelTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationPersonnelAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9823,6 +10717,17 @@ export type HcaPermitApplicationPersonnelTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationReferencesCertificationAliasedDataWritable = {
+    references_cited?: StringAliasedNodeDataWritable | null;
+    follows_schedule_of_deliverables?: BooleanAliasedNodeDataWritable | null;
+    schedule_non_alignment?: StringAliasedNodeDataWritable | null;
+    archaeologist_certification_name?: StringAliasedNodeDataWritable | null;
+    archaeologist_certification_date?: StringAliasedNodeDataWritable | null;
+    proponent_certification_date?: StringAliasedNodeDataWritable | null;
+    proponent_certification_name?: StringAliasedNodeDataWritable | null;
+    proponent_certification_affiliation?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationReferencesCertificationTileWritable = {
@@ -9830,7 +10735,7 @@ export type HcaPermitApplicationReferencesCertificationTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationReferencesCertificationAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9844,6 +10749,69 @@ export type HcaPermitApplicationReferencesCertificationTileWritable = {
             reviewtimestamp?: string | null;
         };
     } | null;
+};
+
+export type HcaPermitApplicationRelatedAssessmentAliasedDataWritable = {
+    /**
+     * Select an option
+     */
+    study_type: ReferenceAliasedNodeDataRequiredWritable | null;
+    /**
+     * Enter text
+     */
+    proposed_alteration_proximity?: StringAliasedNodeDataWritable | null;
+    /**
+     * Enter date
+     */
+    assessment_year?: DateAliasedNodeDataWritable | null;
+    hca_permit?: ResourceInstanceAliasedNodeDataWritable | null;
+    /**
+     * Enter text
+     */
+    assessment_comments?: StringAliasedNodeDataWritable | null;
+};
+
+export type HcaPermitApplicationRelatedAssessmentTileWritable = {
+    tileid?: string | null;
+    resourceinstance?: string | null;
+    nodegroup?: string | null;
+    parenttile?: string | null;
+    aliased_data?: HcaPermitApplicationRelatedAssessmentAliasedDataWritable;
+    sortorder?: number | null;
+    provisionaledits?: {
+        [key: string]: {
+            value?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            action?: string;
+            reviewer?: number | null;
+            timestamp?: string | null;
+            reviewtimestamp?: string | null;
+        };
+    } | null;
+};
+
+export type HcaPermitApplicationRepositoryCurationAliasedDataWritable = {
+    additional_repository?: Array<HcaPermitApplicationAdditionalRepositoryTileWritable> | null;
+    repository_contacted?: BooleanAliasedNodeDataWritable | null;
+    repository_written_confirmation?: BooleanAliasedNodeDataWritable | null;
+    repository?: ResourceInstanceAliasedNodeDataWritable | null;
+    has_multiple_repositories?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale for using multiple repositories.
+     */
+    additional_repository_rationale?: StringAliasedNodeDataWritable | null;
+    does_repository_materials_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate repository materials approach.
+     */
+    repository_materials_non_alignment?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the alternate materials disposition plan.
+     */
+    alternate_disposition?: StringAliasedNodeDataWritable | null;
+    repository_additional_comments?: StringAliasedNodeDataWritable | null;
 };
 
 export type HcaPermitApplicationRepositoryCurationTileWritable = {
@@ -9851,7 +10819,7 @@ export type HcaPermitApplicationRepositoryCurationTileWritable = {
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationRepositoryCurationAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -9867,12 +10835,79 @@ export type HcaPermitApplicationRepositoryCurationTileWritable = {
     } | null;
 };
 
+export type HcaPermitApplicationResourceAliasedDataWritable = {
+    application_overview?: HcaPermitApplicationApplicationOverviewTileWritable | null;
+    application_contacts?: HcaPermitApplicationApplicationContactsTileWritable | null;
+    permit_scope?: HcaPermitApplicationPermitScopeTileWritable | null;
+    personnel?: HcaPermitApplicationPersonnelTileWritable | null;
+    methodology?: HcaPermitApplicationMethodologyTileWritable | null;
+    site_recording?: HcaPermitApplicationSiteRecordingTileWritable | null;
+    material_collection?: HcaPermitApplicationMaterialCollectionTileWritable | null;
+    ancestral_remains?: HcaPermitApplicationAncestralRemainsTileWritable | null;
+    repository_curation?: HcaPermitApplicationRepositoryCurationTileWritable | null;
+    references_certification?: HcaPermitApplicationReferencesCertificationTileWritable | null;
+};
+
+export type HcaPermitApplicationSiteRecordingAliasedDataWritable = {
+    does_site_recording_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    site_recording_alternate_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe any other approaches or investigations to be utilized (optional).
+     */
+    site_recording_other_approach_rationale?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe the scope and approach for archaeological excavation, including dimensions, unit count, and documentation methods.
+     */
+    excavation_description?: StringAliasedNodeDataWritable | null;
+    does_excavation_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    excavation_alternate_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Describe any other approaches or investigations to be used and provide a rationale.
+     */
+    excavation_alternate_approach_rationale?: StringAliasedNodeDataWritable | null;
+    has_cmt_survey?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    cmt_non_alignment?: StringAliasedNodeDataWritable | null;
+    does_rock_art_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    rock_art_alternate_approach?: StringAliasedNodeDataWritable | null;
+    does_wet_site_approach_align?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Provide a rationale and describe the alternate approach(es) to be used.
+     */
+    wet_sites_alternate_approach?: StringAliasedNodeDataWritable | null;
+    has_historical_site?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * Describe the approach to historical sites, including artifact collection and analysis methods.
+     */
+    historical_site_approach?: StringAliasedNodeDataWritable | null;
+    has_site_flagging?: BooleanAliasedNodeDataWritable | null;
+    /**
+     * If boundaries will be flagged, describe the approach. If not, provide a rationale.
+     */
+    site_flagging_approach?: StringAliasedNodeDataWritable | null;
+    /**
+     * Include any additional discussion not covered above (optional).
+     */
+    site_recording_additional_discussion?: StringAliasedNodeDataWritable | null;
+};
+
 export type HcaPermitApplicationSiteRecordingTileWritable = {
     tileid?: string | null;
     resourceinstance?: string | null;
     nodegroup?: string | null;
     parenttile?: string | null;
-    aliased_data?: TileAliasedDataWritable;
+    aliased_data?: HcaPermitApplicationSiteRecordingAliasedDataWritable;
     sortorder?: number | null;
     provisionaledits?: {
         [key: string]: {
@@ -12198,19 +13233,6 @@ export type RepositoryResourceAliasedDataWritable = {
     repository_notes?: Array<RepositoryRepositoryNotesTileWritable> | null;
 };
 
-export type ResourceAliasedDataWritable = {
-    application_overview?: HcaPermitApplicationApplicationOverviewTileWritable | null;
-    application_contacts?: HcaPermitApplicationApplicationContactsTileWritable | null;
-    permit_scope?: HcaPermitApplicationPermitScopeTileWritable | null;
-    personnel?: HcaPermitApplicationPersonnelTileWritable | null;
-    methodology?: HcaPermitApplicationMethodologyTileWritable | null;
-    site_recording?: HcaPermitApplicationSiteRecordingTileWritable | null;
-    material_collection?: HcaPermitApplicationMaterialCollectionTileWritable | null;
-    ancestral_remains?: HcaPermitApplicationAncestralRemainsTileWritable | null;
-    repository_curation?: HcaPermitApplicationRepositoryCurationTileWritable | null;
-    references_certification?: HcaPermitApplicationReferencesCertificationTileWritable | null;
-};
-
 export type ResourceInstanceAliasedNodeDataWritable = {
     node_value: Array<{
         resourceId?: string;
@@ -13314,34 +14336,6 @@ export type ThreadRootWritable = {
     resourceinstanceid?: string | null;
     aliased_data?: BcapMessageResourceAliasedDataWritable;
     graph?: string | null;
-};
-
-export type TileAliasedDataWritable = {
-    is_replacement_permit?: BooleanAliasedNodeDataWritable | null;
-    concurrent_permit_numbers?: ResourceInstanceListAliasedNodeDataWritable | null;
-    existing_permit_number?: ResourceInstanceAliasedNodeDataWritable | null;
-    /**
-     * Please describe the permet term being requested
-     */
-    other_permit_term?: StringAliasedNodeDataWritable | null;
-    has_concurrent_permits?: BooleanAliasedNodeDataWritable | null;
-    standard_permit_term?: BooleanAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    permit_type?: ReferenceAliasedNodeDataWritable | null;
-    /**
-     * Describe the proponent's proposed project, associated archaeological work, location and timeline (start date and duration)
-     */
-    project_description?: StringAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    deliverables_due_date_type?: ReferenceAliasedNodeDataWritable | null;
-    /**
-     * Select an option
-     */
-    sector?: ReferenceAliasedNodeDataWritable | null;
 };
 
 export type UrlAliasedNodeDataWritable = {

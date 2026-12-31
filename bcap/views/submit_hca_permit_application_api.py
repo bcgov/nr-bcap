@@ -5,6 +5,7 @@ HcaPermitApplication Arches resource, links the existing process requirement
 to the new resource and marks it Submitted, then deletes all session drafts.
 """
 
+from arches_zod_validation.schema import ArchesTileAutoSchema
 from drf_spectacular.utils import extend_schema
 from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
@@ -94,6 +95,7 @@ class SubmitHcaPermitApplicationView(APIView):
     resource and mark it Submitted, then delete all session drafts atomically.
     Returns the created resource."""
 
+    schema = ArchesTileAutoSchema()
     permission_classes = [SubmitterOrInternal]
     parser_classes = [JSONParser]
 
